@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="GMM__3.MVVM.Views.MetroPlusView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GMM__3.MVVM.Views"
+             xmlns:comps="clr-namespace:GMM__3.MVVM.Views.ViewComponents"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+
+        </Grid>
+
+        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch" HorizontalAlignment="Center">
+                <comps:InputViewComponent Margin="0 0 10 0" PlaceHolder="START BPM"/>
+                <comps:InputViewComponent Margin="10 0 0 0" PlaceHolder="STOP BPM"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <comps:InputViewComponent PlaceHolder="TIMER"/>
+        </Grid>
+
+        <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Content="START" Style="{StaticResource myControlsButton}"/>
+        </Grid>
+
+        <Grid Grid.Row="4" Grid.RowSpan="3" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Image Source="/Images/BackgroundAngle.png" Width="225" Height="225" Margin="0,-225,0,0"/>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>GMM__3</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Fonts\LeagueSpartan-VariableFont_wght.ttf" />
+    <None Remove="Fonts\Parkinsans-VariableFont_wght.ttf" />
+    <None Remove="Images\BackgroundAngle.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Events\" />
+    <Folder Include="Core\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\LeagueSpartan-VariableFont_wght.ttf" />
+    <Resource Include="Fonts\Parkinsans-VariableFont_wght.ttf" />
+    <Resource Include="Images\BackgroundAngle.png" />
+  </ItemGroup>
+
+</Project>

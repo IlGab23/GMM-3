@@ -1,0 +1,133 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style TargetType="Button" x:Key="xCloseButton">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="{TemplateBinding Background}">
+                            <TextBlock Text="x"
+                               Foreground="{TemplateBinding Foreground}"
+                               FontSize="20"
+                               FontFamily="/Fonts/#League Spartan"
+                               FontWeight="Medium"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#111111"/>
+        </Style.Setters>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#ffc14a"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Button" x:Key="menuBtn">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Width="40" Height="25" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="{TemplateBinding Background}">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Rectangle Width="30" Height="5" Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}" RadiusX="3" RadiusY="3" Margin="0 0 0 1"/>
+                                <Rectangle Width="30" Height="5" Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}" RadiusX="3" RadiusY="3" Margin="0 1 0 1"/>
+                                <Rectangle Width="30" Height="5" Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}" RadiusX="3" RadiusY="3" Margin="0 1 0 0"/>
+                            </StackPanel>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#111111"/>
+        </Style.Setters>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="#3e2801"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    
+    <Style TargetType="Button" x:Key="activeMenuBtn">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Width="40" Height="25" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="{TemplateBinding Background}">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Rectangle Width="30" Height="5" Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}" RadiusX="3" RadiusY="3" Margin="0 0 0 1"/>
+                                <Rectangle Width="30" Height="5" Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}" RadiusX="3" RadiusY="3" Margin="0 1 0 1"/>
+                                <Rectangle Width="30" Height="5" Fill="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}" RadiusX="3" RadiusY="3" Margin="0 1 0 0"/>
+                            </StackPanel>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#ffa801"/>
+        </Style.Setters>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="#ffc14a"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Button" x:Key="minimizeButton">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="{TemplateBinding Background}">
+                            <TextBlock Text="-"
+                           Foreground="{TemplateBinding Foreground}"
+                           FontSize="20"
+                           FontFamily="/Fonts/#League Spartan"
+                           FontWeight="Medium"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#111111"/>
+        </Style.Setters>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#ffc14a"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Button" x:Key="myControlsButton">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Width="120" Height="35" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="5">
+                            <Grid Background="Transparent">
+                                <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                           FontSize="18"
+                                           FontFamily="/Fonts/#Parkinsans"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           Opacity="1"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="#ffa801"/>
+            <Setter Property="Foreground" Value="#fff"/>
+        </Style.Setters>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#c38102"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

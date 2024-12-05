@@ -1,0 +1,141 @@
+﻿<Window x:Class="GMM__3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GMM__3"
+        xmlns:views="clr-namespace:GMM__3.MVVM.Views"
+        xmlns:ViewModels="clr-namespace:GMM__3.MVVM.ViewModels"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        WindowStyle="None" ResizeMode="NoResize">
+
+    <Window.Resources>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="35"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="menu" Width="0"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Background="#3e2801">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35"/>
+                <RowDefinition Height="75" />
+                <RowDefinition Height="75"/>
+                <RowDefinition Height="75"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+            <Button Name="activeMenuBtn" Grid.Row="0" Style="{StaticResource activeMenuBtn}"
+                    HorizontalAlignment="Right"
+                    Margin="0 0 10 0"
+                    PreviewMouseLeftButtonDown="activeMenuBtn_PreviewMouseLeftButtonDown"/>
+
+            <RadioButton Grid.Row="1"
+                         Style="{StaticResource menuRadioButton}"
+                         Content="Classico"
+                         BorderThickness="0 4 0 2"
+                         GroupName="menuButtons"
+                         IsChecked="True"
+                         Command="{Binding SwitchToClassicCommand}"/>
+            
+            <RadioButton Grid.Row="2"
+                         Style="{StaticResource menuRadioButton}"
+                         Content="PLUS"
+                         GroupName="menuButtons"
+                         Command="{Binding SwitchToPlusCommand}"/>
+            
+            <RadioButton Grid.Row="3"
+                         Style="{StaticResource menuRadioButton}"
+                         Content="FAQ"
+                         BorderThickness="0 2 0 4"
+                         GroupName="menuButtons"
+                         Command="{Binding SwitchToFAQCommand}"/>
+
+        </Grid>
+
+        <Grid Grid.Row="0" Grid.Column="1" Background="#ffa801"
+              MouseLeftButtonDown="Grid_MouseLeftButtonDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="100"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" HorizontalAlignment="Left">
+                <StackPanel Width="200" VerticalAlignment="Stretch" Orientation="Horizontal">
+                    <Button Name="menuBtn" Style="{StaticResource menuBtn}" Margin="10 0 0 0" PreviewMouseLeftButtonDown="menuBtn_PreviewMouseLeftButtonDown"/>
+                    <TextBlock Text="{Binding MetroType}" 
+                               FontSize="26"
+                               FontFamily="/Fonts/#Parkinsans"
+                               FontWeight="Bold"
+                               TextAlignment="Center"
+                               VerticalAlignment="Center"
+                               Margin="10 0 0 0"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Column="3">
+                <StackPanel Width="100"
+                            Orientation="Horizontal"
+                            FlowDirection="RightToLeft">
+                    <Button Name="closeBtn"
+                            Width="30"
+                            VerticalAlignment="Stretch"
+                            Style="{StaticResource xCloseButton}"
+                            PreviewMouseLeftButtonDown="closeBtn_PreviewMouseLeftButtonDown"/>
+                    <Button Name="minimizeBtn" 
+                            Width="30"
+                            VerticalAlignment="Stretch"
+                            Style="{StaticResource minimizeButton}"
+                            PreviewMouseLeftButtonDown="minimizeBtn_PreviewMouseLeftButtonDown"/>
+                </StackPanel>
+            </Grid>
+
+            
+
+        </Grid>
+
+        <Grid Grid.Row="1" Grid.Column="1" Background="#111111">
+            <Grid.Resources>
+                <DataTemplate DataType="{x:Type ViewModels:MetroClassicViewModel}">
+                    <views:MetroClassicView/>
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type ViewModels:MetroPlusViewModel}">
+                    <views:MetroPlusView/>
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type ViewModels:MetroPlusActiveViewModel}">
+                    <views:MetroPlusActiveView/>
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type ViewModels:MetroFAQViewModel}">
+                    <views:MetroFAQView/>
+                </DataTemplate>
+            </Grid.Resources>
+
+            <ContentControl Content="{Binding currentViewModel}"/>
+        </Grid>
+
+
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Background="#ffa801">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <TextBlock Text="GUITAR PASSION" 
+                       FontSize="18" 
+                       FontFamily="/Fonts/#Parkinsans"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Grid>
+        </Grid>
+
+    </Grid>
+</Window>
