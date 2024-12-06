@@ -35,17 +35,5 @@ namespace GMM__3
         {
             WindowState = WindowState.Minimized;
         }
-
-        private void menuBtn_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            menu.Width = new GridLength(250);
-            menuBtn.Visibility = Visibility.Collapsed;
-        }
-
-        private void activeMenuBtn_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            menu.Width = new GridLength(0);
-            menuBtn.Visibility = Visibility.Visible;
-        }
     }
 }

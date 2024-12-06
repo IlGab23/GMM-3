@@ -27,9 +27,48 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
+        private int _menuWidth = 0;
+
+        public int MenuWidth
+        {
+            get { return _menuWidth; }
+            set 
+            {
+                _menuWidth = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private System.Windows.Visibility _menuBtnVisibility;
+
+        public System.Windows.Visibility MenuBtnVisibility
+        {
+            get { return _menuBtnVisibility; }
+            set 
+            {
+                _menuBtnVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+        
+        private System.Windows.Visibility _activeMenuBtnVisibility;
+
+        public System.Windows.Visibility ActiveMenuBtnVisibility
+        {
+            get { return _activeMenuBtnVisibility; }
+            set 
+            {
+                _activeMenuBtnVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+
         public ICommand SwitchToClassicCommand { get; }
         public ICommand SwitchToPlusCommand { get; }
         public ICommand SwitchToFAQCommand { get; }
+        public ICommand ToggleMenuCommand { get; }
 
 
         public MainWindowViewModel(NavigationStore navigationStore)
@@ -41,6 +80,7 @@ namespace GMM__3.MVVM.ViewModels
             SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel());
             SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel());
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel());
+            ToggleMenuCommand = new ToggleMenuCommand(this);
 
         }
 
