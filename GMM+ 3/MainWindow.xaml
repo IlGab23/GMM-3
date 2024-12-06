@@ -46,13 +46,13 @@
                          GroupName="menuButtons"
                          IsChecked="True"
                          Command="{Binding SwitchToClassicCommand}"/>
-            
+
             <RadioButton Grid.Row="2"
                          Style="{StaticResource menuRadioButton}"
                          Content="PLUS"
                          GroupName="menuButtons"
                          Command="{Binding SwitchToPlusCommand}"/>
-            
+
             <RadioButton Grid.Row="3"
                          Style="{StaticResource menuRadioButton}"
                          Content="FAQ"
@@ -72,7 +72,7 @@
 
             <Grid Grid.Column="0" HorizontalAlignment="Left">
                 <StackPanel Width="200" VerticalAlignment="Stretch" Orientation="Horizontal">
-                    <Button Command="{Binding ToggleMenuCommand}" Name="menuBtn" Style="{StaticResource menuBtn}" Margin="10 0 0 0" Visibility="{Binding MenuBtnVisibility}"/> 
+                    <Button Command="{Binding ToggleMenuCommand}" Name="menuBtn" Style="{StaticResource menuBtn}" Margin="10 0 0 0" Visibility="{Binding MenuBtnVisibility}"/>
                     <TextBlock Text="{Binding MetroType}" 
                                FontSize="26"
                                FontFamily="/Fonts/#Parkinsans"
@@ -100,7 +100,7 @@
                 </StackPanel>
             </Grid>
 
-            
+
 
         </Grid>
 
@@ -137,6 +137,14 @@
                        VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Grid>
         </Grid>
+
+        <Image Grid.Row="1" Grid.Column="1"
+                Source="/Images/BackgroundAngle.png" 
+                Width="225" Height="225"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="{Binding BackgroundAngleMargin}"
+               Visibility="{Binding BackgroundAngleVisibility}"/>
 
     </Grid>
 </Window>

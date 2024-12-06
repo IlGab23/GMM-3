@@ -9,15 +9,15 @@
     <Grid Background="Transparent" VerticalAlignment="Center" HorizontalAlignment="Center">
         <Rectangle Fill="#ffa801" 
                    Height="300" 
-                   Width="600" 
+                   Width="500" 
                    StrokeThickness="0" 
                    RadiusX="5" RadiusY="5"/>
         <TextBlock Text="{Binding DataText}"
                    Height="300"
-                   Width="600"
+                   Width="500"
                    TextWrapping="Wrap"
                    Foreground="#111111"
-                   FontSize="21"
+                   FontSize="19"
                    FontFamily="/Fonts/#Parkinsans"
                    />
     </Grid>

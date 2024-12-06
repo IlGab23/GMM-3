@@ -63,6 +63,32 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
+        private System.Windows.Visibility _backgroundAngleVisibility = System.Windows.Visibility.Visible;
+
+        public System.Windows.Visibility BackgroundAngleVisibility
+        {
+            get { return _backgroundAngleVisibility; }
+            set 
+            {
+                _backgroundAngleVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+        private int _backgroundAngleMargin;
+
+        public int BackgroundAngleMargin
+        {
+            get { return _backgroundAngleMargin; }
+            set 
+            { 
+                _backgroundAngleMargin = value;
+                OnPropertyChanged();
+            }
+        }
+
+
 
 
         public ICommand SwitchToClassicCommand { get; }
@@ -88,6 +114,7 @@ namespace GMM__3.MVVM.ViewModels
         {
             OnPropertyChanged(nameof(currentViewModel));
             MetroType = _navigationStore.MetroTypeHeaderStr;
+            BackgroundAngleVisibility = currentViewModel is MetroFAQViewModel ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
         }
     }
 }
