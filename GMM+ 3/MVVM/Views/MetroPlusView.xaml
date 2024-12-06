@@ -32,7 +32,7 @@
         </Grid>
 
         <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Button Content="START" Style="{StaticResource myControlsButton}"/>
+            <Button Command="{Binding StartCommand}" Content="START" Style="{StaticResource myControlsButton}"/>
         </Grid>
 
         <Grid Grid.Row="4" Grid.RowSpan="3" HorizontalAlignment="Right" VerticalAlignment="Bottom">

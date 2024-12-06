@@ -32,9 +32,9 @@
 
         <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal"  VerticalAlignment="Stretch" HorizontalAlignment="Center" Width="auto">
-                <Button Content="START" Margin="0 0 5 0" Style="{StaticResource myControlsButton}"/>
-                <Button Content="STOP" Margin="5 0 5 0" Style="{StaticResource myControlsButton}"/>
-                <Button Content="STOP" Margin="5 0 0 0" Style="{StaticResource myControlsButton}"/>
+                <Button Command="{Binding StartCommand}" Content="START" Margin="0 0 5 0" Style="{StaticResource myControlsButton}"/>
+                <Button Command="{Binding PauseCommand}" Content="PAUSE" Margin="5 0 5 0" Style="{StaticResource myControlsButton}"/>
+                <Button Command="{Binding StopCommand}" Content="STOP" Margin="5 0 0 0" Style="{StaticResource myControlsButton}"/>
             </StackPanel>
         </Grid>
 
