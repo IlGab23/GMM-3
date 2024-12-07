@@ -28,7 +28,12 @@
 
         <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
             <!--<TextBox Text="CRON" Style="{StaticResource myMetroTextBox}"/>-->
-            <comps:InputViewComponent PlaceHolder="CRON"/>
+            <Border Height="50" Width="120" 
+                    Background="#3e2801"
+                    BorderThickness="0" CornerRadius="3"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="{Binding cronText}" Opacity="{Binding cronOpacity}" Style="{StaticResource cronTextBlock}"/>
+            </Border>
         </Grid>
 
         <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
