@@ -11,6 +11,20 @@ namespace GMM__3.MVVM.ViewModels
 {
     internal class MetroPlusActiveViewModel : ViewModelBase
     {
+
+		private int _bpmValue;
+
+		public int BpmValue
+		{
+			get { return _bpmValue; }
+			set 
+			{
+				_bpmValue = value;
+				OnPropertyChanged();
+			}
+		}
+
+
 		private string _timerText;
 
 		public string TimerText
