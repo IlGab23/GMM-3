@@ -1,18 +1,52 @@
-﻿using GMM__3.Core;
+﻿using GMM__3.Commands;
+using GMM__3.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace GMM__3.MVVM.ViewModels
 {
     class MetroClassicViewModel : ViewModelBase
     {
+        private string _cronText;
+
+        public string CronText
+        {
+            get { return _cronText; }
+            set 
+            {
+                _cronText = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private double _cronOpacity;
+
+        public double CronOpacity
+        {
+            get { return _cronOpacity; }
+            set 
+            {
+                _cronOpacity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public ICommand MetroStartCommand { get; }
+        public ICommand MetroStopCommand { get; }
+
+
 
         public MetroClassicViewModel()
         {
+            CronOpacity = 0.3;
+            CronText = "CRON";
 
+            MetroStartCommand = new MetroStartCommand();
+            MetroStopCommand = new MetroStopCommand();
         }
 
 

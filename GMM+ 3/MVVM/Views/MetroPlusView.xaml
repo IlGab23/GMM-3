@@ -32,12 +32,12 @@
                     Background="#3e2801"
                     BorderThickness="0" CornerRadius="3"
                     HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock Text="{Binding timerText}" Opacity="{Binding timerOpacity}" Style="{StaticResource cronTextBlock}"/>
+                <TextBlock Text="{Binding TimerText}" Opacity="{Binding TimerOpacity}" Style="{StaticResource cronTextBlock}"/>
             </Border>
         </Grid>
 
         <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Button Command="{Binding StartCommand}" Content="START" Style="{StaticResource myControlsButton}"/>
+            <Button Command="{Binding MetroStartCommand}" Content="START" Style="{StaticResource myControlsButton}"/>
         </Grid>
 
         <Grid Grid.Row="4" Grid.RowSpan="3" HorizontalAlignment="Right" VerticalAlignment="Bottom">
