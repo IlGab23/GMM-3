@@ -22,8 +22,8 @@
 
         <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch" HorizontalAlignment="Center">
-                <comps:InputViewComponent Margin="0 0 10 0" PlaceHolder="START BPM"/>
-                <comps:InputViewComponent Margin="10 0 0 0" PlaceHolder="STOP BPM"/>
+                <comps:InputViewComponent Margin="0 0 10 0" DataContext="{Binding BpmStartInputComponentViewModel}"/>
+                <comps:InputViewComponent Margin="10 0 0 0" DataContext="{Binding BpmStopInputComponentViewModel}"/>
             </StackPanel>
         </Grid>
 

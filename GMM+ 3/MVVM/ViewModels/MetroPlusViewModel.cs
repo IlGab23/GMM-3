@@ -1,5 +1,6 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +12,15 @@ namespace GMM__3.MVVM.ViewModels
 {
     internal class MetroPlusViewModel : ViewModelBase
     {
-		private string _timerText;
+
+		public InputViewModelComponent BpmStartInputComponentViewModel { get; set; }
+		public InputViewModelComponent BpmStopInputComponentViewModel { get; set; }
+
+        public int StartBpmValue { get; set; }
+        public int StopBpmValue { get; set; }
+
+
+        private string _timerText;
 
 		public string TimerText
 		{
@@ -39,10 +48,26 @@ namespace GMM__3.MVVM.ViewModels
 
         public MetroPlusViewModel()
         {
+			BpmStartInputComponentViewModel = new InputViewModelComponent("START BPM");
+			BpmStopInputComponentViewModel = new InputViewModelComponent("STOP BPM");
+
+            BpmStartInputComponentViewModel.OnInputChanged += StartInputChanged;
+            BpmStopInputComponentViewModel.OnInputChanged += StopInputChanged;
+
 			TimerOpacity = 0.3;
 			TimerText = "TIMER";
 
 			MetroStartCommand = new MetroStartCommand();
+        }
+
+        private void StartInputChanged(string obj)
+        {
+            StartBpmValue = int.TryParse(obj, out int objConverted) ? objConverted : 0;
+        }
+		private void StopInputChanged(string obj)
+        {
+            StopBpmValue = int.TryParse(obj, out int objConverted) ? objConverted : 0;
+			StartBpmValue.ToString();
         }
 
 

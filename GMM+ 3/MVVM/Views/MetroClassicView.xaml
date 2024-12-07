@@ -22,8 +22,7 @@
         </Grid>
 
         <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <!--<TextBox Text="BPM" Style="{StaticResource myMetroTextBox}"/>-->
-            <comps:InputViewComponent PlaceHolder="BPM"/>
+            <comps:InputViewComponent DataContext="{Binding InputComponentViewModel}"/>
         </Grid>
 
         <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">

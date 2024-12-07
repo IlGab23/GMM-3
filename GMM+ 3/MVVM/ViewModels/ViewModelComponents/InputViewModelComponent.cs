@@ -10,6 +10,9 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 {
     internal class InputViewModelComponent : ViewModelBase
     {
+
+        public event Action<string> OnInputChanged;
+
         private string _placeHolder;
 
         public string PlaceHolder
@@ -43,6 +46,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
                 }
                 else { _inputText = ""; }
                 PlaceHolderVisibility = String.IsNullOrEmpty(_inputText) ? Visibility.Visible : Visibility.Hidden;
+                OnInputChanged?.Invoke(_inputText);
             }
         }
 

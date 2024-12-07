@@ -21,17 +21,6 @@ namespace GMM__3.MVVM.Views.ViewComponents
     /// </summary>
     public partial class InputViewComponent : UserControl
     {
-        private string _placeHolder;
-
-        public string PlaceHolder
-        {
-            get { return _placeHolder; }
-            set 
-            {
-                _placeHolder = value;
-                DataContext = new InputViewModelComponent(value);
-            }
-        }
 
         public InputViewComponent()
         {

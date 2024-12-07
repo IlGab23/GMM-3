@@ -1,5 +1,6 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,11 @@ namespace GMM__3.MVVM.ViewModels
 {
     class MetroClassicViewModel : ViewModelBase
     {
+
+        public InputViewModelComponent InputComponentViewModel { get; }
+
+        public int BpmValue { get; set; }
+
         private string _cronText;
 
         public string CronText
@@ -42,6 +48,8 @@ namespace GMM__3.MVVM.ViewModels
 
         public MetroClassicViewModel()
         {
+            InputComponentViewModel = new InputViewModelComponent("BPM");
+            InputComponentViewModel.OnInputChanged += InputChanged;
             CronOpacity = 0.3;
             CronText = "CRON";
 
@@ -49,6 +57,9 @@ namespace GMM__3.MVVM.ViewModels
             MetroStopCommand = new MetroStopCommand();
         }
 
-
+        private void InputChanged(string obj)
+        {
+            BpmValue = int.TryParse(obj, out int objConverted) ? objConverted : 0;
+        }
     }
 }
