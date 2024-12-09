@@ -9,7 +9,7 @@
     <Border Background="#3e2801" Height="50" Width="120" BorderThickness="0" CornerRadius="3">
         <Grid>
             <TextBox Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
-                     Background="Transparent" 
+                     Background="Transparent"
                      Foreground="#fff"
                      FontSize="20"
                      BorderThickness="0" 

@@ -49,7 +49,7 @@ namespace GMM__3.MVVM.ViewModels
 			}
 		}
 
-		public ICommand MetroStartCommand { get; }
+		public ICommand MetroResumeCommand { get; }
 		public ICommand MetroPauseCommand { get; }
 		public ICommand MetroStopCommand { get; }
 
@@ -58,7 +58,7 @@ namespace GMM__3.MVVM.ViewModels
 			TimerOpacity = 0.3;
 			TimerText = "TIMER";
 
-			MetroStartCommand = new MetroStartCommand();
+            MetroResumeCommand = new MetroResumeCommand();
 			MetroPauseCommand = new MetroPauseCommand();
 			MetroStopCommand = new MetroStopCommand();
         }

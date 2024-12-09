@@ -7,12 +7,11 @@ using System.Threading.Tasks;
 
 namespace GMM__3.Commands
 {
-    class MetroStartCommand : CommandBase
+    class MetroResumeCommand : CommandBase
     {
         public override void Execute(object? parameter)
         {
-            
-        }
 
+        }
     }
 }

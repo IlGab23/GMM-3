@@ -47,6 +47,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
                 else { _inputText = ""; }
                 PlaceHolderVisibility = String.IsNullOrEmpty(_inputText) ? Visibility.Visible : Visibility.Hidden;
                 OnInputChanged?.Invoke(_inputText);
+                OnPropertyChanged();
             }
         }
 

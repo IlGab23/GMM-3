@@ -53,13 +53,21 @@ namespace GMM__3.MVVM.ViewModels
             CronOpacity = 0.3;
             CronText = "CRON";
 
-            MetroStartCommand = new MetroStartCommand();
+            MetroStartCommand = new MetroClassicStartCommand(this);
             MetroStopCommand = new MetroStopCommand();
         }
 
         private void InputChanged(string obj)
         {
-            BpmValue = int.TryParse(obj, out int objConverted) ? objConverted : 0;
+            int.TryParse(obj, out int objConverted);
+
+            BpmValue = objConverted < 40 ? 40 : objConverted;
+
+        }
+
+        public void StartCommandFlag()
+        {
+            InputComponentViewModel.InputText = BpmValue.ToString();
         }
     }
 }

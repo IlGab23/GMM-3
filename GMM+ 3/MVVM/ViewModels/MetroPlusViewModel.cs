@@ -57,18 +57,25 @@ namespace GMM__3.MVVM.ViewModels
 			TimerOpacity = 0.3;
 			TimerText = "TIMER";
 
-			MetroStartCommand = new MetroStartCommand();
+			MetroStartCommand = new MetroPlusStartCommand(this);
         }
 
         private void StartInputChanged(string obj)
         {
-            StartBpmValue = int.TryParse(obj, out int objConverted) ? objConverted : 0;
+			int.TryParse(obj, out int objConverted);
+            StartBpmValue = objConverted < 40 ? 40 : objConverted;
         }
 		private void StopInputChanged(string obj)
         {
-            StopBpmValue = int.TryParse(obj, out int objConverted) ? objConverted : 0;
-			StartBpmValue.ToString();
+            int.TryParse(obj, out int objConverted);
+            StopBpmValue = objConverted < 40 ? 40 : objConverted;
         }
+
+		public void StartCommandFlag()
+		{
+			BpmStartInputComponentViewModel.InputText = StartBpmValue.ToString();
+			BpmStopInputComponentViewModel.InputText= ((StartBpmValue) + 1).ToString();
+		}
 
 
     }
