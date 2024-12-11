@@ -1,5 +1,7 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.Events;
+using GMM__3.MVVM.Models;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using System;
 using System.Collections.Generic;
@@ -7,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace GMM__3.MVVM.ViewModels
 {
@@ -14,6 +17,12 @@ namespace GMM__3.MVVM.ViewModels
     {
 
         public InputViewModelComponent InputComponentViewModel { get; }
+
+        private readonly BpmStore _bpmStore;
+
+        private MetroClassicModel _metroClassicModel;
+
+        
 
         public int BpmValue { get; set; }
 
@@ -46,8 +55,13 @@ namespace GMM__3.MVVM.ViewModels
 
 
 
-        public MetroClassicViewModel()
+        public MetroClassicViewModel(BpmStore bpmStore)
         {
+
+            _bpmStore = bpmStore;
+
+            _metroClassicModel = new MetroClassicModel(_bpmStore);
+
             InputComponentViewModel = new InputViewModelComponent("BPM");
             InputComponentViewModel.OnInputChanged += InputChanged;
             CronOpacity = 0.3;
@@ -55,6 +69,7 @@ namespace GMM__3.MVVM.ViewModels
 
             MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
             MetroStopCommand = new MetroStopCommand();
+
         }
 
         private void InputChanged(string obj)
@@ -68,6 +83,7 @@ namespace GMM__3.MVVM.ViewModels
         public void StartCommandFlag()
         {
             InputComponentViewModel.InputText = BpmValue.ToString();
+            _bpmStore.BPMChangedEventFlag(BpmValue);
         }
     }
 }

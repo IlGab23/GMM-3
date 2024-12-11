@@ -14,20 +14,22 @@ namespace GMM__3
     {
 
         NavigationStore _navigationStore;
+        BpmStore _bpmStore;
 
         public App()
         {
             _navigationStore = new NavigationStore();
+            _bpmStore = new BpmStore();
         }
 
         protected override void OnStartup(StartupEventArgs e)
         {
-            _navigationStore.CurrentViewModel = new MetroClassicViewModel();
+            _navigationStore.CurrentViewModel = new MetroClassicViewModel(_bpmStore);
             _navigationStore.MetroTypeHeaderStr = "Classico";
 
             MainWindow = new MainWindow()
             {
-                DataContext = new MainWindowViewModel(_navigationStore)
+                DataContext = new MainWindowViewModel(_navigationStore, _bpmStore)
             };
             MainWindow.Show();
 

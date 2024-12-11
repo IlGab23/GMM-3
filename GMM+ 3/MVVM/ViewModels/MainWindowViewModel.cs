@@ -7,12 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace GMM__3.MVVM.ViewModels
 {
     internal class MainWindowViewModel : ViewModelBase
     {
         private readonly NavigationStore _navigationStore;
+        private readonly BpmStore _bpmStore;
         public ViewModelBase currentViewModel => _navigationStore.CurrentViewModel;
 
         private string _metroType;
@@ -97,17 +99,17 @@ namespace GMM__3.MVVM.ViewModels
         public ICommand ToggleMenuCommand { get; }
 
 
-        public MainWindowViewModel(NavigationStore navigationStore)
+        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore)
         {
+            _bpmStore = bpmStore;
             _navigationStore = navigationStore;
             MetroType = navigationStore.MetroTypeHeaderStr;
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
-            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(), "PLUS");
+            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore), "Classico");
+            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore), "PLUS");
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
             ToggleMenuCommand = new ToggleMenuCommand(this);
-
         }
 
         private void OnCurrentViewModelChanged()

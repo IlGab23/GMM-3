@@ -1,5 +1,7 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.Events;
+using GMM__3.MVVM.Models;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using System;
 using System.Collections.Generic;
@@ -12,70 +14,96 @@ namespace GMM__3.MVVM.ViewModels
 {
     internal class MetroPlusViewModel : ViewModelBase
     {
+        private readonly BpmStore _bpmStore;
+        private readonly MetroPlusModel _metroPlusModel;
+        public InputViewModelComponent BpmStartInputComponentViewModel { get; set; }
+        public InputViewModelComponent BpmStopInputComponentViewModel { get; set; }
 
-		public InputViewModelComponent BpmStartInputComponentViewModel { get; set; }
-		public InputViewModelComponent BpmStopInputComponentViewModel { get; set; }
 
-        public int StartBpmValue { get; set; }
-        public int StopBpmValue { get; set; }
+        private int _startBpmValue;
+
+        public int StartBpmValue
+        {
+            get { return _startBpmValue; }
+            set
+            {
+                _startBpmValue = value;
+            }
+        }
+
+        private int _stopBpmValue;
+
+        public int StopBpmValue
+        {
+            get { return _stopBpmValue; }
+            set
+            {
+                _stopBpmValue = _startBpmValue >= value ? (_startBpmValue + 1) : value;
+            }
+        }
 
 
         private string _timerText;
 
-		public string TimerText
-		{
-			get { return _timerText; }
-			set 
-			{
-				_timerText = value;
-				OnPropertyChanged();
-			}
-		}
-
-		private double _timerOpacity;
-
-		public double TimerOpacity
-		{
-			get { return _timerOpacity; }
-			set 
-			{ 
-				_timerOpacity = value;
-				OnPropertyChanged();
-			}
-		}
-
-		public ICommand MetroStartCommand { get; }
-
-        public MetroPlusViewModel()
+        public string TimerText
         {
-			BpmStartInputComponentViewModel = new InputViewModelComponent("START BPM");
-			BpmStopInputComponentViewModel = new InputViewModelComponent("STOP BPM");
+            get { return _timerText; }
+            set
+            {
+                _timerText = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private double _timerOpacity;
+
+        public double TimerOpacity
+        {
+            get { return _timerOpacity; }
+            set
+            {
+                _timerOpacity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public ICommand MetroStartCommand { get; }
+
+        public MetroPlusViewModel(BpmStore bpmStore)
+        {
+            _bpmStore = bpmStore;
+            _metroPlusModel = new MetroPlusModel(_bpmStore);
+
+            BpmStartInputComponentViewModel = new InputViewModelComponent("START BPM");
+            BpmStopInputComponentViewModel = new InputViewModelComponent("STOP BPM");
 
             BpmStartInputComponentViewModel.OnInputChanged += StartInputChanged;
             BpmStopInputComponentViewModel.OnInputChanged += StopInputChanged;
 
-			TimerOpacity = 0.3;
-			TimerText = "TIMER";
+            TimerOpacity = 0.3;
+            TimerText = "TIMER";
 
-			MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
+            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
         }
 
         private void StartInputChanged(string obj)
         {
-			int.TryParse(obj, out int objConverted);
+            int.TryParse(obj, out int objConverted);
             StartBpmValue = objConverted < 40 ? 40 : objConverted;
         }
-		private void StopInputChanged(string obj)
+        private void StopInputChanged(string obj)
         {
             int.TryParse(obj, out int objConverted);
             StopBpmValue = objConverted < 40 ? 40 : objConverted;
         }
 
-		public void StartCommandFlag()
-		{
-			BpmStartInputComponentViewModel.InputText = StartBpmValue.ToString();
-			BpmStopInputComponentViewModel.InputText= ((StartBpmValue) + 1).ToString();
-		}
+        public void StartCommandFlag()
+        {
+            BpmStartInputComponentViewModel.InputText = StartBpmValue.ToString();
+            BpmStopInputComponentViewModel.InputText = StopBpmValue.ToString();
+
+            _bpmStore.StartStopBPMChangedEventFlag(StartBpmValue, StopBpmValue);
+        }
 
 
     }
