@@ -53,7 +53,7 @@ namespace GMM__3.MVVM.ViewModels
             CronOpacity = 0.3;
             CronText = "CRON";
 
-            MetroStartCommand = new MetroClassicStartCommand(this);
+            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
             MetroStopCommand = new MetroStopCommand();
         }
 

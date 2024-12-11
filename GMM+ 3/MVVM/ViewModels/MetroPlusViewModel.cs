@@ -57,7 +57,7 @@ namespace GMM__3.MVVM.ViewModels
 			TimerOpacity = 0.3;
 			TimerText = "TIMER";
 
-			MetroStartCommand = new MetroPlusStartCommand(this);
+			MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
         }
 
         private void StartInputChanged(string obj)

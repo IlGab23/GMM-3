@@ -8,16 +8,18 @@ using System.Threading.Tasks;
 
 namespace GMM__3.Commands
 {
-    class MetroPlusStartCommand : CommandBase
+    class MetroStartCommand : CommandBase
     {
-        private readonly MetroPlusViewModel _viewModel;
-        public MetroPlusStartCommand(MetroPlusViewModel viewModel)
+        private readonly ViewModelBase _viewModel;
+        private readonly Action _startCommandFlag;
+        public MetroStartCommand(ViewModelBase viewModel, Action startCommandFlag)
         {
             _viewModel = viewModel;
+            _startCommandFlag = startCommandFlag;
         }
         public override void Execute(object? parameter)
         {
-            _viewModel.StartCommandFlag();
+            _startCommandFlag();
         }
 
     }
