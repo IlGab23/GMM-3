@@ -109,7 +109,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Width="120" Height="35" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="5">
+                        <Border Width="120" Height="35" Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" BorderThickness="0" CornerRadius="5">
                             <Grid Background="Transparent">
                                 <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center"
                                            FontSize="18"
@@ -123,10 +123,18 @@
             </Setter>
             <Setter Property="Background" Value="#ffa801"/>
             <Setter Property="Foreground" Value="#fff"/>
+            <Setter Property="Opacity" Value="1"/>
         </Style.Setters>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="#c38102"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#111111"/>
+                <Setter Property="Foreground" Value="#ffa801"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.3"/>
             </Trigger>
         </Style.Triggers>
     </Style>

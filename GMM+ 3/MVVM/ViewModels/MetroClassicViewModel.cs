@@ -69,9 +69,10 @@ namespace GMM__3.MVVM.ViewModels
             CronOpacity = 0.3;
             CronText = "CRON";
 
-            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
+            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
         }
+
 
         private void InputChanged(string obj)
         {
@@ -83,7 +84,7 @@ namespace GMM__3.MVVM.ViewModels
 
         public void StartCommandFlag()
         {
-            InputComponentViewModel.InputText = BpmValue.ToString();
+            InputComponentViewModel.InputText = BpmValue < 40 ? 40.ToString() : BpmValue.ToString();
             _bpmStore.BPMChangedEventFlag(BpmValue);
         }
     }

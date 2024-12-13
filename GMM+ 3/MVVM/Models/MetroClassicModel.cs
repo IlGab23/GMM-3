@@ -45,7 +45,10 @@ namespace GMM__3.MVVM.Models
 
         private void OnStopCommandExecuted()
         {
-            _timer.Dispose();
+            if (_timer != null)
+            {
+                _timer.Dispose();
+            }
         }
 
         private void Tick(object state)

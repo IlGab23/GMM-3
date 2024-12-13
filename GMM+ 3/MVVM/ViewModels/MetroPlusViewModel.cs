@@ -16,6 +16,7 @@ namespace GMM__3.MVVM.ViewModels
     {
         private readonly BpmStore _bpmStore;
         private readonly MetroPlusModel _metroPlusModel;
+        private readonly MetroStopFlag _metroStopFlag;
         public InputViewModelComponent BpmStartInputComponentViewModel { get; set; }
         public InputViewModelComponent BpmStopInputComponentViewModel { get; set; }
 
@@ -69,8 +70,9 @@ namespace GMM__3.MVVM.ViewModels
 
         public ICommand MetroStartCommand { get; }
 
-        public MetroPlusViewModel(BpmStore bpmStore)
+        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
         {
+            _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
             _metroPlusModel = new MetroPlusModel(_bpmStore);
 
@@ -83,7 +85,7 @@ namespace GMM__3.MVVM.ViewModels
             TimerOpacity = 0.3;
             TimerText = "TIMER";
 
-            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
+            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag, _metroStopFlag);
         }
 
         private void StartInputChanged(string obj)

@@ -20,6 +20,7 @@ namespace GMM__3.Commands
         public override void Execute(object? parameter)
         {
             _metroStopFlag.StopRunningTimer();
+            _metroStopFlag.ChangeMetroRunningState(false);
         }
     }
 }
