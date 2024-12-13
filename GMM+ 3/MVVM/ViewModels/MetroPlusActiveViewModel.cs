@@ -1,5 +1,6 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,7 @@ namespace GMM__3.MVVM.ViewModels
     {
 
 		private int _bpmValue;
+		private readonly MetroStopFlag _metroStopFlag;
 
 		public int BpmValue
 		{
@@ -53,14 +55,15 @@ namespace GMM__3.MVVM.ViewModels
 		public ICommand MetroPauseCommand { get; }
 		public ICommand MetroStopCommand { get; }
 
-        public MetroPlusActiveViewModel()
+        public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag)
         {
-			TimerOpacity = 0.3;
-			TimerText = "TIMER";
+            _metroStopFlag = metroStopFlag;
+            TimerOpacity = 0.3;
+            TimerText = "TIMER";
 
             MetroResumeCommand = new MetroResumeCommand();
-			MetroPauseCommand = new MetroPauseCommand();
-			MetroStopCommand = new MetroStopCommand();
+            MetroPauseCommand = new MetroPauseCommand();
+            MetroStopCommand = new MetroStopCommand(_metroStopFlag);
         }
 
 

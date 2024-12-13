@@ -19,6 +19,7 @@ namespace GMM__3.MVVM.ViewModels
         public InputViewModelComponent InputComponentViewModel { get; }
 
         private readonly BpmStore _bpmStore;
+        private readonly MetroStopFlag _metroStopFlag;
 
         private MetroClassicModel _metroClassicModel;
 
@@ -55,12 +56,13 @@ namespace GMM__3.MVVM.ViewModels
 
 
 
-        public MetroClassicViewModel(BpmStore bpmStore)
+        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
         {
+            _metroStopFlag = metroStopFlag;
 
             _bpmStore = bpmStore;
 
-            _metroClassicModel = new MetroClassicModel(_bpmStore);
+            _metroClassicModel = new MetroClassicModel(_bpmStore, metroStopFlag);
 
             InputComponentViewModel = new InputViewModelComponent("BPM");
             InputComponentViewModel.OnInputChanged += InputChanged;
@@ -68,8 +70,7 @@ namespace GMM__3.MVVM.ViewModels
             CronText = "CRON";
 
             MetroStartCommand = new MetroStartCommand(this, StartCommandFlag);
-            MetroStopCommand = new MetroStopCommand();
-
+            MetroStopCommand = new MetroStopCommand(_metroStopFlag);
         }
 
         private void InputChanged(string obj)

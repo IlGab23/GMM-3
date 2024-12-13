@@ -15,6 +15,7 @@ namespace GMM__3.MVVM.ViewModels
     {
         private readonly NavigationStore _navigationStore;
         private readonly BpmStore _bpmStore;
+        private readonly MetroStopFlag _metroStopFlag;
         public ViewModelBase currentViewModel => _navigationStore.CurrentViewModel;
 
         private string _metroType;
@@ -99,16 +100,19 @@ namespace GMM__3.MVVM.ViewModels
         public ICommand ToggleMenuCommand { get; }
 
 
-        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore)
+        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag)
         {
+            _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
             _navigationStore = navigationStore;
             MetroType = navigationStore.MetroTypeHeaderStr;
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
-            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore), "PLUS");
-            SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
+            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag), "Classico");
+            //SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag), "PLUS");
+            //SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
+            SwitchToPlusCommand = new NavigateCommand<MetroWIPViewModel>(navigationStore, () => new MetroWIPViewModel(), "WIP");
+            SwitchToFAQCommand = new NavigateCommand<MetroWIPViewModel>(navigationStore, () => new MetroWIPViewModel(), "WIP");
             ToggleMenuCommand = new ToggleMenuCommand(this);
         }
 

@@ -118,6 +118,9 @@
                 <DataTemplate DataType="{x:Type ViewModels:MetroFAQViewModel}">
                     <views:MetroFAQView/>
                 </DataTemplate>
+                <DataTemplate DataType="{x:Type ViewModels:MetroWIPViewModel}">
+                    <views:MetroWIPView/>
+                </DataTemplate>
             </Grid.Resources>
 
             <ContentControl Content="{Binding currentViewModel}"/>
