@@ -1,13 +1,6 @@
 ﻿using GMM__3.Events;
-using System;
-using System.Collections.Generic;
+using NAudio.Wave;
 using System.Diagnostics;
-using System.Linq;
-using System.Media;
-using System.Net;
-using System.Text;
-using System.Threading;
-using System.Windows;
 
 namespace GMM__3.MVVM.Models
 {
@@ -17,16 +10,17 @@ namespace GMM__3.MVVM.Models
         private int _delay;
         private readonly BpmStore _bpmStore;
         private readonly MetroStopFlag _metroStopFlag;
-        //private readonly int _maxTicks = 2000;
+        private AudioFileReader _audioFileReader;
+        private IWavePlayer _wavePlayer;
         private int _ticks;
         private Timer _timer;
-        SoundPlayer BIP;
+        private Stopwatch _stopwatch;
 
         public MetroClassicModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
         {
+            _audioFileReader = new AudioFileReader("Sounds/bep2.mp3");
+            _wavePlayer = new WaveOutEvent();
             _metroStopFlag = metroStopFlag;
-            BIP = new SoundPlayer("Sounds/bep.wav");
-            BIP.Load();
 
             _bpmStore = bpmStore;
 
@@ -35,12 +29,20 @@ namespace GMM__3.MVVM.Models
             _metroStopFlag.stopFlag += OnStopCommandExecuted;
         }
 
+        ~MetroClassicModel()
+        {
+            Debug.WriteLine($"DISPOSED: {this}");
+        }
+
         private void OnStartBpmChanged(int obj)
         {
+            _wavePlayer.Init(_audioFileReader);
+            _stopwatch = new Stopwatch();
             _bpm = obj;
             _delay = 60000 / _bpm;
+            _stopwatch.Start();
             _timer = new Timer(Tick, null, 0, _delay);
-            _ticks = 0;
+            Debug.WriteLine($"Delay: {_delay}");
         }
 
         private void OnStopCommandExecuted()
@@ -48,18 +50,25 @@ namespace GMM__3.MVVM.Models
             if (_timer != null)
             {
                 _timer.Dispose();
+                _stopwatch.Stop();
             }
         }
 
         private void Tick(object state)
         {
-            BIP.Play();
-            _ticks++;
-            Debug.WriteLine($"Timer Tick: {_ticks}");
-            //if (_ticks == _maxTicks)
-            //{
-            //    _timer.Dispose();
-            //}
+            _stopwatch.Stop();
+            _audioFileReader.Position = 0;
+            _wavePlayer.Play();
+            Debug.WriteLine($"SP: {_stopwatch.ElapsedMilliseconds}");
+            _stopwatch.Restart();
+        }
+
+        public void Dispose()
+        {
+            _audioFileReader.Dispose();
+            _wavePlayer.Dispose();
+            _bpmStore.StartBPMChanged -= OnStartBpmChanged;
+            _metroStopFlag.stopFlag -= OnStopCommandExecuted;
         }
     }
 }

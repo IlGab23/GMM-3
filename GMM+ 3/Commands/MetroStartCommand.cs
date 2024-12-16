@@ -11,16 +11,19 @@ namespace GMM__3.Commands
 {
     class MetroStartCommand : CommandBase
     {
-        private readonly ViewModelBase _viewModel;
-        private readonly Action _startCommandFlag;
+        private ViewModelBase _viewModel;
         private readonly MetroStopFlag _metroStopFlag;
-        public MetroStartCommand(ViewModelBase viewModel, Action startCommandFlag, MetroStopFlag metroStopFlag)
+        public MetroStartCommand(ViewModelBase viewModel, MetroStopFlag metroStopFlag)
         {
             _viewModel = viewModel;
-            _startCommandFlag = startCommandFlag;
             _metroStopFlag = metroStopFlag;
 
             _metroStopFlag.IsMetroStateChanged += OnMetroStateChanged;
+        }
+
+        ~MetroStartCommand()
+        {
+
         }
 
         public override bool CanExecute(object? parameter)
@@ -29,12 +32,18 @@ namespace GMM__3.Commands
         }
         public override void Execute(object? parameter)
         {
-            _startCommandFlag();
+            _viewModel.StartCommandFlag();
             _metroStopFlag.ChangeMetroRunningState(true);
         }
         private void OnMetroStateChanged(bool obj)
         {
             OnCanExecuteChanged();
+        }
+
+        public void Dispose()
+        {
+            _metroStopFlag.IsMetroStateChanged -= OnMetroStateChanged;
+            _viewModel = null;
         }
 
     }

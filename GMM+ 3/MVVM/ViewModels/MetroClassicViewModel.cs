@@ -5,6 +5,7 @@ using GMM__3.MVVM.Models;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,7 +17,7 @@ namespace GMM__3.MVVM.ViewModels
     class MetroClassicViewModel : ViewModelBase
     {
 
-        public InputViewModelComponent InputComponentViewModel { get; }
+        public InputViewModelComponent InputComponentViewModel { get; set; }
 
         private readonly BpmStore _bpmStore;
         private readonly MetroStopFlag _metroStopFlag;
@@ -51,8 +52,8 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
-        public ICommand MetroStartCommand { get; }
-        public ICommand MetroStopCommand { get; }
+        public ICommand MetroStartCommand { get; set; }
+        public ICommand MetroStopCommand { get; set; }
 
 
 
@@ -69,8 +70,14 @@ namespace GMM__3.MVVM.ViewModels
             CronOpacity = 0.3;
             CronText = "CRON";
 
-            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag, _metroStopFlag);
+            MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
+        }
+
+
+        ~MetroClassicViewModel()
+        {
+            Debug.WriteLine($"DISPOSED: {this}");
         }
 
 
@@ -82,10 +89,24 @@ namespace GMM__3.MVVM.ViewModels
 
         }
 
-        public void StartCommandFlag()
+        public override void StartCommandFlag()
         {
             InputComponentViewModel.InputText = BpmValue < 40 ? 40.ToString() : BpmValue.ToString();
             _bpmStore.BPMChangedEventFlag(BpmValue);
+        }
+
+        public override void Dispose()
+        {
+            InputComponentViewModel.OnInputChanged -= InputChanged;
+
+            InputComponentViewModel = null;
+            _metroClassicModel.Dispose();
+            _metroClassicModel = null;
+
+            var command = MetroStartCommand as MetroStartCommand;
+            command?.Dispose();
+
+            base.Dispose();
         }
     }
 }

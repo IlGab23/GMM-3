@@ -14,6 +14,8 @@ namespace GMM__3.Events
 			get => _currentViewModel;
 			set
 			{
+				_currentViewModel?.Dispose();
+
                 _currentViewModel = value;
 				CurrentViewModelChanged?.Invoke();
 			}

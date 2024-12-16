@@ -85,7 +85,7 @@ namespace GMM__3.MVVM.ViewModels
             TimerOpacity = 0.3;
             TimerText = "TIMER";
 
-            MetroStartCommand = new MetroStartCommand(this, StartCommandFlag, _metroStopFlag);
+            MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
         }
 
         private void StartInputChanged(string obj)
@@ -99,7 +99,7 @@ namespace GMM__3.MVVM.ViewModels
             StopBpmValue = objConverted < 40 ? 40 : objConverted;
         }
 
-        public void StartCommandFlag()
+        public override void StartCommandFlag()
         {
             BpmStartInputComponentViewModel.InputText = StartBpmValue.ToString();
             BpmStopInputComponentViewModel.InputText = StopBpmValue.ToString();
