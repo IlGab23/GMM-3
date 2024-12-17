@@ -10,7 +10,7 @@ namespace GMM__3.MVVM.ViewModels
 {
     class MetroFAQViewModel : ViewModelBase
     {
-		private readonly JsonQuery _jsonQuery = new JsonQuery();
+		private readonly JsonQuery _jsonQuery;
 		private string _dataText;
 
 		public string DataText
@@ -25,7 +25,9 @@ namespace GMM__3.MVVM.ViewModels
 
         public MetroFAQViewModel()
         {
-			DataText = _jsonQuery.MyFAQMessage;
+			_jsonQuery = new JsonQuery();
+
+            DataText = _jsonQuery.MyFAQMessage;
         }
 
 
