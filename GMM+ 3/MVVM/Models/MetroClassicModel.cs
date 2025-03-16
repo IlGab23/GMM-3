@@ -12,14 +12,20 @@ namespace GMM__3.MVVM.Models
         private readonly MetroStopFlag _metroStopFlag;
         private AudioFileReader _audioFileReader;
         private IWavePlayer _wavePlayer;
+
         private int _ticks;
-        private Timer _timer;
+        private PeriodicTimer _timer;
         private Stopwatch _stopwatch;
 
         public MetroClassicModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
         {
-            _audioFileReader = new AudioFileReader("Sounds/bep2.mp3");
-            _wavePlayer = new WaveOutEvent();
+            _audioFileReader = new AudioFileReader("Sounds/bep2.wav");
+            _wavePlayer = new WaveOutEvent()
+            {
+                DesiredLatency = 40
+            };
+            _wavePlayer.Init(_audioFileReader);
+            _audioFileReader.Volume = 1f;
             _metroStopFlag = metroStopFlag;
 
             _bpmStore = bpmStore;
@@ -36,13 +42,33 @@ namespace GMM__3.MVVM.Models
 
         private void OnStartBpmChanged(int obj)
         {
-            _wavePlayer.Init(_audioFileReader);
             _stopwatch = new Stopwatch();
             _bpm = obj;
             _delay = 60000 / _bpm;
+            _timer = new PeriodicTimer(TimeSpan.FromMilliseconds(_delay));
             _stopwatch.Start();
-            _timer = new Timer(Tick, null, 0, _delay);
+            ExecuteTask();
+            
             Debug.WriteLine($"Delay: {_delay}");
+        }
+
+        private async Task ExecuteTask()
+        {
+            while (await _timer.WaitForNextTickAsync())
+            {
+                await TickTask();
+            }
+        }
+
+        private async Task TickTask()
+        {
+            _stopwatch.Stop();
+            _wavePlayer.Stop();
+            _audioFileReader.Position = 0;
+            _wavePlayer.Play();
+            Debug.WriteLine($"SP: {_stopwatch.ElapsedMilliseconds}");
+            Debug.WriteLine(DateTime.Now.ToString("O"));
+            _stopwatch.Restart();
         }
 
         private void OnStopCommandExecuted()
@@ -51,16 +77,8 @@ namespace GMM__3.MVVM.Models
             {
                 _timer.Dispose();
                 _stopwatch.Stop();
+                _wavePlayer.Stop();
             }
-        }
-
-        private void Tick(object state)
-        {
-            _stopwatch.Stop();
-            _audioFileReader.Position = 0;
-            _wavePlayer.Play();
-            Debug.WriteLine($"SP: {_stopwatch.ElapsedMilliseconds}");
-            _stopwatch.Restart();
         }
 
         public void Dispose()

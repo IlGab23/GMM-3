@@ -142,12 +142,16 @@
         </Grid>
 
         <Image Grid.Row="1" Grid.Column="1"
-                Source="/Images/BackgroundAngle.png" 
                 Width="225" Height="225"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
                 Margin="{Binding BackgroundAngleMargin}"
-               Visibility="{Binding BackgroundAngleVisibility}"/>
+                Visibility="{Binding BackgroundAngleVisibility}">
+            <Image.Source>
+                <BitmapImage DecodePixelWidth="225"
+                            UriSource="/Images/BackgroundAngle.png"/>
+            </Image.Source>
+        </Image>
 
     </Grid>
 </Window>
