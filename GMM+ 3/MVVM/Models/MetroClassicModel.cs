@@ -1,6 +1,7 @@
 ﻿using GMM__3.Events;
 using NAudio.Wave;
 using System.Diagnostics;
+using System.IO;
 
 namespace GMM__3.MVVM.Models
 {
@@ -10,7 +11,7 @@ namespace GMM__3.MVVM.Models
         private int _delay;
         private readonly BpmStore _bpmStore;
         private readonly MetroStopFlag _metroStopFlag;
-        private AudioFileReader _audioFileReader;
+        private WaveFileReader _waveFileReader;
         private IWavePlayer _wavePlayer;
 
         private int _ticks;
@@ -19,13 +20,14 @@ namespace GMM__3.MVVM.Models
 
         public MetroClassicModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
         {
-            _audioFileReader = new AudioFileReader("Sounds/bep2.wav");
+            //_audioFileReader = new AudioFileReader("Sounds/bep2.wav");
+            MemoryStream AudioFile = new MemoryStream(Properties.Resources.bep1);
+            _waveFileReader = new WaveFileReader(AudioFile);
             _wavePlayer = new WaveOutEvent()
             {
                 DesiredLatency = 40
             };
-            _wavePlayer.Init(_audioFileReader);
-            _audioFileReader.Volume = 1f;
+            _wavePlayer.Init(_waveFileReader);
             _metroStopFlag = metroStopFlag;
 
             _bpmStore = bpmStore;
@@ -64,7 +66,7 @@ namespace GMM__3.MVVM.Models
         {
             _stopwatch.Stop();
             _wavePlayer.Stop();
-            _audioFileReader.Position = 0;
+            _waveFileReader.Position = 0;
             _wavePlayer.Play();
             Debug.WriteLine($"SP: {_stopwatch.ElapsedMilliseconds}");
             Debug.WriteLine(DateTime.Now.ToString("O"));
@@ -83,7 +85,7 @@ namespace GMM__3.MVVM.Models
 
         public void Dispose()
         {
-            _audioFileReader.Dispose();
+            _waveFileReader.Dispose();
             _wavePlayer.Dispose();
             _bpmStore.StartBPMChanged -= OnStartBpmChanged;
             _metroStopFlag.stopFlag -= OnStopCommandExecuted;
