@@ -21,13 +21,14 @@ namespace GMM__3.MVVM.Models
         public MetroClassicModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
         {
             //_audioFileReader = new AudioFileReader("Sounds/bep2.wav");
-            MemoryStream AudioFile = new MemoryStream(Properties.Resources.bep1);
+            MemoryStream AudioFile = new MemoryStream(Properties.Resources.bep2);
             _waveFileReader = new WaveFileReader(AudioFile);
             _wavePlayer = new WaveOutEvent()
             {
                 DesiredLatency = 40
             };
             _wavePlayer.Init(_waveFileReader);
+            _wavePlayer.Volume = 1f;
             _metroStopFlag = metroStopFlag;
 
             _bpmStore = bpmStore;

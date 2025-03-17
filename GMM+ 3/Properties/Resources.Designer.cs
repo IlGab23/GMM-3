@@ -79,5 +79,15 @@ namespace GMM__3.Properties {
                 return ((byte[])(obj));
             }
         }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Byte[].
+        /// </summary>
+        internal static byte[] bep3 {
+            get {
+                object obj = ResourceManager.GetObject("bep3", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
     }
 }
