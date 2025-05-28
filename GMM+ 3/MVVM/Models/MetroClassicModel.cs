@@ -1,4 +1,5 @@
-﻿using GMM__3.Events;
+﻿using GMM__3.Core;
+using GMM__3.Events;
 using NAudio.Wave;
 using System.Diagnostics;
 using System.IO;
@@ -11,27 +12,19 @@ namespace GMM__3.MVVM.Models
         private int _delay;
         private readonly BpmStore _bpmStore;
         private readonly MetroStopFlag _metroStopFlag;
-        private WaveFileReader _waveFileReader;
-        private IWavePlayer _wavePlayer;
+        private readonly AudioMaster _audioMaster;
 
         private int _ticks;
         private PeriodicTimer _timer;
         private Stopwatch _stopwatch;
 
-        public MetroClassicModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
+        public MetroClassicModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster)
         {
-            //_audioFileReader = new AudioFileReader("Sounds/bep2.wav");
-            MemoryStream AudioFile = new MemoryStream(Properties.Resources.bep2);
-            _waveFileReader = new WaveFileReader(AudioFile);
-            _wavePlayer = new WaveOutEvent()
-            {
-                DesiredLatency = 40
-            };
-            _wavePlayer.Init(_waveFileReader);
-            _wavePlayer.Volume = 1f;
             _metroStopFlag = metroStopFlag;
 
             _bpmStore = bpmStore;
+
+            _audioMaster = audioMaster;
 
 
             _bpmStore.StartBPMChanged += OnStartBpmChanged;
@@ -66,9 +59,9 @@ namespace GMM__3.MVVM.Models
         private async Task TickTask()
         {
             _stopwatch.Stop();
-            _wavePlayer.Stop();
-            _waveFileReader.Position = 0;
-            _wavePlayer.Play();
+            _audioMaster.wavePlayer.Stop();
+            _audioMaster.waveFileReader.Position = 0;
+            _audioMaster.wavePlayer.Play();
             Debug.WriteLine($"SP: {_stopwatch.ElapsedMilliseconds}");
             Debug.WriteLine(DateTime.Now.ToString("O"));
             _stopwatch.Restart();
@@ -80,14 +73,12 @@ namespace GMM__3.MVVM.Models
             {
                 _timer.Dispose();
                 _stopwatch.Stop();
-                _wavePlayer.Stop();
+                _audioMaster.wavePlayer.Stop();
             }
         }
 
         public void Dispose()
         {
-            _waveFileReader.Dispose();
-            _wavePlayer.Dispose();
             _bpmStore.StartBPMChanged -= OnStartBpmChanged;
             _metroStopFlag.stopFlag -= OnStopCommandExecuted;
         }

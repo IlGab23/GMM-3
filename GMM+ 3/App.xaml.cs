@@ -1,8 +1,10 @@
-﻿using GMM__3.Events;
+﻿using GMM__3.Core;
+using GMM__3.Events;
 using GMM__3.MVVM.ViewModels;
 using GMM__3.MVVM.Views;
 using System.Configuration;
 using System.Data;
+using System.Diagnostics;
 using System.Windows;
 
 namespace GMM__3
@@ -16,22 +18,29 @@ namespace GMM__3
         NavigationStore _navigationStore;
         BpmStore _bpmStore;
         MetroStopFlag _metroStopFlag;
+        SoundStore _soundStore;
+
+        AudioMaster _audioMaster;
 
         public App()
         {
             _navigationStore = new NavigationStore();
             _bpmStore = new BpmStore();
             _metroStopFlag = new MetroStopFlag();
+            _soundStore = new SoundStore();
+
+            _audioMaster = new AudioMaster(_soundStore);
         }
 
         protected override void OnStartup(StartupEventArgs e)
         {
-            _navigationStore.CurrentViewModel = new MetroClassicViewModel(_bpmStore, _metroStopFlag);
+            _navigationStore.CurrentViewModel = new MetroClassicViewModel(_bpmStore, _metroStopFlag, _audioMaster);
             _navigationStore.MetroTypeHeaderStr = "Classico";
+            _soundStore.ChangeSound(0);
 
             MainWindow = new MainWindow()
             {
-                DataContext = new MainWindowViewModel(_navigationStore, _bpmStore, _metroStopFlag)
+                DataContext = new MainWindowViewModel(_navigationStore, _bpmStore, _metroStopFlag, _audioMaster)
             };
             MainWindow.Show();
 

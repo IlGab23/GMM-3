@@ -57,13 +57,13 @@ namespace GMM__3.MVVM.ViewModels
 
 
 
-        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
+        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster)
         {
             _metroStopFlag = metroStopFlag;
 
             _bpmStore = bpmStore;
 
-            _metroClassicModel = new MetroClassicModel(_bpmStore, metroStopFlag);
+            _metroClassicModel = new MetroClassicModel(_bpmStore, metroStopFlag, audioMaster);
 
             InputComponentViewModel = new InputViewModelComponent("BPM");
             InputComponentViewModel.OnInputChanged += InputChanged;

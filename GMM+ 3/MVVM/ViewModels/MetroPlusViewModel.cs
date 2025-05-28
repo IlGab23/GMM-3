@@ -15,7 +15,7 @@ namespace GMM__3.MVVM.ViewModels
     internal class MetroPlusViewModel : ViewModelBase
     {
         private readonly BpmStore _bpmStore;
-        private readonly MetroPlusModel _metroPlusModel;
+        private MetroPlusModel _metroPlusModel;
         private readonly MetroStopFlag _metroStopFlag;
         public InputViewModelComponent BpmStartInputComponentViewModel { get; set; }
         public InputViewModelComponent BpmStopInputComponentViewModel { get; set; }
@@ -70,11 +70,11 @@ namespace GMM__3.MVVM.ViewModels
 
         public ICommand MetroStartCommand { get; }
 
-        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag)
+        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
-            _metroPlusModel = new MetroPlusModel(_bpmStore);
+            _metroPlusModel = new MetroPlusModel(_bpmStore, metroStopFlag, audioMaster);
 
             BpmStartInputComponentViewModel = new InputViewModelComponent("START BPM");
             BpmStopInputComponentViewModel = new InputViewModelComponent("STOP BPM");
@@ -105,6 +105,19 @@ namespace GMM__3.MVVM.ViewModels
             BpmStopInputComponentViewModel.InputText = StopBpmValue.ToString();
 
             _bpmStore.StartStopBPMChangedEventFlag(StartBpmValue, StopBpmValue);
+        }
+
+        public override void Dispose()
+        {
+            BpmStartInputComponentViewModel.OnInputChanged -= StartInputChanged;
+            BpmStopInputComponentViewModel.OnInputChanged -= StopInputChanged;
+
+            _metroPlusModel = null;
+
+            BpmStartInputComponentViewModel = null;
+            BpmStopInputComponentViewModel = null;
+
+            base.Dispose();
         }
 
 
