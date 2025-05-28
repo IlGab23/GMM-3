@@ -100,7 +100,7 @@ namespace GMM__3.MVVM.ViewModels
         public ICommand ToggleMenuCommand { get; }
 
 
-        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag)
+        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
@@ -108,8 +108,8 @@ namespace GMM__3.MVVM.ViewModels
             MetroType = navigationStore.MetroTypeHeaderStr;
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
-            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag), "PLUS");
+            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster), "Classico");
+            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster), "PLUS");
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
             ToggleMenuCommand = new ToggleMenuCommand(this);
         }
