@@ -29,7 +29,10 @@ namespace GMM__3.Commands
         }
         public override void Execute(object? parameter)
         {
-            _navigationStore.MetroTypeHeaderStr = _metroType;
+            if (!string.IsNullOrEmpty(_metroType))
+            {
+                _navigationStore.MetroTypeHeaderStr = _metroType;
+            }
             _navigationStore.CurrentViewModel = _createNewViewModel();
         }
     }
