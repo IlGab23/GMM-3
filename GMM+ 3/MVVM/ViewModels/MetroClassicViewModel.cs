@@ -102,6 +102,7 @@ namespace GMM__3.MVVM.ViewModels
             InputComponentViewModel = null;
             _metroClassicModel.Dispose();
             _metroClassicModel = null;
+            _metroStopFlag.ChangeMetroRunningState(false);
 
             var command = MetroStartCommand as MetroStartCommand;
             command?.Dispose();

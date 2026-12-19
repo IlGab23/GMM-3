@@ -72,16 +72,12 @@ namespace GMM__3.MVVM.ViewModels
 
         public ICommand MetroStartCommand { get; }
 
-        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, NavigationStore navigationStore, MetroPlusModel? metroPlusModel)
+        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, NavigationStore navigationStore)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
             _audioMaster = audioMaster;
-            if (metroPlusModel == null)
-            {
-                _metroPlusModel = new MetroPlusModel(_bpmStore, metroStopFlag, _audioMaster);
-            }
-            else { _metroPlusModel = metroPlusModel; }
+            _metroPlusModel = new MetroPlusModel(_bpmStore, metroStopFlag, _audioMaster);
             _navigationStore = navigationStore;
 
             BpmStartInputComponentViewModel = new InputViewModelComponent("START BPM");

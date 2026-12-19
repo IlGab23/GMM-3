@@ -115,7 +115,7 @@ namespace GMM__3.MVVM.ViewModels
         private void OnStopCommandExecuted()
 		{
 
-			new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _metroPlusModel)).Execute(null);
+			new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore)).Execute(null);
 		}
 
         private void OnSecondPassed(int minutes, int seconds) 
@@ -150,7 +150,9 @@ namespace GMM__3.MVVM.ViewModels
             (MetroPauseCommand as MetroPauseCommand)?.Dispose();
             (MetroResumeCommand as MetroResumeCommand)?.Dispose();
 
+			_metroPlusModel.Dispose();
             _metroPlusModel = null;
+			_metroStopFlag.ChangeMetroRunningState(false);
 			InputTimerViewModelComponent = null;
 
 			base.Dispose();
