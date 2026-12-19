@@ -1,0 +1,49 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore "GMM+ 3.sln"
+
+      - name: Build
+        run: |
+          $latestTag = (git tag --sort=-v:refname | Select-Object -First 1)
+          if (-not $latestTag) {
+            $baseVersion = "0.0.0"
+          } else {
+            $baseVersion = $latestTag.TrimStart('v')
+          }
+          $fullVersion = "$baseVersion-build.$env:GITHUB_RUN_NUMBER"
+
+          echo "Compiling version: $fullVersion"
+          dotnet build "GMM+ 3.sln" --configuration Release --no-restore /p:Version="$fullVersion"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GMM-3-build
+          path: "GMM+ 3/bin/Release/**"
+          retention-days: 30
