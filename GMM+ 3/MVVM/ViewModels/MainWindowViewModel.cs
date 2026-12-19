@@ -109,7 +109,7 @@ namespace GMM__3.MVVM.ViewModels
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
             SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster), "PLUS");
+            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, null), "PLUS");
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
             ToggleMenuCommand = new ToggleMenuCommand(this);
         }
