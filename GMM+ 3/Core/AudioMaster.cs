@@ -1,98 +1,76 @@
 ﻿using GMM__3.Events;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
-using System.Diagnostics;
-using System.Media;
 using System.IO;
-using System.Windows.Media;
 
 namespace GMM__3.Core
 {
     class AudioMaster
     {
-
-        private WaveFileReader waveFileReader;
-        private IWavePlayer? wavePlayer;
-
-        MemoryStream AudioFile;
-
         private readonly SoundStore _soundStore;
+        private float[]? _clickSamples;
+        private WaveFormat? _waveFormat;
+        private IWavePlayer? _wavePlayer;
+        private MetronomeSampleProvider? _metronomeProvider;
 
-        public AudioMaster(SoundStore soundStore) 
+        public AudioMaster(SoundStore soundStore)
         {
-            // Initialize audio system or any audio-related components here
-            // This could include setting up audio devices, loading sound files, etc.
-
             _soundStore = soundStore;
-
-            _soundStore.SoundChanged += onSoundChanged;
+            _soundStore.SoundChanged += OnSoundChanged;
         }
 
-        public void onSoundChanged(byte[] soundResource)
+        private void OnSoundChanged(byte[] soundResource)
         {
-            if (AudioFile != null)
-            {
-                AudioFile.Dispose();
-                Debug.WriteLine("AudioFile disposed");
-            }
-            if (wavePlayer != null)
-            {
-                wavePlayer.Dispose();
-                Debug.WriteLine("wavePlayer disposed");
-            }
-            if (waveFileReader != null)
-            {
-                waveFileReader.Dispose();
-                Debug.WriteLine("waveFileReader disposed");
-            }
-            AudioFile = new MemoryStream(soundResource);
+            Stop();
 
-            waveFileReader = new WaveFileReader(AudioFile);
-        }
+            using var audioStream = new MemoryStream(soundResource);
+            using var reader = new WaveFileReader(audioStream);
+            ISampleProvider sampleProvider = reader.ToSampleProvider();
 
-        public void InitializeMetroAudioMaster(bool useEventSync, int? latencyBuffer, float volume)
-        {
-            if (latencyBuffer == null)
-            {
-                wavePlayer = new WasapiOut();
-            }
-            else
-            {
-                wavePlayer = new WasapiOut(AudioClientShareMode.Shared, useEventSync, (int)latencyBuffer); 
-            }
-            wavePlayer.Init(waveFileReader);
-            wavePlayer.Volume = volume;
-        }
+            _waveFormat = sampleProvider.WaveFormat;
 
-        public void DestroyMetroBuffer()
-        {
-            if (wavePlayer != null)
+            var samples = new List<float>();
+            float[] readBuffer = new float[sampleProvider.WaveFormat.SampleRate * sampleProvider.WaveFormat.Channels];
+            int samplesRead;
+            while ((samplesRead = sampleProvider.Read(readBuffer, 0, readBuffer.Length)) > 0)
             {
-                wavePlayer.Dispose();
-                wavePlayer = null;
-            }
-            Debug.WriteLine(wavePlayer == null ? "wavePlayer is null" : "wavePlayer is not null");
-            waveFileReader.Position = 0; // Reset the position of the wave file reader to the beginning
-        }
-
-        public async Task PlayAudioMasterSound()
-        {
-            try
-            {
-                if (wavePlayer != null)
+                for (int i = 0; i < samplesRead; i++)
                 {
-                    wavePlayer?.Stop(); // Stop the player if it's currently playing
-                    waveFileReader.Position = 0; // Reset the position of the wave file reader to the beginning
-                    wavePlayer?.Play(); // Start playing the audio file
+                    samples.Add(readBuffer[i]);
                 }
             }
-            catch(NullReferenceException)
-            {
-                Debug.WriteLine("[PlayAudioMasterSound]: Operation Cancelled");
-            }
+
+            _clickSamples = samples.ToArray();
         }
 
+        public void Start(double bpm, float volume = 1f)
+        {
+            if (_clickSamples == null || _waveFormat == null)
+                return;
 
+            Stop();
 
+            _metronomeProvider = new MetronomeSampleProvider(_clickSamples, _waveFormat, bpm);
+            _wavePlayer = new WasapiOut(AudioClientShareMode.Shared, false, 50);
+            _wavePlayer.Init(_metronomeProvider);
+            _wavePlayer.Volume = volume;
+            _wavePlayer.Play();
+        }
+
+        public void SetBpm(double bpm)
+        {
+            _metronomeProvider?.SetBpm(bpm);
+        }
+
+        public void Stop()
+        {
+            if (_wavePlayer != null)
+            {
+                _wavePlayer.Stop();
+                _wavePlayer.Dispose();
+                _wavePlayer = null;
+            }
+            _metronomeProvider = null;
+        }
     }
 }
