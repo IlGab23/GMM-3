@@ -1,11 +1,6 @@
 ﻿using GMM__3.Core;
 using GMM__3.Events;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.MVVM.Models
 {
@@ -19,11 +14,9 @@ namespace GMM__3.MVVM.Models
 
         private PeriodicTimer _displayTimer;
         private PeriodicTimer _incrementBPMTimer;
-        private PeriodicTimer _soundTimer;
 
         private CancellationTokenSource _displayCts;
         private CancellationTokenSource _incrementBPMCts;
-        private CancellationTokenSource _soundCts;
 
         private int _remainingMinutes, _remainingSeconds, _actualBPM;
 
@@ -89,10 +82,6 @@ namespace GMM__3.MVVM.Models
         {
             int timerInSeconds = (_remainingMinutes * 60) + _remainingSeconds;
             int bpmDelta = _stopBPM - _actualBPM;
-            int delay = 60000 / _actualBPM;
-
-            _soundCts = new CancellationTokenSource();
-            _soundTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(delay));
 
             if(timerInSeconds > 0)
             {
@@ -109,19 +98,16 @@ namespace GMM__3.MVVM.Models
                 }
             }
 
-            _audioMaster.InitializeMetroAudioMaster(true, 10, 1f);
-            ExecuteSoundTimer(_soundCts.Token);
+            _audioMaster.Start(_actualBPM);
 
         }
         private void StopTimers()
         {
             _displayCts?.Cancel();
             _incrementBPMCts?.Cancel();
-            _soundCts?.Cancel();
             _displayTimer?.Dispose();
             _incrementBPMTimer?.Dispose();
-            _soundTimer?.Dispose();
-            _audioMaster?.DestroyMetroBuffer();
+            _audioMaster?.Stop();
         }
 
         public void Pause()
@@ -183,31 +169,13 @@ namespace GMM__3.MVVM.Models
             if (_actualBPM < _stopBPM)
             {
                 _actualBPM++;
+                _audioMaster?.SetBpm(_actualBPM);
                 OnBPMChanged?.Invoke(_actualBPM);
             }
             else
             {
                 _incrementBPMTimer?.Dispose();
                 _incrementBPMCts?.Cancel();
-            }
-        }
-
-        private async Task ExecuteSoundTimer(CancellationToken token)
-        {
-            try
-            {
-                do
-                {
-                    double delay = 60000 / _actualBPM;
-                    await _audioMaster.PlayAudioMasterSound();
-                    _soundTimer.Period = TimeSpan.FromMilliseconds(delay);
-                }
-                while (await _soundTimer.WaitForNextTickAsync(token));
-
-            }
-            catch (OperationCanceledException e)
-            {
-                Debug.WriteLine(e.Message);
             }
         }
 

@@ -1,5 +1,4 @@
-﻿using GMM__3.Core.GMM__3.Core;
-using GMM__3.Events;
+﻿using GMM__3.Events;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 using System.IO;
