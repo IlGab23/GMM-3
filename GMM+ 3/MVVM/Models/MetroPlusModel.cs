@@ -81,25 +81,57 @@ namespace GMM__3.MVVM.Models
                 _remainingSeconds = _secondsInputValue;
                 _actualBPM = _startBPM;
 
-                int timerInSeconds = (_remainingMinutes * 60) + _remainingSeconds;
-                int incrementDelay = (timerInSeconds * 1000) / (_stopBPM - _startBPM);
-                int delay = 60000 / _actualBPM;
+                StartTimers();
+            }
+        }
 
-                _displayTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000));
-                _incrementBPMTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(incrementDelay));
-                _soundTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(delay));
+        private void StartTimers()
+        {
+            int timerInSeconds = (_remainingMinutes * 60) + _remainingSeconds;
+            int bpmDelta = _stopBPM - _actualBPM;
+            int delay = 60000 / _actualBPM;
 
+            _soundCts = new CancellationTokenSource();
+            _soundTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(delay));
 
+            if(timerInSeconds > 0)
+            {
                 _displayCts = new CancellationTokenSource();
-                _incrementBPMCts = new CancellationTokenSource();
-
-                _soundCts = new CancellationTokenSource();
+                _displayTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000));
 
                 ExecuteDisplayTimer(_displayCts.Token);
-                ExecuteIncrementBPMTimer(_incrementBPMCts.Token);
-                _audioMaster.InitializeMetroAudioMaster(true, 10, 1f);
-                ExecuteSoundTimer(_soundCts.Token);
+                if(bpmDelta > 0)
+                {
+                    int incrementDelay = Math.Max(1, (timerInSeconds * 1000) / bpmDelta);
+                    _incrementBPMCts = new CancellationTokenSource();
+                    _incrementBPMTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(incrementDelay));
+                    ExecuteIncrementBPMTimer(_incrementBPMCts.Token);
+                }
             }
+
+            _audioMaster.InitializeMetroAudioMaster(true, 10, 1f);
+            ExecuteSoundTimer(_soundCts.Token);
+
+        }
+        private void StopTimers()
+        {
+            _displayCts?.Cancel();
+            _incrementBPMCts?.Cancel();
+            _soundCts?.Cancel();
+            _displayTimer?.Dispose();
+            _incrementBPMTimer?.Dispose();
+            _soundTimer?.Dispose();
+            _audioMaster?.DestroyMetroBuffer();
+        }
+
+        public void Pause()
+        {
+            StopTimers();
+        }
+
+        public void Resume()
+        {
+            StartTimers();
         }
 
         private async Task ExecuteDisplayTimer(CancellationToken token)
@@ -155,7 +187,7 @@ namespace GMM__3.MVVM.Models
             }
             else
             {
-                _incrementBPMTimer.Dispose();
+                _incrementBPMTimer?.Dispose();
                 _incrementBPMCts?.Cancel();
             }
         }
@@ -170,7 +202,7 @@ namespace GMM__3.MVVM.Models
                     await _audioMaster.PlayAudioMasterSound();
                     _soundTimer.Period = TimeSpan.FromMilliseconds(delay);
                 }
-                while (await _soundTimer.WaitForNextTickAsync(_soundCts.Token));
+                while (await _soundTimer.WaitForNextTickAsync(token));
 
             }
             catch (OperationCanceledException e)
@@ -181,12 +213,7 @@ namespace GMM__3.MVVM.Models
 
         private void OnStopCommandExecuted()
         {
-            _displayCts?.Cancel();
-            _incrementBPMCts?.Cancel();
-            _soundCts?.Cancel();
-            _displayTimer?.Dispose();
-            _incrementBPMTimer?.Dispose();
-            _soundTimer?.Dispose();
+            StopTimers();
         }
 
         private void OnBpmListChanged(List<int> list)
@@ -197,12 +224,7 @@ namespace GMM__3.MVVM.Models
 
         public void Dispose()
         {
-            _displayCts?.Cancel();
-            _incrementBPMCts?.Cancel();
-            _soundCts?.Cancel();
-            _displayTimer?.Dispose();
-            _incrementBPMTimer?.Dispose();
-            _soundTimer?.Dispose();
+            StopTimers();
 
             _bpmStore.StartStopBPMChanged -= OnBpmListChanged;
             _metroStopFlag.stopFlag -= OnStopCommandExecuted;

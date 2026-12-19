@@ -16,6 +16,7 @@ namespace GMM__3.MVVM.ViewModels
 {
     internal class MetroPlusActiveViewModel : ViewModelBase
     {
+		public event Action? PauseStateChanged;
 
 		private int _bpmValue;
 		private readonly MetroStopFlag _metroStopFlag;
@@ -65,6 +66,18 @@ namespace GMM__3.MVVM.ViewModels
 			}
 		}
 
+		private bool _isPaused = false;
+
+		public bool IsPaused
+		{
+			get { return _isPaused;  }
+			private set {
+				_isPaused = value; 
+				PauseStateChanged?.Invoke();
+			}
+		}
+
+
 		public ICommand MetroResumeCommand { get; }
 		public ICommand MetroPauseCommand { get; }
 		public ICommand MetroStopCommand { get; }
@@ -86,8 +99,8 @@ namespace GMM__3.MVVM.ViewModels
 
 			InputTimerViewModelComponent = new InputTimerViewModelComponent(false, _startMinutes.ToString(), _startSeconds.ToString());
 
-            MetroResumeCommand = new MetroResumeCommand();
-            MetroPauseCommand = new MetroPauseCommand();
+            MetroResumeCommand = new MetroResumeCommand(this);
+            MetroPauseCommand = new MetroPauseCommand(this);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
 
             _metroPlusModel.OnSecondPassed += OnSecondPassed;
@@ -116,13 +129,28 @@ namespace GMM__3.MVVM.ViewModels
 			BpmValue = bpm;
         }
 
-		public override void Dispose()
+        public void Pause()
+        {
+            _metroPlusModel.Pause();
+            IsPaused = true;
+        }
+
+        public void Resume()
+        {
+            _metroPlusModel.Resume();
+            IsPaused = false;
+        }
+
+        public override void Dispose()
 		{
 			_metroPlusModel.OnSecondPassed -= OnSecondPassed;
 			_metroPlusModel.OnBPMChanged -= OnBPMChanged;
 			_metroStopFlag.stopFlag -= OnStopCommandExecuted;
 
-			_metroPlusModel = null;
+            (MetroPauseCommand as MetroPauseCommand)?.Dispose();
+            (MetroResumeCommand as MetroResumeCommand)?.Dispose();
+
+            _metroPlusModel = null;
 			InputTimerViewModelComponent = null;
 
 			base.Dispose();
