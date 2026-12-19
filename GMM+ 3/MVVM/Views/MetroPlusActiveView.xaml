@@ -32,17 +32,12 @@
 
         <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
             <!--<TextBox Text="CRON" Style="{StaticResource myMetroTextBox}"/>-->
-            <Border Height="50" Width="120" 
-                    Background="#3e2801"
-                    BorderThickness="0" CornerRadius="3"
-                    HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock Text="{Binding TimerText}" Opacity="{Binding TimerOpacity}" Style="{StaticResource cronTextBlock}"/>
-            </Border>
+            <comps:InputTimerComponent Width="150" Height="50" DataContext="{Binding InputTimerViewModelComponent}"/>
         </Grid>
 
         <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal"  VerticalAlignment="Stretch" HorizontalAlignment="Center" Width="auto">
-                <Button Command="{Binding MetroStartCommand}" Content="START" Margin="0 0 5 0" Style="{StaticResource myControlsButton}"/>
+                <Button Command="{Binding MetroResumeCommand}" Content="RESUME" Margin="0 0 5 0" Style="{StaticResource myControlsButton}"/>
                 <Button Command="{Binding MetroPauseCommand}" Content="PAUSE" Margin="5 0 5 0" Style="{StaticResource myControlsButton}"/>
                 <Button Command="{Binding MetroStopCommand}" Content="STOP" Margin="5 0 0 0" Style="{StaticResource myControlsButton}"/>
             </StackPanel>

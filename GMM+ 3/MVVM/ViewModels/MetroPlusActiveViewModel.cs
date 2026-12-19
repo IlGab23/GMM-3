@@ -1,8 +1,12 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
 using GMM__3.Events;
+using GMM__3.MVVM.Models;
+using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,11 +16,22 @@ namespace GMM__3.MVVM.ViewModels
 {
     internal class MetroPlusActiveViewModel : ViewModelBase
     {
+		public event Action? PauseStateChanged;
 
 		private int _bpmValue;
 		private readonly MetroStopFlag _metroStopFlag;
+		private MetroPlusModel _metroPlusModel;
+		private readonly NavigationStore _navigationStore;
+		private readonly BpmStore _bpmStore;
+		private readonly AudioMaster _audioMaster;
 
-		public int BpmValue
+        private readonly int _startBPM;
+		private readonly int _stopBPM;
+		private readonly int _startMinutes;
+		private readonly int _startSeconds;
+        public InputTimerViewModelComponent InputTimerViewModelComponent { get; set; }
+
+        public int BpmValue
 		{
 			get { return _bpmValue; }
 			set 
@@ -51,19 +66,95 @@ namespace GMM__3.MVVM.ViewModels
 			}
 		}
 
+		private bool _isPaused = false;
+
+		public bool IsPaused
+		{
+			get { return _isPaused;  }
+			private set {
+				_isPaused = value; 
+				PauseStateChanged?.Invoke();
+			}
+		}
+
+
 		public ICommand MetroResumeCommand { get; }
 		public ICommand MetroPauseCommand { get; }
 		public ICommand MetroStopCommand { get; }
 
-        public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag)
+        public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag, MetroPlusModel metroPlusModel, NavigationStore navigationStore, BpmStore bpmStore, AudioMaster audioMaster)
         {
             _metroStopFlag = metroStopFlag;
-            TimerOpacity = 0.3;
-            TimerText = "TIMER";
+			_metroPlusModel = metroPlusModel;
+			_navigationStore = navigationStore;
+			_bpmStore = bpmStore;
+			_audioMaster = audioMaster;
 
-            MetroResumeCommand = new MetroResumeCommand();
-            MetroPauseCommand = new MetroPauseCommand();
+            _startBPM = _metroPlusModel.StartBPM;
+			_stopBPM = _metroPlusModel.StopBPM;
+			_startMinutes = _metroPlusModel.MinutesInputValue;
+			_startSeconds = _metroPlusModel.SecondsInputValue;
+
+            BpmValue = _startBPM;
+
+			InputTimerViewModelComponent = new InputTimerViewModelComponent(false, _startMinutes.ToString(), _startSeconds.ToString());
+
+            MetroResumeCommand = new MetroResumeCommand(this);
+            MetroPauseCommand = new MetroPauseCommand(this);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
+
+            _metroPlusModel.OnSecondPassed += OnSecondPassed;
+			_metroPlusModel.OnBPMChanged += OnBPMChanged;
+			_metroStopFlag.stopFlag += OnStopCommandExecuted;
+        }
+        ~MetroPlusActiveViewModel()
+        {
+            Debug.WriteLine($"DISPOSED: {this}");
+        }
+
+        private void OnStopCommandExecuted()
+		{
+
+			new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _metroPlusModel)).Execute(null);
+		}
+
+        private void OnSecondPassed(int minutes, int seconds) 
+		{
+			InputTimerViewModelComponent.InputMinutesText = minutes.ToString();
+			InputTimerViewModelComponent.InputSecondsText = seconds.ToString();
+        }
+
+		private void OnBPMChanged(int bpm)
+		{
+			BpmValue = bpm;
+        }
+
+        public void Pause()
+        {
+            _metroPlusModel.Pause();
+            IsPaused = true;
+        }
+
+        public void Resume()
+        {
+            _metroPlusModel.Resume();
+            IsPaused = false;
+        }
+
+        public override void Dispose()
+		{
+			_metroPlusModel.OnSecondPassed -= OnSecondPassed;
+			_metroPlusModel.OnBPMChanged -= OnBPMChanged;
+			_metroStopFlag.stopFlag -= OnStopCommandExecuted;
+
+            (MetroPauseCommand as MetroPauseCommand)?.Dispose();
+            (MetroResumeCommand as MetroResumeCommand)?.Dispose();
+
+            _metroPlusModel = null;
+			InputTimerViewModelComponent = null;
+
+			base.Dispose();
+
         }
 
 

@@ -9,15 +9,20 @@ namespace GMM__3.Events
 
         private ViewModelBase _currentViewModel;
 
+		private ViewModelBase _oldViewModel;
+
 		public ViewModelBase CurrentViewModel
 		{
 			get => _currentViewModel;
 			set
 			{
-				_currentViewModel?.Dispose();
-
+				_oldViewModel = _currentViewModel;
                 _currentViewModel = value;
-				CurrentViewModelChanged?.Invoke();
+
+                _oldViewModel?.Dispose();
+				_oldViewModel = null;
+
+                CurrentViewModelChanged?.Invoke();
 			}
 		}
 
