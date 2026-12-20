@@ -31,6 +31,7 @@
                 <RowDefinition Height="75" />
                 <RowDefinition Height="75"/>
                 <RowDefinition Height="75"/>
+                <RowDefinition Height="75"/>
                 <RowDefinition Height="1*"/>
             </Grid.RowDefinitions>
             <Button Command="{Binding ToggleMenuCommand}" Name="activeMenuBtn" Grid.Row="0" Style="{StaticResource activeMenuBtn}"
@@ -52,8 +53,14 @@
                          Content="PLUS"
                          GroupName="menuButtons"
                          Command="{Binding SwitchToPlusCommand}"/>
-
+            
             <RadioButton Grid.Row="3"
+                         Style="{StaticResource menuRadioButton}"
+                         Content="Impostazioni"
+                         GroupName="menuButtons"
+                         Command="{Binding SwitchToSettingsCommand}"/>
+
+            <RadioButton Grid.Row="4"
                          Style="{StaticResource menuRadioButton}"
                          Content="FAQ"
                          BorderThickness="0 2 0 4"
