@@ -122,6 +122,9 @@
                 <DataTemplate DataType="{x:Type ViewModels:MetroPlusActiveViewModel}">
                     <views:MetroPlusActiveView/>
                 </DataTemplate>
+                <DataTemplate DataType="{x:Type ViewModels:MetroSettingsViewModel}">
+                    <views:MetroSettingsView/>
+                </DataTemplate>
                 <DataTemplate DataType="{x:Type ViewModels:MetroFAQViewModel}">
                     <views:MetroFAQView/>
                 </DataTemplate>
@@ -149,7 +152,18 @@
         </Grid>
         
         <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="1" Background="#1a1a1a">
-            
+            <StackPanel Orientation="Horizontal" Margin="3">
+                <TextBlock Text="{Binding SavedText}"
+                           Foreground="{Binding SavedForeground}"
+                           Margin="5 0 10 0"
+                           Visibility="{Binding SavedVisibility}"
+                           Opacity="{Binding SavedOpacity}"/>
+                <TextBlock Text="{Binding LoadedText}"
+                           Foreground="{Binding LoadedForeground}"
+                           Margin="5 0 10 0"
+                           Visibility="{Binding LoadedVisibility}"
+                           Opacity="{Binding LoadedOpacity}"/>
+            </StackPanel>
         </Grid>
 
         <Image Grid.Row="1" Grid.Column="1"

@@ -28,11 +28,9 @@
                     <ComboBox Width="110" Height="30"
                               Style="{StaticResource settingsComboBox}"
                               VerticalAlignment="Center"
-                              SelectedIndex="0"
-                              Margin="20 0">
-                        <ComboBoxItem Content="bep1"/>
-                        <ComboBoxItem Content="bep2"/>
-                        <ComboBoxItem Content="bep3"/>
+                              Margin="20 0"
+                              ItemsSource="{Binding AvailableSounds}"
+                              SelectedItem="{Binding SelectedSound}">
                     </ComboBox>
                     <Button Command="{Binding PlaySampleSoundCommand}"
                             Content="▶ PLAY" 

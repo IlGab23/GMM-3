@@ -11,11 +11,11 @@ namespace GMM__3.Events
     {
         public event Action<byte[]> SoundChanged;
 
-        private List<byte[]> _soundResources;
+        private Dictionary<string, byte[]> _soundResources;
 
         public SoundStore()
         {
-            _soundResources = new List<byte[]>();
+            _soundResources = new Dictionary<string, byte[]>();
             LoadSoundResources();
         }
 
@@ -29,19 +29,36 @@ namespace GMM__3.Events
                     var resource = Properties.Resources.ResourceManager.GetObject(property.Name) as byte[];
                     if (resource != null)
                     {
-                        _soundResources.Add(resource);
+                        string soundName = property.Name;
+                        _soundResources.Add(soundName, resource);
                     }
                 }
             }
         }
 
-        public void ChangeSound(int soundResourceValue)
+        public void ChangeSound(string soundResourceName)
         {
-            var soundResource = _soundResources[soundResourceValue];
+            if(!_soundResources.TryGetValue(soundResourceName, out byte[]? soundResource))
+            {
+                soundResource = _soundResources[soundResourceName];
+            }
+            
             if (soundResource != null)
             {
                 SoundChanged?.Invoke(soundResource);
             }
+        }
+
+        public List<string> GetSoundResourcesNames()
+        {
+            List<string> soundResourcesNames = new List<string>();
+
+            foreach (string soundName in _soundResources.Keys)
+            {
+                soundResourcesNames.Add(soundName);
+            }
+
+            return soundResourcesNames;
         }
     }
 }

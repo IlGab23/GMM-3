@@ -12,6 +12,16 @@ namespace GMM__3.Core
         private WaveFormat? _waveFormat;
         private IWavePlayer? _wavePlayer;
         private MetronomeSampleProvider? _metronomeProvider;
+        private OneShotSampleProvider? _oneShotProvider;
+
+        private float _volume = 1f;
+
+        public float Volume
+        {
+            get { return _volume; }
+            set { _volume = value / 100f ; }
+        }
+
 
         public AudioMaster(SoundStore soundStore)
         {
@@ -43,7 +53,7 @@ namespace GMM__3.Core
             _clickSamples = samples.ToArray();
         }
 
-        public void Start(double bpm, float volume = 1f)
+        public void Start(double bpm)
         {
             if (_clickSamples == null || _waveFormat == null)
                 return;
@@ -53,13 +63,27 @@ namespace GMM__3.Core
             _metronomeProvider = new MetronomeSampleProvider(_clickSamples, _waveFormat, bpm);
             _wavePlayer = new WasapiOut(AudioClientShareMode.Shared, false, 50);
             _wavePlayer.Init(_metronomeProvider);
-            _wavePlayer.Volume = volume;
+            _wavePlayer.Volume = _volume;
             _wavePlayer.Play();
         }
 
         public void SetBpm(double bpm)
         {
             _metronomeProvider?.SetBpm(bpm);
+        }
+
+        public void PlayOneShot()
+        {
+            if (_clickSamples == null || _waveFormat == null)
+                return;
+
+            Stop();
+
+            _oneShotProvider = new OneShotSampleProvider(_clickSamples, _waveFormat);
+            _wavePlayer = new WasapiOut(AudioClientShareMode.Shared, false, 50);
+            _wavePlayer.Init(_oneShotProvider);
+            _wavePlayer.Volume = _volume;
+            _wavePlayer.Play();
         }
 
         public void Stop()
@@ -71,6 +95,7 @@ namespace GMM__3.Core
                 _wavePlayer = null;
             }
             _metronomeProvider = null;
+            _oneShotProvider = null;
         }
     }
 }

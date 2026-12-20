@@ -11,9 +11,9 @@
     <Grid Background="Transparent">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="10 6" Orientation="Vertical">
-                <comps:SettingMetroSoundComponent Margin="0 6"/>
-                <comps:SettingMetroAudioAndVolumeComponent Margin="0 6"/>
-                <comps:SettingMetroPlusBehaviorComponent Margin="0 6"/>
+                <comps:SettingMetroSoundComponent Margin="0 6" DataContext="{Binding SettingMetroSoundComponentViewModel}"/>
+                <comps:SettingMetroAudioAndVolumeComponent Margin="0 6" DataContext="{Binding SettingMetroAudioVolumeComponentViewModel}"/>
+                <comps:SettingMetroPlusBehaviorComponent Margin="0 6" DataContext="{Binding SettingMetroPlusBehaviorComponentViewModel}"/>
             </StackPanel>
         </ScrollViewer>
 
