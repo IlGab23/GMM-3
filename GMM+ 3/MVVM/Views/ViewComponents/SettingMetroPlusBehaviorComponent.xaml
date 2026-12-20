@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="GMM__3.MVVM.Views.ViewComponents.SettingMetroPlusBehavior"
+﻿<UserControl x:Class="GMM__3.MVVM.Views.ViewComponents.SettingMetroPlusBehaviorComponent"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 

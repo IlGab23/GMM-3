@@ -13,7 +13,7 @@
             <StackPanel Margin="10 6" Orientation="Vertical">
                 <comps:SettingMetroSoundComponent Margin="0 6"/>
                 <comps:SettingMetroAudioAndVolumeComponent Margin="0 6"/>
-                <comps:SettingMetroPlusBehavior Margin="0 6"/>
+                <comps:SettingMetroPlusBehaviorComponent Margin="0 6"/>
             </StackPanel>
         </ScrollViewer>
 

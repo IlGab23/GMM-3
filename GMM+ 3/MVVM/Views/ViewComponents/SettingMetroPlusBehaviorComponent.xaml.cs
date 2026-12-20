@@ -18,9 +18,9 @@ namespace GMM__3.MVVM.Views.ViewComponents
     /// <summary>
     /// Logica di interazione per SettingMetroPlusBehavior.xaml
     /// </summary>
-    public partial class SettingMetroPlusBehavior : UserControl
+    public partial class SettingMetroPlusBehaviorComponent : UserControl
     {
-        public SettingMetroPlusBehavior()
+        public SettingMetroPlusBehaviorComponent()
         {
             InitializeComponent();
         }
