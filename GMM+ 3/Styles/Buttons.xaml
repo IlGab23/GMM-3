@@ -109,11 +109,12 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Width="120" Height="35" Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" BorderThickness="0" CornerRadius="5">
+                        <Border Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" BorderThickness="0" CornerRadius="5">
                             <Grid Background="Transparent">
                                 <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center"
-                                           FontSize="18"
+                                           FontSize="{TemplateBinding FontSize}"
                                            FontFamily="/Fonts/#Parkinsans"
+                                           FontWeight="{TemplateBinding FontWeight}"
                                            Foreground="{TemplateBinding Foreground}"
                                            Opacity="1"/>
                             </Grid>
@@ -121,8 +122,12 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Background" Value="#ffa801"/>
-            <Setter Property="Foreground" Value="#fff"/>
+            <Setter Property="Foreground" Value="#202020"/>
             <Setter Property="Opacity" Value="1"/>
         </Style.Setters>
         <Style.Triggers>
