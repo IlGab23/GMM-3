@@ -8,7 +8,7 @@ using System.IO;
 
 namespace GMM__3.Core
 {
-    class AudioMaster
+    class AudioMaster : IDisposable
     {
         private readonly SoundStore _soundStore;
         private float[]? _clickSamples;
@@ -71,11 +71,19 @@ namespace GMM__3.Core
 
             Stop();
 
-            _metronomeProvider = new MetronomeSampleProvider(_clickSamples, _waveFormat, bpm);
-            _volumeProvider = new VolumeSampleProvider(_metronomeProvider) { Volume = _volume };
-            _wavePlayer = CreateWavePlayer();
-            _wavePlayer.Init(_volumeProvider);
-            _wavePlayer.Play();
+            try
+            {
+                _metronomeProvider = new MetronomeSampleProvider(_clickSamples, _waveFormat, bpm);
+                _volumeProvider = new VolumeSampleProvider(_metronomeProvider) { Volume = _volume };
+                _wavePlayer = CreateWavePlayer();
+                _wavePlayer.Init(_volumeProvider);
+                _wavePlayer.Play();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[AudioMaster] Errore avvio metronomo: {ex.Message}");
+                Stop();
+            }
         }
 
         public void SetBpm(double bpm)
@@ -90,11 +98,29 @@ namespace GMM__3.Core
 
             Stop();
 
-            _oneShotProvider = new OneShotSampleProvider(_clickSamples, _waveFormat);
-            _volumeProvider = new VolumeSampleProvider(_oneShotProvider) { Volume = _volume };
-            _wavePlayer = CreateWavePlayer();
-            _wavePlayer.Init(_volumeProvider);
-            _wavePlayer.Play();
+            try
+            {
+                _oneShotProvider = new OneShotSampleProvider(_clickSamples, _waveFormat);
+                _volumeProvider = new VolumeSampleProvider(_oneShotProvider) { Volume = _volume };
+                var player = CreateWavePlayer();
+                _wavePlayer = player;
+
+                player.PlaybackStopped += (s, e) =>
+                {
+                    if (ReferenceEquals(_wavePlayer, player))
+                    {
+                        Stop();
+                    }
+                };
+
+                player.Init(_volumeProvider);
+                player.Play();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[AudioMaster] Errore PlayOneShot: {ex.Message}");
+                Stop();
+            }
         }
 
         public List<AudioDeviceItemRecord> GetOutputDevices()
@@ -123,15 +149,24 @@ namespace GMM__3.Core
                     using var enumerator = new MMDeviceEnumerator();
                     var device = enumerator.GetDevice(AudioDeviceId);
 
-                    if(device.State == DeviceState.Active)
+                    if (device.State == DeviceState.Active)
                     {
-                        _activeDevice = device;
-                        return new WasapiOut(device, AudioClientShareMode.Shared, false, 50);
+                        try
+                        {
+                            var player = new WasapiOut(device, AudioClientShareMode.Shared, false, 50);
+                            _activeDevice = device;
+                            return player;
+                        }
+                        catch
+                        {
+                            device.Dispose();
+                            throw;
+                        }
                     }
 
                     device.Dispose();
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     Debug.WriteLine($"[AudioMaster] Device non disponibile, fallback su Windows default: {ex.Message}");
                 }
@@ -142,18 +177,32 @@ namespace GMM__3.Core
 
         public void Stop()
         {
-            if (_wavePlayer != null)
-            {
-                _wavePlayer.Stop();
-                _wavePlayer.Dispose();
-                _wavePlayer = null;
-            }
+            var player = _wavePlayer;
+            _wavePlayer = null;
+
+            var device = _activeDevice;
+            _activeDevice = null;
+
             _metronomeProvider = null;
             _oneShotProvider = null;
             _volumeProvider = null;
 
-            _activeDevice?.Dispose();
-            _activeDevice = null;
+            if (player != null)
+            {
+                try { player.Stop(); } catch (Exception ex) { Debug.WriteLine($"[AudioMaster] Stop error: {ex.Message}"); }
+                try { player.Dispose(); } catch (Exception ex) { Debug.WriteLine($"[AudioMaster] Dispose player error: {ex.Message}"); }
+            }
+
+            if (device != null)
+            {
+                try { device.Dispose(); } catch (Exception ex) { Debug.WriteLine($"[AudioMaster] Dispose device error: {ex.Message}"); }
+            }
+        }
+
+        public void Dispose()
+        {
+            _soundStore.SoundChanged -= OnSoundChanged;
+            Stop();
         }
     }
 }

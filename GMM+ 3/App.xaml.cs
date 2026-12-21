@@ -50,6 +50,14 @@ namespace GMM__3
 
             base.OnStartup(e);
         }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            _navigationStore.CurrentViewModel?.Dispose();
+            _audioMaster.Dispose();
+
+            base.OnExit(e);
+        }
     }
 
 }
