@@ -28,12 +28,13 @@
                                  Style="{StaticResource settingsRadioButton}"
                                  Foreground="#fff"
                                  FontSize="15"
+                                 IsChecked="{Binding IsKeepValuesSelected}"
                                  GroupName="StopBehaviorButtons"/>
                     <RadioButton Content="Reset dei valori"
                                  Style="{StaticResource settingsRadioButton}"
                                  Foreground="#fff"
                                  FontSize="15"
-                                 IsChecked="True"
+                                 IsChecked="{Binding IsResetValuesSelected}"
                                  GroupName="StopBehaviorButtons"/>
                 </StackPanel>
             </StackPanel>
