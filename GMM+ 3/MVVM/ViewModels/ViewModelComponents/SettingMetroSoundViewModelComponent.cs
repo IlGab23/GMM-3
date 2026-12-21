@@ -46,9 +46,15 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             _settingsStore = settingsStore;
 
             AvailableSounds = new ObservableCollection<string>(_soundStore.GetSoundResourcesNames());
-            SelectedSound = _settingsStore.SelectedSoundName;
+
+            string? savedSound = AvailableSounds.FirstOrDefault(s => s.Equals(_settingsStore.SelectedSoundName, StringComparison.OrdinalIgnoreCase));
+            if (savedSound != null)
+                _selectedSound = savedSound;
+            else
+                _selectedSound = AvailableSounds.FirstOrDefault() ?? "";
 
             PlaySampleSoundCommand = new MetroSettingsPlaySampleSoundCommand(this, _audioMaster);
+            BrowseSoundCommand = new MetroSettingsBrowseSoundCommand(this, _settingsStore, _soundStore);
         }
     }
 }

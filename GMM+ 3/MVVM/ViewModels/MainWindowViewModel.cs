@@ -17,6 +17,7 @@ namespace GMM__3.MVVM.ViewModels
 
         private CancellationTokenSource? _savedFadeCts;
         private CancellationTokenSource? _loadedFadeCts;
+        private CancellationTokenSource? _importSoundFadeCts;
 
         private readonly NavigationStore _navigationStore;
         private readonly BpmStore _bpmStore;
@@ -190,6 +191,52 @@ namespace GMM__3.MVVM.ViewModels
 
 
 
+        private Visibility _importSoundVisibility = Visibility.Collapsed;
+
+        public Visibility ImportSoundVisibility
+        {
+            get { return _importSoundVisibility; }
+            set {
+                _importSoundVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private double _importSoundOpacity;
+
+        public double ImportSoundOpacity
+        {
+            get { return _importSoundOpacity; }
+            set {
+                _importSoundOpacity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _importSoundText;
+
+        public string ImportSoundText
+        {
+            get { return _importSoundText; }
+            set {
+                _importSoundText = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _importSoundForeground = "#fff";
+
+        public string ImportSoundForeground
+        {
+            get { return _importSoundForeground; }
+            set {
+                _importSoundForeground = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+
         public ICommand SwitchToClassicCommand { get; }
         public ICommand SwitchToPlusCommand { get; }
         public ICommand SwitchToFAQCommand { get; }
@@ -215,6 +262,8 @@ namespace GMM__3.MVVM.ViewModels
 
             _settingsStore.ChangesMade += OnChangesMade;
             _settingsStore.ChangesSaved += OnChangesSaved;
+
+            _soundStore.SoundImportError += OnSoundImport;
 
             if (_settingsStore.IsLoaded)
             {
@@ -245,6 +294,11 @@ namespace GMM__3.MVVM.ViewModels
         {
             SavedForeground = "#ffc400";
             SavedText = "Modifiche effettuate";
+        }
+
+        private void OnSoundImport(string? errorMessage)
+        {
+            ShowImportSoundMessage(errorMessage);
         }
 
         private async void ShowSavedMessage()
@@ -329,6 +383,42 @@ namespace GMM__3.MVVM.ViewModels
 
                 LoadedVisibility = Visibility.Collapsed;
             }catch (TaskCanceledException) { }
+        }
+
+        private async void ShowImportSoundMessage(string? errorMessage)
+        {
+            _importSoundFadeCts?.Cancel();
+            _importSoundFadeCts = new CancellationTokenSource();
+            var token = _importSoundFadeCts.Token;
+
+            if (errorMessage == null)
+            {
+                ImportSoundForeground = "#4CAF50";
+                ImportSoundText = "✓ Suono caricato!";
+            }
+            else
+            {
+                ImportSoundForeground = "#cf0000";
+                ImportSoundText = $"X {errorMessage}";
+            }
+
+            ImportSoundVisibility = Visibility.Visible;
+            ImportSoundOpacity = 1.0f;
+
+            try
+            {
+                await Task.Delay(10000, token);
+
+                for (double op = 1.0; op >= 0.0; op -= 0.05)
+                {
+                    token.ThrowIfCancellationRequested();
+                    ImportSoundOpacity = Math.Max(0, op);
+                    await Task.Delay(50, token);
+                }
+                token.ThrowIfCancellationRequested();
+                ImportSoundVisibility = Visibility.Collapsed;
+            }
+            catch (OperationCanceledException) { }
         }
     }
 }

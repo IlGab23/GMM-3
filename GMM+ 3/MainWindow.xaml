@@ -163,6 +163,11 @@
                            Margin="5 0 10 0"
                            Visibility="{Binding LoadedVisibility}"
                            Opacity="{Binding LoadedOpacity}"/>
+                <TextBlock Text="{Binding ImportSoundText}"
+                           Foreground="{Binding ImportSoundForeground}"
+                           Margin="5 0 10 0"
+                           Visibility="{Binding ImportSoundVisibility}"
+                           Opacity="{Binding ImportSoundOpacity}"/>
             </StackPanel>
         </Grid>
 

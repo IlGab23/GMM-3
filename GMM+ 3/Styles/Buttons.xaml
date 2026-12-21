@@ -143,4 +143,16 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <Style TargetType="Button" x:Key="secondaryControlsButton" BasedOn="{StaticResource myControlsButton}">
+        <Setter Property="Background" Value="#303030"/>
+        <Setter Property="Foreground" Value="#fff"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Background" Value="#404040"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>

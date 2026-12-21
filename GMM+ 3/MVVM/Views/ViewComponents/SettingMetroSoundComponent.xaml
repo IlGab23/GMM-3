@@ -53,10 +53,8 @@
                                Margin="10 0"/>
                     <Button Command="{Binding BrowseSoundCommand}"
                             Content="Sfoglia..." 
-                            Style="{StaticResource myControlsButton}"
+                            Style="{StaticResource secondaryControlsButton}"
                             Height="30"
-                            Foreground="#fff"
-                            Background="#303030"
                             FontWeight="Medium"
                             Margin="5 0"/>
 
