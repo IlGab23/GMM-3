@@ -33,6 +33,8 @@ namespace GMM__3
 
             _audioMaster = new AudioMaster(_soundStore);
             _audioMaster.Volume = _settingsStore.MasterVolume;
+            _audioMaster.AudioDeviceId = _settingsStore.AudioDeviceId;
+            _soundStore.ChangeSound(_settingsStore.SelectedSoundName);
         }
 
         protected override void OnStartup(StartupEventArgs e)
