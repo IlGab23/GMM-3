@@ -60,5 +60,10 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 
             _selectedDevice = AvailableDevices.FirstOrDefault(d => d.Id == _settingsStore.AudioDeviceId) ?? AvailableDevices.FirstOrDefault();
         }
+
+        public override void Dispose()
+        {
+            base.Dispose();
+        }
     }
 }

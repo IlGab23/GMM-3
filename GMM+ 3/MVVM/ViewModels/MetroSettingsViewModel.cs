@@ -32,6 +32,11 @@ namespace GMM__3.MVVM.ViewModels
 
         public override void Dispose()
         {
+            _audioMaster.Stop();
+
+            SettingMetroSoundComponentViewModel.Dispose();
+            SettingMetroAudioVolumeComponentViewModel.Dispose();
+            SettingMetroPlusBehaviorComponentViewModel.Dispose();
 
             base.Dispose();
         }

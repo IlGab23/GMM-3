@@ -17,7 +17,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         private readonly AudioMaster _audioMaster;
         private readonly SettingsStore _settingsStore;
 
-        public ObservableCollection<string> AvailableSounds { get; } = new();
+        public ObservableCollection<string> AvailableSounds { get; }
 
         private string _selectedSound;
 
@@ -55,6 +55,11 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 
             PlaySampleSoundCommand = new MetroSettingsPlaySampleSoundCommand(this, _audioMaster);
             BrowseSoundCommand = new MetroSettingsBrowseSoundCommand(this, _settingsStore, _soundStore);
+        }
+
+        public override void Dispose()
+        {
+            base.Dispose();
         }
     }
 }

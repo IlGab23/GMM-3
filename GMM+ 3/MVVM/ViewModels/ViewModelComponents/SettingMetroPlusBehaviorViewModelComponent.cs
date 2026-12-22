@@ -48,5 +48,10 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             else
                 _isResetValuesSelected = true;
         }
+
+        public override void Dispose()
+        {
+            base.Dispose();
+        }
     }
 }
