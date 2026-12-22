@@ -104,9 +104,19 @@ namespace GMM__3.MVVM.Models
         private void StopTimers()
         {
             _displayCts?.Cancel();
+            _displayCts?.Dispose();
+            _displayCts = null;
+
             _incrementBPMCts?.Cancel();
+            _incrementBPMCts?.Dispose();
+            _incrementBPMCts = null;
+
             _displayTimer?.Dispose();
+            _displayTimer = null;
+
             _incrementBPMTimer?.Dispose();
+            _incrementBPMTimer = null;
+
             _audioMaster?.Stop();
         }
 
@@ -122,9 +132,12 @@ namespace GMM__3.MVVM.Models
 
         private async Task ExecuteDisplayTimer(CancellationToken token)
         {
+            var timer = _displayTimer;
+            if (timer == null) return;
+
             try
             {
-                while (await _displayTimer.WaitForNextTickAsync(token))
+                while (await timer.WaitForNextTickAsync(token))
                 {
                     await DisplayTimerTask();
                 }
@@ -134,9 +147,12 @@ namespace GMM__3.MVVM.Models
 
         private async Task ExecuteIncrementBPMTimer(CancellationToken token)
         {
+            var timer = _incrementBPMTimer;
+            if (timer == null) return;
+
             try
             {
-                while (await _incrementBPMTimer.WaitForNextTickAsync(token))
+                while (await timer.WaitForNextTickAsync(token))
                 {
                     await IncrementBPMTask();
                 }

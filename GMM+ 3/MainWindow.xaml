@@ -31,6 +31,7 @@
                 <RowDefinition Height="75" />
                 <RowDefinition Height="75"/>
                 <RowDefinition Height="75"/>
+                <RowDefinition Height="75"/>
                 <RowDefinition Height="1*"/>
             </Grid.RowDefinitions>
             <Button Command="{Binding ToggleMenuCommand}" Name="activeMenuBtn" Grid.Row="0" Style="{StaticResource activeMenuBtn}"
@@ -52,8 +53,14 @@
                          Content="PLUS"
                          GroupName="menuButtons"
                          Command="{Binding SwitchToPlusCommand}"/>
-
+            
             <RadioButton Grid.Row="3"
+                         Style="{StaticResource menuRadioButton}"
+                         Content="Impostazioni"
+                         GroupName="menuButtons"
+                         Command="{Binding SwitchToSettingsCommand}"/>
+
+            <RadioButton Grid.Row="4"
                          Style="{StaticResource menuRadioButton}"
                          Content="FAQ"
                          BorderThickness="0 2 0 4"
@@ -115,6 +122,9 @@
                 <DataTemplate DataType="{x:Type ViewModels:MetroPlusActiveViewModel}">
                     <views:MetroPlusActiveView/>
                 </DataTemplate>
+                <DataTemplate DataType="{x:Type ViewModels:MetroSettingsViewModel}">
+                    <views:MetroSettingsView/>
+                </DataTemplate>
                 <DataTemplate DataType="{x:Type ViewModels:MetroFAQViewModel}">
                     <views:MetroFAQView/>
                 </DataTemplate>
@@ -127,7 +137,7 @@
         </Grid>
 
 
-        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Background="#ffa801">
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="1" Background="#ffa801">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="160"/>
                 <ColumnDefinition Width="1*"/>
@@ -139,6 +149,26 @@
                        FontWeight="Bold"
                        VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Grid>
+        </Grid>
+        
+        <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="1" Background="#1a1a1a">
+            <StackPanel Orientation="Horizontal" Margin="3">
+                <TextBlock Text="{Binding SavedText}"
+                           Foreground="{Binding SavedForeground}"
+                           Margin="5 0 10 0"
+                           Visibility="{Binding SavedVisibility}"
+                           Opacity="{Binding SavedOpacity}"/>
+                <TextBlock Text="{Binding LoadedText}"
+                           Foreground="{Binding LoadedForeground}"
+                           Margin="5 0 10 0"
+                           Visibility="{Binding LoadedVisibility}"
+                           Opacity="{Binding LoadedOpacity}"/>
+                <TextBlock Text="{Binding ImportSoundText}"
+                           Foreground="{Binding ImportSoundForeground}"
+                           Margin="5 0 10 0"
+                           Visibility="{Binding ImportSoundVisibility}"
+                           Opacity="{Binding ImportSoundOpacity}"/>
+            </StackPanel>
         </Grid>
 
         <Image Grid.Row="1" Grid.Column="1"

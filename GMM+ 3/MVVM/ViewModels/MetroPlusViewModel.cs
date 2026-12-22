@@ -19,6 +19,7 @@ namespace GMM__3.MVVM.ViewModels
         private MetroPlusModel _metroPlusModel;
         private readonly MetroStopFlag _metroStopFlag;
         private readonly NavigationStore _navigationStore;
+        private readonly SettingsStore _settingsStore;
         private AudioMaster _audioMaster;
         public InputViewModelComponent BpmStartInputComponentViewModel { get; set; }
         public InputViewModelComponent BpmStopInputComponentViewModel { get; set; }
@@ -72,13 +73,16 @@ namespace GMM__3.MVVM.ViewModels
 
         public ICommand MetroStartCommand { get; }
 
-        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, NavigationStore navigationStore)
+        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, 
+            AudioMaster audioMaster, NavigationStore navigationStore, SettingsStore settingsStore,
+            int? initStartBpm = null, int? initStopBpm = null, int? initMinutes = null, int? initSeconds = null)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
             _audioMaster = audioMaster;
             _metroPlusModel = new MetroPlusModel(_bpmStore, metroStopFlag, _audioMaster);
             _navigationStore = navigationStore;
+            _settingsStore = settingsStore;
 
             BpmStartInputComponentViewModel = new InputViewModelComponent("START BPM");
             BpmStopInputComponentViewModel = new InputViewModelComponent("STOP BPM");
@@ -89,6 +93,16 @@ namespace GMM__3.MVVM.ViewModels
 
             InputTimerViewModelComponent.OnInputMinutesChanged += MinutesInputChanged;
             InputTimerViewModelComponent.OnInputSecondsChanged += SecondsInputChanged;
+
+            if (initStartBpm.HasValue)
+                BpmStartInputComponentViewModel.InputText = initStartBpm.Value.ToString();
+            if (initStopBpm.HasValue)
+                BpmStopInputComponentViewModel.InputText = initStopBpm.Value.ToString();
+            if (initMinutes.HasValue)
+                InputTimerViewModelComponent.InputMinutesText = initMinutes.Value.ToString();
+            if (initSeconds.HasValue)
+                InputTimerViewModelComponent.InputSecondsText = initSeconds.Value.ToString();
+
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
         }
@@ -128,7 +142,7 @@ namespace GMM__3.MVVM.ViewModels
             _metroPlusModel.MinutesInputValue = MinutesInputValue;
             _metroPlusModel.SecondsInputValue = SecondsInputValue;
 
-            new NavigateCommand<MetroPlusActiveViewModel>(_navigationStore, () => new MetroPlusActiveViewModel(_metroStopFlag, _metroPlusModel, _navigationStore, _bpmStore, _audioMaster)).Execute(null);
+            new NavigateCommand<MetroPlusActiveViewModel>(_navigationStore, () => new MetroPlusActiveViewModel(_metroStopFlag, _metroPlusModel, _navigationStore, _bpmStore, _audioMaster, _settingsStore)).Execute(null);
         }
 
         public override void Dispose()

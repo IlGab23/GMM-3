@@ -32,5 +32,47 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <Style TargetType="RadioButton" x:Key="settingsRadioButton">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <StackPanel Orientation="Horizontal" Background="Transparent" Margin="0 3">
+                            <Border x:Name="OuterCircle"
+                                    Width="18" Height="18"
+                                    CornerRadius="9"
+                                    BorderBrush="#666666"
+                                    BorderThickness="3"
+                                    Background="Transparent"
+                                    VerticalAlignment="Center"
+                                    Margin="0 0 10 0"/>
+                            
+                            <TextBlock Text="{TemplateBinding Content}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontFamily="/Fonts/#Parkinsans"/>
+                        </StackPanel>
+                        
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="OuterCircle" Property="BorderBrush" Value="#ffa801"/>
+                                <Setter TargetName="OuterCircle" Property="BorderThickness" Value="5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="#fff"/>
+        </Style.Setters>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Cursor" Value="Hand"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
     
 </ResourceDictionary>

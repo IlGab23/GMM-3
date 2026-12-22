@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -13,9 +14,16 @@ namespace GMM__3.MVVM.ViewModels
 {
     internal class MainWindowViewModel : ViewModelBase
     {
+
+        private CancellationTokenSource? _savedFadeCts;
+        private CancellationTokenSource? _loadedFadeCts;
+        private CancellationTokenSource? _importSoundFadeCts;
+
         private readonly NavigationStore _navigationStore;
         private readonly BpmStore _bpmStore;
         private readonly MetroStopFlag _metroStopFlag;
+        private readonly SoundStore _soundStore;
+        private readonly SettingsStore _settingsStore;
         public ViewModelBase currentViewModel => _navigationStore.CurrentViewModel;
 
         private string _metroType;
@@ -91,34 +99,326 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
+        private Visibility _savedVisibility = Visibility.Collapsed;
+
+        public Visibility SavedVisibility
+        {
+            get { return _savedVisibility; }
+            set {
+                _savedVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private double _savedOpacity;
+
+        public double SavedOpacity
+        {
+            get { return _savedOpacity; }
+            set {
+                _savedOpacity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _savedText;
+
+        public string SavedText
+        {
+            get { return _savedText; }
+            set {
+                _savedText = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _savedForeground = "#fff";
+
+        public string SavedForeground
+        {
+            get { return _savedForeground; }
+            set {
+                _savedForeground = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+
+        private Visibility _loadedVisibility = Visibility.Collapsed;
+
+        public Visibility LoadedVisibility
+        {
+            get { return _loadedVisibility; }
+            set {
+                _loadedVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private double _loadedOpacity;
+
+        public double LoadedOpacity
+        {
+            get { return _loadedOpacity; }
+            set {
+                _loadedOpacity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _loadedText;
+
+        public string LoadedText
+        {
+            get { return _loadedText; }
+            set {
+                _loadedText = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _loadedForeground = "#fff";
+
+        public string LoadedForeground
+        {
+            get { return _loadedForeground; }
+            set { 
+                _loadedForeground = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+
+        private Visibility _importSoundVisibility = Visibility.Collapsed;
+
+        public Visibility ImportSoundVisibility
+        {
+            get { return _importSoundVisibility; }
+            set {
+                _importSoundVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private double _importSoundOpacity;
+
+        public double ImportSoundOpacity
+        {
+            get { return _importSoundOpacity; }
+            set {
+                _importSoundOpacity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _importSoundText;
+
+        public string ImportSoundText
+        {
+            get { return _importSoundText; }
+            set {
+                _importSoundText = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _importSoundForeground = "#fff";
+
+        public string ImportSoundForeground
+        {
+            get { return _importSoundForeground; }
+            set {
+                _importSoundForeground = value;
+                OnPropertyChanged();
+            }
+        }
 
 
 
         public ICommand SwitchToClassicCommand { get; }
         public ICommand SwitchToPlusCommand { get; }
         public ICommand SwitchToFAQCommand { get; }
+        public ICommand SwitchToSettingsCommand { get; }
         public ICommand ToggleMenuCommand { get; }
 
 
-        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster)
+        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, SoundStore soundStore, SettingsStore settingsStore)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
             _navigationStore = navigationStore;
+            _soundStore = soundStore;
+            _settingsStore = settingsStore;
             MetroType = navigationStore.MetroTypeHeaderStr;
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
             SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore), "PLUS");
+            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore), "PLUS");
+            SwitchToSettingsCommand = new NavigateCommand<MetroSettingsViewModel>(navigationStore, () => new MetroSettingsViewModel(_soundStore, audioMaster, _settingsStore), "Settings");
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
             ToggleMenuCommand = new ToggleMenuCommand(this);
+
+            _settingsStore.ChangesMade += OnChangesMade;
+            _settingsStore.ChangesSaved += OnChangesSaved;
+
+            _soundStore.SoundImportError += OnSoundImport;
+
+            if (_settingsStore.IsLoaded)
+            {
+                ShowLoadedMessage();
+            }
         }
 
         private void OnCurrentViewModelChanged()
         {
             OnPropertyChanged(nameof(currentViewModel));
             MetroType = _navigationStore.MetroTypeHeaderStr;
-            BackgroundAngleVisibility = currentViewModel is MetroFAQViewModel ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
+            BackgroundAngleVisibility = (currentViewModel is MetroFAQViewModel || currentViewModel is MetroSettingsViewModel) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
+        }
+
+        private void OnChangesSaved(bool saved)
+        {
+            if (saved)
+            {
+                ShowSavedMessage();
+            }
+            else
+            {
+                ShowNotSavedMessage();
+            }
+        }
+
+        private void OnChangesMade(bool changesMade)
+        {
+            SavedForeground = "#ffc400";
+            SavedText = "Modifiche effettuate";
+        }
+
+        private void OnSoundImport(string? errorMessage)
+        {
+            ShowImportSoundMessage(errorMessage);
+        }
+
+        private async void ShowSavedMessage()
+        {
+            _savedFadeCts?.Cancel();
+            _savedFadeCts = new CancellationTokenSource();
+            var token = _savedFadeCts.Token;
+
+            SavedForeground = "#4CAF50";
+            SavedText = "✓ Impostazioni salvate";
+            SavedVisibility = Visibility.Visible;
+            SavedOpacity = 1.0f;
+
+            try
+            {
+                await Task.Delay(2000, token);
+
+                for(double op = 1.0; op >= 0.0; op -= 0.05)
+                {
+                    SavedOpacity = Math.Max(0, op);
+                    await Task.Delay(50, token);
+                }
+
+                SavedVisibility = Visibility.Collapsed;
+            }
+            catch (TaskCanceledException) { }
+            
+        }
+
+        private async void ShowNotSavedMessage()
+        {
+            _savedFadeCts?.Cancel();
+            _savedFadeCts = new CancellationTokenSource();
+            var token = _savedFadeCts.Token;
+
+            SavedForeground = "#cf0000";
+            SavedText = "X Errore di salvataggio delle impostazioni";
+            SavedVisibility = Visibility.Visible;
+            SavedOpacity = 1.0f;
+
+            try
+            {
+                await Task.Delay(10000, token);
+
+                while (!token.IsCancellationRequested)
+                {
+                    for (double op = 1.0; op >= 0.0; op -= 0.05)
+                    {
+                        SavedOpacity = Math.Max(0, op);
+                        await Task.Delay(50, token);
+                    }
+
+                    for (double op = 0.0; op <= 1.0; op += 0.05)
+                    {
+                        SavedOpacity = Math.Max(0, op);
+                        await Task.Delay(50, token);
+                    }
+                }
+            }
+            catch (TaskCanceledException) { }
+        }
+        private async void ShowLoadedMessage()
+        {
+            _loadedFadeCts?.Cancel();
+            _loadedFadeCts = new CancellationTokenSource();
+            var token = _loadedFadeCts.Token;
+
+            LoadedForeground = "#4CAF50";
+            LoadedText = "✓ Impostazioni caricate";
+            LoadedVisibility = Visibility.Visible;
+            LoadedOpacity = 1.0f;
+
+            try
+            {
+                await Task.Delay(10000, token);
+
+                for(double op = 1.0; op >= 0.0; op -= 0.05)
+                {
+                    LoadedOpacity = Math.Max(0, op);
+                    await Task.Delay(50, token);
+                }
+
+                LoadedVisibility = Visibility.Collapsed;
+            }catch (TaskCanceledException) { }
+        }
+
+        private async void ShowImportSoundMessage(string? errorMessage)
+        {
+            _importSoundFadeCts?.Cancel();
+            _importSoundFadeCts = new CancellationTokenSource();
+            var token = _importSoundFadeCts.Token;
+
+            if (errorMessage == null)
+            {
+                ImportSoundForeground = "#4CAF50";
+                ImportSoundText = "✓ Suono caricato!";
+            }
+            else
+            {
+                ImportSoundForeground = "#cf0000";
+                ImportSoundText = $"X {errorMessage}";
+            }
+
+            ImportSoundVisibility = Visibility.Visible;
+            ImportSoundOpacity = 1.0f;
+
+            try
+            {
+                await Task.Delay(10000, token);
+
+                for (double op = 1.0; op >= 0.0; op -= 0.05)
+                {
+                    token.ThrowIfCancellationRequested();
+                    ImportSoundOpacity = Math.Max(0, op);
+                    await Task.Delay(50, token);
+                }
+                token.ThrowIfCancellationRequested();
+                ImportSoundVisibility = Visibility.Collapsed;
+            }
+            catch (OperationCanceledException) { }
         }
     }
 }

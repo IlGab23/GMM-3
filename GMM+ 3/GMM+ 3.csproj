@@ -17,6 +17,7 @@
     <None Remove="Fonts\LeagueSpartan-VariableFont_wght.ttf" />
     <None Remove="Fonts\Parkinsans-VariableFont_wght.ttf" />
     <None Remove="Images\BackgroundAngle.png" />
+    <None Remove="Images\OpenFolder.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,6 +31,7 @@
     <Resource Include="Fonts\LeagueSpartan-VariableFont_wght.ttf" />
     <Resource Include="Fonts\Parkinsans-VariableFont_wght.ttf" />
     <Resource Include="Images\BackgroundAngle.png" />
+    <Resource Include="Images\OpenFolder.png" />
   </ItemGroup>
 
   <ItemGroup>
