@@ -80,7 +80,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             }
         }
 
-        private bool _isInput;
+        private bool _isInput = false;
         public bool IsInput
         {
             get { return _isInput; }

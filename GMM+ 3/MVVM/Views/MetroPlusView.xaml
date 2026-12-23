@@ -9,34 +9,62 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid Background="Transparent">
         <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
             <RowDefinition/>
             <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
+            <RowDefinition Height="20"/>
         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.2*"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
 
-        <Grid Grid.Row="0">
+        <Grid Grid.Column="0">
 
         </Grid>
 
-        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch" HorizontalAlignment="Center">
-                <comps:InputViewComponent Margin="0 0 10 0" DataContext="{Binding BpmStartInputComponentViewModel}"/>
-                <comps:InputViewComponent Margin="10 0 0 0" DataContext="{Binding BpmStopInputComponentViewModel}"/>
-            </StackPanel>
+        <Grid Grid.Row="1" Grid.Column="1" Grid.RowSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Grid Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0 80 0 0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch" HorizontalAlignment="Center" Margin="0 0 0 15">
+                    <Viewbox Width="130" Margin="0 0 10 0">
+                        <comps:InputViewComponent DataContext="{Binding BpmStartInputComponentViewModel}"/>
+
+                    </Viewbox>
+                    <Viewbox Width="130" Margin="0 0 10 0">
+                        <comps:InputViewComponent DataContext="{Binding BpmStopInputComponentViewModel}"/>
+                    </Viewbox>
+                </StackPanel>
+
+            </Grid>
+            <Grid Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock Text="TIMER" Foreground="#ffa801"
+                           Height="20" Width="50"
+                           TextAlignment="Left"
+                           HorizontalAlignment="Left" VerticalAlignment="Top"
+                           FontSize="15" FontWeight="Bold"
+                           FontFamily="/Fonts/#Parkinsans"
+                           Margin="50 0 0 0"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0 15 0 0">
+                    <comps:InputTimerComponent Width="150" Height="50" DataContext="{Binding InputTimerViewModelComponent}" Margin="0 0 10 0"/>
+                    <Button Command="{Binding MetroStartCommand}" Tag="{StaticResource IconPlay}" 
+                            Content="START" Style="{StaticResource myControlsButton}" 
+                            Width="100" Margin="10 0 0 0"/>
+                </StackPanel>
+            </Grid>
         </Grid>
 
-        <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <comps:InputTimerComponent Width="150" Height="50" DataContext="{Binding InputTimerViewModelComponent}"/>
-        </Grid>
-
-        <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Button Command="{Binding MetroStartCommand}" Content="START" Style="{StaticResource myControlsButton}"/>
-        </Grid>
-
-        <Grid Grid.Row="4" Grid.RowSpan="3" HorizontalAlignment="Right" VerticalAlignment="Bottom">
-            <!--<Image Source="/Images/BackgroundAngle.png" Width="225" Height="225" Margin="0,-225,0,0"/>-->
+        <Grid Grid.Row="1" Grid.Column="2">
+            
         </Grid>
     </Grid>
 </UserControl>

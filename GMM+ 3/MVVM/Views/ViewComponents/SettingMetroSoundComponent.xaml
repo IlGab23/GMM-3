@@ -33,7 +33,8 @@
                               SelectedItem="{Binding SelectedSound}">
                     </ComboBox>
                     <Button Command="{Binding PlaySampleSoundCommand}"
-                            Content="▶ PLAY" 
+                            Content="PLAY" 
+                            Tag="{StaticResource IconPlay}"
                             Style="{StaticResource myControlsButton}"
                             Height="30"/>
                 </StackPanel>
@@ -52,7 +53,8 @@
                                VerticalAlignment="Center"
                                Margin="10 0"/>
                     <Button Command="{Binding BrowseSoundCommand}"
-                            Content="Sfoglia..." 
+                            Content="Sfoglia..."
+                            Tag="{StaticResource IconDownload}"
                             Style="{StaticResource secondaryControlsButton}"
                             Height="30"
                             FontWeight="Medium"
