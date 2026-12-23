@@ -46,4 +46,4 @@ jobs:
         with:
           name: GMM-3-build
           path: "GMM+ 3/bin/Release/**"
-          retention-days: 30
+          retention-days: 60
