@@ -10,35 +10,91 @@
 
     <Grid Background="Transparent">
         <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
             <RowDefinition />
             <RowDefinition />
-            <RowDefinition />
-            <RowDefinition />
-            <RowDefinition />
+            <!--<RowDefinition Height="60"/>-->
+            <RowDefinition Height="20"/>
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
 
         </Grid>
 
-        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <comps:InputViewComponent DataContext="{Binding InputComponentViewModel}"/>
+        <Grid Grid.Row="1" Grid.RowSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <StackPanel Orientation="Vertical" Margin="0 30">
+                <comps:InputViewComponent DataContext="{Binding InputComponentViewModel}" Margin="0 0 0 12"/>
+                <Border Height="80" Width="180" 
+                        Background="#2a2a2a"
+                        BorderThickness="0" CornerRadius="10"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Margin="0 12 0 0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" HorizontalAlignment="Left">
+                                <TextBlock Text="CRON" Style="{StaticResource cronTextBlock}" 
+                                       Foreground="#ffa801" FontWeight="Bold"
+                                       Margin="15 0 0 0"/>
+                            </Grid>
+
+                            <Grid Grid.Column="1" HorizontalAlignment="Right">
+                                <Path x:Name="BtnIcon"
+                                  Data="{StaticResource IconStopwatch}"
+                                  Width="16" Height="16" Stretch="Uniform"
+                                  Fill="#ffa801"
+                                  Margin="0 0 15 0"/>
+                            </Grid>
+
+                        </Grid>
+                        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                            <Border Height="40" Width="160"
+                                    Background="#1a1a1a" 
+                                    BorderThickness="0" CornerRadius="10" 
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Margin="0 0 0 10">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding cronMinutes}" Style="{StaticResource cronTextBlock}" 
+                                               Foreground="#ffa801" FontWeight="Bold"
+                                               Margin="0 0 1 0"/>
+                                    <TextBlock Text=":" Style="{StaticResource cronTextBlock}" 
+                                               Foreground="#ffa801" FontWeight="Bold"
+                                               Margin="1 0 1 0"/>
+                                    <TextBlock Text="{Binding cronSeconds}" Style="{StaticResource cronTextBlock}" 
+                                               Foreground="#ffa801" FontWeight="Bold"
+                                               Margin="1 0 1 0"/>
+                                    <TextBlock Text="." Style="{StaticResource cronTextBlock}" 
+                                               Foreground="#ffa801" FontWeight="Bold"
+                                               Margin="1 0 1 0"/>
+                                    <TextBlock Text="{Binding cronMilliseconds}" Style="{StaticResource cronTextBlock}" 
+                                               Foreground="#ffa801" FontWeight="Bold"
+                                               Margin="1 0 0 0"/>
+                                </StackPanel>
+
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
         </Grid>
 
         <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
             <!--<TextBox Text="CRON" Style="{StaticResource myMetroTextBox}"/>-->
-            <Border Height="50" Width="120" 
-                    Background="#3e2801"
-                    BorderThickness="0" CornerRadius="3"
-                    HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock Text="{Binding CronText}" Opacity="{Binding CronOpacity}" Style="{StaticResource cronTextBlock}"/>
-            </Border>
+
         </Grid>
 
-        <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <StackPanel Orientation="Horizontal"  VerticalAlignment="Stretch" HorizontalAlignment="Center" Width="auto">
-                <Button Command="{Binding MetroStartCommand}" Content="START" Margin="0 0 5 0" Style="{StaticResource myControlsButton}"/>
-                <Button Command="{Binding MetroStopCommand}" Content="STOP" Margin="5 0 0 0" Style="{StaticResource myControlsButton}"/>
+        <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal"  VerticalAlignment="Stretch" HorizontalAlignment="Center" Width="auto" Margin="0 20 0 0">
+                <Button Command="{Binding MetroStartCommand}" Tag="{StaticResource IconPlay}" Content="START" Margin="0 0 15 0" Style="{StaticResource myControlsButton}"/>
+                <Button Command="{Binding MetroStopCommand}" Tag="{StaticResource IconStopCircle}" Content="STOP" Margin="15 0 0 0" Style="{StaticResource myControlsButton}"/>
             </StackPanel>
         </Grid>
 

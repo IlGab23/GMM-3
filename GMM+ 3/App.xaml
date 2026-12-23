@@ -9,9 +9,10 @@
                 <ResourceDictionary Source="Styles/RadioButtons.xaml"/>
                 <ResourceDictionary Source="Styles/TextBoxes.xaml"/>
                 <ResourceDictionary Source="Styles/TextBlocks.xaml"/>
-                <ResourceDictionary Source="/Styles/ComboBoxes.xaml"/>
-                <ResourceDictionary Source="/Styles/Sliders.xaml"/>
-                <ResourceDictionary Source="/Styles/ScrollBars.xaml"/>
+                <ResourceDictionary Source="Styles/ComboBoxes.xaml"/>
+                <ResourceDictionary Source="Styles/Sliders.xaml"/>
+                <ResourceDictionary Source="Styles/ScrollBars.xaml"/>
+                <ResourceDictionary Source="Styles/Icons.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

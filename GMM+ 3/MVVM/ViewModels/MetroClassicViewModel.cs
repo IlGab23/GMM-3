@@ -24,33 +24,44 @@ namespace GMM__3.MVVM.ViewModels
 
         private MetroClassicModel _metroClassicModel;
 
-        
-
         public int BpmValue { get; set; }
 
-        private string _cronText;
+        private string _cronMinutes = "00";
 
-        public string CronText
+        public string cronMinutes
         {
-            get { return _cronText; }
-            set 
+            get { return _cronMinutes; }
+            set
             {
-                _cronText = value;
+                _cronMinutes = value;
                 OnPropertyChanged();
             }
         }
 
-        private double _cronOpacity;
+        private string _cronSeconds = "00";
 
-        public double CronOpacity
+        public string cronSeconds
         {
-            get { return _cronOpacity; }
-            set 
+            get { return _cronSeconds; }
+            set
             {
-                _cronOpacity = value;
+                _cronSeconds = value;
                 OnPropertyChanged();
             }
         }
+
+        private string _cronMilliseconds = "000";
+
+        public string cronMilliseconds
+        {
+            get { return _cronMilliseconds; }
+            set
+            {
+                _cronMilliseconds = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         public ICommand MetroStartCommand { get; set; }
         public ICommand MetroStopCommand { get; set; }
@@ -67,8 +78,6 @@ namespace GMM__3.MVVM.ViewModels
 
             InputComponentViewModel = new InputViewModelComponent("BPM");
             InputComponentViewModel.OnInputChanged += InputChanged;
-            CronOpacity = 0.3;
-            CronText = "CRON";
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
