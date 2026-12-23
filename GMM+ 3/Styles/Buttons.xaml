@@ -166,4 +166,131 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <Style TargetType="Button" x:Key="bpmFinderTapControlButton">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" BorderThickness="0" CornerRadius="10">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path x:Name="BtnIconLeft"
+                                      Data="{TemplateBinding Tag}"
+                                      Width="30" Height="30" Stretch="Uniform"
+                                      Fill="{TemplateBinding Foreground}"
+                                      Margin="0 0 8 0"/>
+                                <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontFamily="/Fonts/#Parkinsans"
+                                       FontWeight="{TemplateBinding FontWeight}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       Opacity="1"/>
+                                <Path x:Name="BtnIconRight"
+                                      Data="{TemplateBinding Tag}"
+                                      Width="30" Height="30" Stretch="Uniform"
+                                      Fill="{TemplateBinding Foreground}"
+                                      Margin="8 0 0 0"/>
+
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Tag" Value="{x:Null}">
+                                <Setter TargetName="BtnIconLeft" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="BtnIconRight" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Width" Value="250"/>
+            <Setter Property="Height" Value="70"/>
+            <Setter Property="FontSize" Value="46"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#ffa801"/>
+            <Setter Property="Foreground" Value="#202020"/>
+            <Setter Property="Opacity" Value="1"/>
+        </Style.Setters>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Background" Value="#c38102"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#111111"/>
+                <Setter Property="Foreground" Value="#ffa801"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.3"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Button" x:Key="bpmFinderResetControlButton">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="10">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path x:Name="BtnIcon"
+                                      Data="{TemplateBinding Tag}"
+                                      Width="25" Height="25" Stretch="Uniform"
+                                      Fill="#ffa801"
+                                      Margin="0 0 8 0"/>
+                                <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontFamily="/Fonts/#Parkinsans"
+                                       FontWeight="{TemplateBinding FontWeight}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       Opacity="1"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Tag" Value="{x:Null}">
+                                <Setter TargetName="BtnIcon" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="70"/>
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#2a2a2a"/>
+            <Setter Property="Foreground" Value="#fff"/>
+            <Setter Property="BorderBrush" Value="#404040"/>
+            <Setter Property="Opacity" Value="1"/>
+        </Style.Setters>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Background" Value="#111111"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#303030"/>
+                <Setter Property="Foreground" Value="#ffa801"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.3"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Button" x:Key="bpmFinderPlayControlButton" BasedOn="{StaticResource bpmFinderResetControlButton}">
+        <Setter Property="Background" Value="#573900"/>
+        <Setter Property="Foreground" Value="#ffa801"/>
+        <Setter Property="BorderBrush" Value="#bb7b00"/>
+        <Setter Property="Width" Value="190"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Background" Value="#bb7b00"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#ffa801"/>
+                <Setter Property="Foreground" Value="#1a1a1a"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>
