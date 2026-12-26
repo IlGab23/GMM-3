@@ -15,7 +15,8 @@
                 </Grid.ColumnDefinitions>
 
                 <Grid Grid.Column="0" Grid.ColumnSpan="2">
-                    <TextBlock Text="{Binding PlaceHolder, UpdateSourceTrigger=PropertyChanged}" Foreground="#ffa801"
+                    <TextBlock Text="{Binding PlaceHolder, UpdateSourceTrigger=PropertyChanged}"
+                               d:Text="DESIGN" Foreground="#ffa801"
                                FontSize="20" HorizontalAlignment="Left"
                                FontFamily="/Fonts/#Parkinsans" Margin="0 5 0 0"
                                FontWeight="Bold"/>

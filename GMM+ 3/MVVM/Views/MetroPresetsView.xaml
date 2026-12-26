@@ -1,0 +1,114 @@
+﻿<UserControl x:Class="GMM__3.MVVM.Views.MetroPresetsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GMM__3.MVVM.Views" xmlns:comps="clr-namespace:GMM__3.MVVM.Views.ViewComponents"
+             xmlns:records="clr-namespace:GMM__3.records"
+             mc:Ignorable="d" 
+             d:DesignHeight="391" d:DesignWidth="800">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type records:PresetClassicRecord}">
+            <comps:PresetClassicCardComponent Width="180" Height="100"/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type records:PresetPlusRecord}">
+            <comps:PresetPlusCardComponent Width="180" Height="200"/>
+        </DataTemplate>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="20"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.8*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <Border Background="Red" CornerRadius="20"
+                        Height="117" Width="262"
+                        HorizontalAlignment="Left"
+                        Margin="15 0 0 0">
+                    <TextBlock Text="BATTUTE E SUDDIVISIONI" Style="{StaticResource cronTextBlock}"/>
+                </Border>
+            </Grid>
+            <Grid Grid.Column="1">
+                <StackPanel Orientation="Horizontal" Margin="20 0 0 0">
+                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                        <Button Style="{StaticResource PresetImportControlButton}"
+                                Content="INDIETRO"
+                                Margin="10 0 10 5"
+                                Command="{Binding FallBackPresetCommand}"
+                                Foreground="#fff" Background="#2a2a2a"
+                                BorderBrush="#404040"/>
+                        <Button Style="{StaticResource PresetImportControlButton}"
+                                Content="IMPORTA" Tag="{StaticResource IconDownload}"
+                                Margin="10 5 10 0"
+                                Command="{Binding ImportPresetCommand}"/>
+
+                    </StackPanel>
+                    <Button Style="{StaticResource PresetImportControlButton}"
+                            Content="ELIMINA" Tag="{StaticResource IconTrash}"
+                            Margin="10 0 10 0"
+                            Command="{Binding DeletePresetCommand}"/>
+                    <comps:PresetCountSelectorComponent Height="35" Width="60" Margin="10 0 0 0" DataContext="{Binding PresetCountComponent}"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="1">
+            <ListBox ItemsSource="{Binding Presets}"
+                     SelectedItem="{Binding SelectedPreset}"
+                     Background="Transparent" BorderThickness="0"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                     ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                     ScrollViewer.CanContentScroll="False"
+                     Margin="15 0 0 0">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0 0 12 10"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                        <Setter Property="Template" >
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="SelectionBorder"
+                                            BorderBrush="Transparent"
+                                            BorderThickness="2"
+                                            CornerRadius="11"
+                                            Background="Transparent">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="SelectionBorder" Property="BorderBrush" Value="#707070"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="SelectionBorder" Property="BorderBrush" Value="#ffa801"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+
+            <TextBlock Text="NO PRESET SAVED YET" Style="{StaticResource cronTextBlock}"
+                       Visibility="{Binding NoSaved}" d:Visibility="Visible"
+                       FontSize="50" FontWeight="Bold"
+                       Opacity="0.4" Foreground="#ffa801"/>
+        </Grid>
+
+    </Grid>
+</UserControl>

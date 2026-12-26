@@ -23,6 +23,7 @@ namespace GMM__3.MVVM.ViewModels
 		private MetroPlusModel _metroPlusModel;
 		private readonly NavigationStore _navigationStore;
         private readonly SettingsStore _settingsStore;
+        private readonly PresetStore _presetStore;
         private readonly BpmStore _bpmStore;
 		private readonly AudioMaster _audioMaster;
 
@@ -83,7 +84,7 @@ namespace GMM__3.MVVM.ViewModels
 		public ICommand MetroPauseCommand { get; }
 		public ICommand MetroStopCommand { get; }
 
-        public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag, MetroPlusModel metroPlusModel, NavigationStore navigationStore, BpmStore bpmStore, AudioMaster audioMaster, SettingsStore settingsStore)
+        public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag, MetroPlusModel metroPlusModel, NavigationStore navigationStore, BpmStore bpmStore, AudioMaster audioMaster, SettingsStore settingsStore, PresetStore presetStore)
         {
             _metroStopFlag = metroStopFlag;
             _metroPlusModel = metroPlusModel;
@@ -91,6 +92,7 @@ namespace GMM__3.MVVM.ViewModels
             _bpmStore = bpmStore;
             _audioMaster = audioMaster;
             _settingsStore = settingsStore;
+            _presetStore = presetStore;
 
             _startBPM = _metroPlusModel.StartBPM;
             _stopBPM = _metroPlusModel.StopBPM;
@@ -118,11 +120,11 @@ namespace GMM__3.MVVM.ViewModels
 		{
 			if(_settingsStore.PlusStopBehavior == Enums.PlusStopBehaviorEnum.KeepValues)
 			{
-                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _startBPM, _stopBPM, _startMinutes, _startSeconds)).Execute(null);
+                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore, _startBPM, _stopBPM, _startMinutes, _startSeconds)).Execute(null);
 			}
 			else
 			{
-                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore)).Execute(null);
+                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore)).Execute(null);
             }
         }
 

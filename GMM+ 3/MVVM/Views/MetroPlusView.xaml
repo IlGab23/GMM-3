@@ -33,7 +33,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            
+
             <Grid Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0 80 0 0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch" HorizontalAlignment="Center" Margin="0 0 0 15">
                     <Viewbox Width="130" Margin="0 0 10 0">
@@ -64,7 +64,7 @@
         </Grid>
 
         <Grid Grid.Row="1" Grid.Column="2">
-            
+            <comps:PresetsComponent Height="119" Width="200" DataContext="{Binding PresetsViewModelComponent}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 0 20 0"/>
         </Grid>
     </Grid>
 </UserControl>

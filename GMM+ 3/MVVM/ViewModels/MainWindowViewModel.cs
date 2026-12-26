@@ -18,12 +18,14 @@ namespace GMM__3.MVVM.ViewModels
         private CancellationTokenSource? _savedFadeCts;
         private CancellationTokenSource? _loadedFadeCts;
         private CancellationTokenSource? _importSoundFadeCts;
+        private CancellationTokenSource? _savePresetFadeCts;
 
         private readonly NavigationStore _navigationStore;
         private readonly BpmStore _bpmStore;
         private readonly MetroStopFlag _metroStopFlag;
         private readonly SoundStore _soundStore;
         private readonly SettingsStore _settingsStore;
+        private readonly PresetStore _presetStore;
         public ViewModelBase currentViewModel => _navigationStore.CurrentViewModel;
 
         private string _metroType;
@@ -237,6 +239,52 @@ namespace GMM__3.MVVM.ViewModels
 
 
 
+        private Visibility _savePresetVisibility = Visibility.Collapsed;
+
+        public Visibility SavePresetVisibility
+        {
+            get { return _savePresetVisibility; }
+            set {
+                _savePresetVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private double _savePresetOpacity;
+
+        public double SavePresetOpacity
+        {
+            get { return _savePresetOpacity; }
+            set {
+                _savePresetOpacity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _savePresetText;
+
+        public string SavePresetText
+        {
+            get { return _savePresetText; }
+            set {
+                _savePresetText = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _savePresetForeground = "#fff";
+
+        public string SavePresetForeground
+        {
+            get { return _savePresetForeground; }
+            set {
+                _savePresetForeground = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+
         public ICommand SwitchToClassicCommand { get; }
         public ICommand SwitchToPlusCommand { get; }
         public ICommand SwitchToFAQCommand { get; }
@@ -244,24 +292,26 @@ namespace GMM__3.MVVM.ViewModels
         public ICommand ToggleMenuCommand { get; }
 
 
-        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, SoundStore soundStore, SettingsStore settingsStore)
+        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, SoundStore soundStore, SettingsStore settingsStore, PresetStore presetStore)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
             _navigationStore = navigationStore;
             _soundStore = soundStore;
             _settingsStore = settingsStore;
+            _presetStore = presetStore;
             MetroType = navigationStore.MetroTypeHeaderStr;
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
-            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore), "PLUS");
+            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster, _presetStore, _navigationStore), "Classico");
+            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore, _presetStore), "PLUS");
             SwitchToSettingsCommand = new NavigateCommand<MetroSettingsViewModel>(navigationStore, () => new MetroSettingsViewModel(_soundStore, audioMaster, _settingsStore), "Settings");
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
             ToggleMenuCommand = new ToggleMenuCommand(this);
 
             _settingsStore.ChangesMade += OnChangesMade;
             _settingsStore.ChangesSaved += OnChangesSaved;
+            _presetStore.PresetSaved += OnPresetSaved;
 
             _soundStore.SoundImportError += OnSoundImport;
 
@@ -275,7 +325,7 @@ namespace GMM__3.MVVM.ViewModels
         {
             OnPropertyChanged(nameof(currentViewModel));
             MetroType = _navigationStore.MetroTypeHeaderStr;
-            BackgroundAngleVisibility = (currentViewModel is MetroFAQViewModel || currentViewModel is MetroSettingsViewModel) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
+            BackgroundAngleVisibility = (currentViewModel is MetroFAQViewModel || currentViewModel is MetroSettingsViewModel || currentViewModel is MetroPresetsViewModel) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
         }
 
         private void OnChangesSaved(bool saved)
@@ -288,6 +338,11 @@ namespace GMM__3.MVVM.ViewModels
             {
                 ShowNotSavedMessage();
             }
+        }
+
+        private void OnPresetSaved(bool saved)
+        {
+            ShowSavePresetMessage();
         }
 
         private void OnChangesMade(bool changesMade)
@@ -419,6 +474,32 @@ namespace GMM__3.MVVM.ViewModels
                 ImportSoundVisibility = Visibility.Collapsed;
             }
             catch (OperationCanceledException) { }
+        }
+
+        private async void ShowSavePresetMessage()
+        {
+            _savePresetFadeCts?.Cancel();
+            _savePresetFadeCts = new CancellationTokenSource();
+            var token = _savePresetFadeCts.Token;
+
+            SavePresetForeground = "#4CAF50";
+            SavePresetText = "✓ Preset salvato";
+            SavePresetVisibility = Visibility.Visible;
+            SavePresetOpacity = 1.0f;
+
+            try
+            {
+                await Task.Delay(10000, token);
+
+                for (double op = 1.0; op >= 0.0; op -= 0.05)
+                {
+                    SavePresetOpacity = Math.Max(0, op);
+                    await Task.Delay(50, token);
+                }
+
+                SavePresetVisibility = Visibility.Collapsed;
+            }
+            catch (TaskCanceledException) { }
         }
     }
 }

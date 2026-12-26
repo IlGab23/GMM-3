@@ -1,8 +1,10 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.Enums;
 using GMM__3.Events;
 using GMM__3.MVVM.Models;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
+using GMM__3.records;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -18,13 +20,25 @@ namespace GMM__3.MVVM.ViewModels
     {
 
         public InputViewModelComponent InputComponentViewModel { get; set; }
+        public PresetsViewModelComponent PresetsViewModel { get; set; }
 
         private readonly BpmStore _bpmStore;
+        private readonly PresetStore _presetStore;
         private readonly MetroStopFlag _metroStopFlag;
+        private readonly NavigationStore _navigationStore;
+        private readonly AudioMaster _audioMaster;
 
         private MetroClassicModel _metroClassicModel;
 
-        public int BpmValue { get; set; }
+        public int BpmValue
+        {
+            get => bpmValue;
+            set
+            {
+                bpmValue = value;
+                PresetsViewModel.IsMetroDataValid = value >= 40 && value <= 240;
+            }
+        }
 
         private string _cronMinutes = "00";
 
@@ -51,6 +65,7 @@ namespace GMM__3.MVVM.ViewModels
         }
 
         private string _cronMilliseconds = "000";
+        private int bpmValue;
 
         public string cronMilliseconds
         {
@@ -68,20 +83,73 @@ namespace GMM__3.MVVM.ViewModels
 
 
 
-        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster)
+        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, PresetStore presetStore, NavigationStore navigationStore, PresetClassicRecord? presetRecord)
         {
             _metroStopFlag = metroStopFlag;
 
             _bpmStore = bpmStore;
+            _presetStore = presetStore;
+            _navigationStore = navigationStore;
+            _audioMaster = audioMaster;
 
             _metroClassicModel = new MetroClassicModel(_bpmStore, metroStopFlag, audioMaster);
 
             InputComponentViewModel = new InputViewModelComponent("BPM");
             InputComponentViewModel.OnInputChanged += InputChanged;
 
+            PresetsViewModel = new PresetsViewModelComponent(presetStore);
+
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
+
+            if (presetRecord != null)
+            {
+                InputComponentViewModel.InputText = presetRecord.Bpm.ToString();
+            }
+
+            PresetsViewModel.SavePresetCall += OnPresetSaved;
+            PresetsViewModel.LoadPresetCall += OnPresetLoad;
         }
+
+        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, PresetStore presetStore, NavigationStore navigationStore) : this(bpmStore, metroStopFlag, audioMaster, presetStore, navigationStore, null)
+        {
+
+        }
+
+
+        private void OnPresetLoad()
+        {
+            var navigateToPresets = new NavigateCommand<MetroPresetsViewModel>(
+                _navigationStore,
+                () => new MetroPresetsViewModel(PresetMetroTypeEnum.Classic, _presetStore, ReturnFromPresets),
+                "Presets Classic");
+
+            navigateToPresets.Execute(null);
+        }
+
+        private void ReturnFromPresets(PresetBaseRecord? selectedPreset)
+        {
+            var navigateBack = new NavigateCommand<MetroClassicViewModel>(
+                _navigationStore,
+                () => new MetroClassicViewModel(
+                    _bpmStore,
+                    _metroStopFlag,
+                    _audioMaster,
+                    _presetStore,
+                    _navigationStore,
+                    selectedPreset as PresetClassicRecord),
+                "Classico");
+
+            navigateBack.Execute(null);
+        }
+
+        private void OnPresetSaved()
+        {
+            var presetRecord = new PresetClassicRecord(PresetsViewModel.InputText, 0, BpmValue);
+            _presetStore.AddPreset(PresetMetroTypeEnum.Classic, presetRecord);
+            PresetsViewModel.InputText = string.Empty;
+        }
+
 
 
         ~MetroClassicViewModel()
@@ -94,7 +162,7 @@ namespace GMM__3.MVVM.ViewModels
         {
             int.TryParse(obj, out int objConverted);
 
-            BpmValue = objConverted < 40 ? 40 : objConverted;
+            BpmValue = objConverted;
 
         }
 
@@ -107,6 +175,8 @@ namespace GMM__3.MVVM.ViewModels
         public override void Dispose()
         {
             InputComponentViewModel.OnInputChanged -= InputChanged;
+            PresetsViewModel.SavePresetCall -= OnPresetSaved;
+            PresetsViewModel.LoadPresetCall -= OnPresetLoad;
 
             InputComponentViewModel = null;
             _metroClassicModel.Dispose();
