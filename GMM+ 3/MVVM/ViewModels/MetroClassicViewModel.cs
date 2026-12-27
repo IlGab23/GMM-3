@@ -129,6 +129,11 @@ namespace GMM__3.MVVM.ViewModels
 
         private void ReturnFromPresets(PresetBaseRecord? selectedPreset)
         {
+            var selectedClassicRecord = selectedPreset as PresetClassicRecord;
+
+            if(selectedClassicRecord == null && BpmValue > 0)
+                selectedClassicRecord = new PresetClassicRecord("", 0, BpmValue);
+
             var navigateBack = new NavigateCommand<MetroClassicViewModel>(
                 _navigationStore,
                 () => new MetroClassicViewModel(
@@ -137,7 +142,7 @@ namespace GMM__3.MVVM.ViewModels
                     _audioMaster,
                     _presetStore,
                     _navigationStore,
-                    selectedPreset as PresetClassicRecord),
+                    selectedClassicRecord),
                 "Classico");
 
             navigateBack.Execute(null);

@@ -146,6 +146,14 @@ namespace GMM__3.MVVM.ViewModels
                 initSeconds = plusRecord.Seconds;
             }
 
+            if(selectedPreset == null)
+            {
+                initStartBpm = StartBpmValue > 0 ? StartBpmValue : null;
+                initStopBpm = StopBpmValue > 0 ? StopBpmValue : null;
+                initMinutes = MinutesInputValue > 0 ? MinutesInputValue : null;
+                initSeconds = SecondsInputValue > 0 ? SecondsInputValue : null;
+            }
+
 
             var navigateBack = new NavigateCommand<MetroPlusViewModel>(
                 _navigationStore,
