@@ -21,6 +21,7 @@ namespace GMM__3
         SoundStore _soundStore;
         SettingsStore _settingsStore;
         PresetStore _presetStore;
+        BpmFinderStore _bpmFinderStore;
 
         AudioMaster _audioMaster;
 
@@ -32,6 +33,7 @@ namespace GMM__3
             _soundStore = new SoundStore();
             _settingsStore = new SettingsStore();
             _presetStore = new PresetStore();
+            _bpmFinderStore = new BpmFinderStore();
 
             _audioMaster = new AudioMaster(_soundStore);
             _audioMaster.Volume = _settingsStore.MasterVolume;
@@ -46,7 +48,7 @@ namespace GMM__3
 
             MainWindow = new MainWindow()
             {
-                DataContext = new MainWindowViewModel(_navigationStore, _bpmStore, _metroStopFlag, _audioMaster, _soundStore, _settingsStore, _presetStore)
+                DataContext = new MainWindowViewModel(_navigationStore, _bpmStore, _metroStopFlag, _audioMaster, _soundStore, _settingsStore, _presetStore, _bpmFinderStore)
             };
             MainWindow.Show();
 

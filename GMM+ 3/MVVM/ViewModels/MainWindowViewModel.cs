@@ -1,6 +1,7 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
 using GMM__3.Events;
+using GMM__3.records;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,8 +26,15 @@ namespace GMM__3.MVVM.ViewModels
         private readonly MetroStopFlag _metroStopFlag;
         private readonly SoundStore _soundStore;
         private readonly SettingsStore _settingsStore;
+        private readonly AudioMaster _audioMaster;
         private readonly PresetStore _presetStore;
         public ViewModelBase currentViewModel => _navigationStore.CurrentViewModel;
+
+        public bool IsClassicSelected => currentViewModel is MetroClassicViewModel;
+        public bool IsPlusSelected => currentViewModel is MetroPlusViewModel || currentViewModel is MetroPlusActiveViewModel;
+        public bool IsBpmFinderSelected => currentViewModel is MetroBpmFinderViewModel;
+        public bool IsSettingsSelected => currentViewModel is MetroSettingsViewModel;
+        public bool IsFAQSelected => currentViewModel is MetroFAQViewModel;
 
         private string _metroType;
 
@@ -287,17 +295,19 @@ namespace GMM__3.MVVM.ViewModels
 
         public ICommand SwitchToClassicCommand { get; }
         public ICommand SwitchToPlusCommand { get; }
+        public ICommand SwitchToBpmfinderCommand { get; }
         public ICommand SwitchToFAQCommand { get; }
         public ICommand SwitchToSettingsCommand { get; }
         public ICommand ToggleMenuCommand { get; }
 
 
-        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, SoundStore soundStore, SettingsStore settingsStore, PresetStore presetStore)
+        public MainWindowViewModel(NavigationStore navigationStore, BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, SoundStore soundStore, SettingsStore settingsStore, PresetStore presetStore, BpmFinderStore bpmFinderStore)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
             _navigationStore = navigationStore;
             _soundStore = soundStore;
+            _audioMaster = audioMaster;
             _settingsStore = settingsStore;
             _presetStore = presetStore;
             MetroType = navigationStore.MetroTypeHeaderStr;
@@ -305,6 +315,7 @@ namespace GMM__3.MVVM.ViewModels
 
             SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster, _presetStore, _navigationStore), "Classico");
             SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore, _presetStore), "PLUS");
+            SwitchToBpmfinderCommand = new NavigateCommand<MetroBpmFinderViewModel>(navigationStore, () => new MetroBpmFinderViewModel(audioMaster, bpmFinderStore, _navigationStore, ReturnFromFinderToClassic, ReturnFromFinderToPlus), "BPM Finder");
             SwitchToSettingsCommand = new NavigateCommand<MetroSettingsViewModel>(navigationStore, () => new MetroSettingsViewModel(_soundStore, audioMaster, _settingsStore), "Settings");
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
             ToggleMenuCommand = new ToggleMenuCommand(this);
@@ -321,11 +332,46 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
+        private void ReturnFromFinderToClassic(PresetBaseRecord? classicRecord)
+        {
+            var navigateBack = new NavigateCommand<MetroClassicViewModel>(
+                _navigationStore, () => new MetroClassicViewModel(
+                    _bpmStore,
+                    _metroStopFlag,
+                    _audioMaster,
+                    _presetStore,
+                    _navigationStore,
+                    classicRecord as PresetClassicRecord),
+                "Classico");
+            navigateBack.Execute(null);
+        }
+        private void ReturnFromFinderToPlus(PresetBaseRecord? record)
+        {
+            var plusRecord = record as PresetPlusRecord;
+
+            var navigateBack = new NavigateCommand<MetroPlusViewModel>(
+                _navigationStore, () => new MetroPlusViewModel(
+                    _bpmStore,
+                    _metroStopFlag,
+                    _audioMaster,
+                    _navigationStore,
+                    _settingsStore,
+                    _presetStore,
+                    plusRecord?.StartBpm),
+                "PLUS");
+            navigateBack.Execute(null);
+        }
+
         private void OnCurrentViewModelChanged()
         {
             OnPropertyChanged(nameof(currentViewModel));
+            OnPropertyChanged(nameof(IsClassicSelected));
+            OnPropertyChanged(nameof(IsPlusSelected));
+            OnPropertyChanged(nameof(IsBpmFinderSelected));
+            OnPropertyChanged(nameof(IsSettingsSelected));
+            OnPropertyChanged(nameof(IsFAQSelected));
             MetroType = _navigationStore.MetroTypeHeaderStr;
-            BackgroundAngleVisibility = (currentViewModel is MetroFAQViewModel || currentViewModel is MetroSettingsViewModel || currentViewModel is MetroPresetsViewModel) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
+            BackgroundAngleVisibility = (currentViewModel is MetroFAQViewModel || currentViewModel is MetroSettingsViewModel || currentViewModel is MetroPresetsViewModel || currentViewModel is MetroBpmFinderViewModel) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
         }
 
         private void OnChangesSaved(bool saved)

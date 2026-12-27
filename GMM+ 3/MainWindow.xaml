@@ -32,6 +32,7 @@
                 <RowDefinition Height="75"/>
                 <RowDefinition Height="75"/>
                 <RowDefinition Height="75"/>
+                <RowDefinition Height="75"/>
                 <RowDefinition Height="1*"/>
             </Grid.RowDefinitions>
             <Button Command="{Binding ToggleMenuCommand}" Name="activeMenuBtn" Grid.Row="0" Style="{StaticResource activeMenuBtn}"
@@ -45,26 +46,36 @@
                          Content="Classico"
                          BorderThickness="0 4 0 2"
                          GroupName="menuButtons"
-                         IsChecked="True"
+                         IsChecked="{Binding IsClassicSelected, Mode=OneWay}"
                          Command="{Binding SwitchToClassicCommand}"/>
 
             <RadioButton Grid.Row="2"
                          Style="{StaticResource menuRadioButton}"
                          Content="PLUS"
                          GroupName="menuButtons"
+                         IsChecked="{Binding IsPlusSelected, Mode=OneWay}"
                          Command="{Binding SwitchToPlusCommand}"/>
             
             <RadioButton Grid.Row="3"
                          Style="{StaticResource menuRadioButton}"
+                         Content="BPM Finder"
+                         GroupName="menuButtons"
+                         IsChecked="{Binding IsBpmFinderSelected, Mode=OneWay}"
+                         Command="{Binding SwitchToBpmfinderCommand}"/>
+            
+            <RadioButton Grid.Row="4"
+                         Style="{StaticResource menuRadioButton}"
                          Content="Impostazioni"
                          GroupName="menuButtons"
+                         IsChecked="{Binding IsSettingsSelected, Mode=OneWay}"
                          Command="{Binding SwitchToSettingsCommand}"/>
 
-            <RadioButton Grid.Row="4"
+            <RadioButton Grid.Row="5"
                          Style="{StaticResource menuRadioButton}"
                          Content="FAQ"
                          BorderThickness="0 2 0 4"
                          GroupName="menuButtons"
+                         IsChecked="{Binding IsFAQSelected, Mode=OneWay}"
                          Command="{Binding SwitchToFAQCommand}"/>
 
         </Grid>
@@ -121,6 +132,9 @@
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type ViewModels:MetroPlusActiveViewModel}">
                     <views:MetroPlusActiveView/>
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type ViewModels:MetroBpmFinderViewModel}">
+                    <views:MetroBpmFinderView/>
                 </DataTemplate>
                 <DataTemplate DataType="{x:Type ViewModels:MetroSettingsViewModel}">
                     <views:MetroSettingsView/>

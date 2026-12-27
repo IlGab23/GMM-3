@@ -27,19 +27,21 @@
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <TextBlock Style="{StaticResource cronTextBlock}"
-                                   Text="124" FontSize="42"
+                                   Text="{Binding BpmValueText}" d:Text="124" FontSize="42"
                                    FontWeight="Bold" Foreground="#ffa801"/>
                         <TextBlock Style="{StaticResource cronTextBlock}"
                                    Text="BPM" VerticalAlignment="Bottom"
                                    FontWeight="Bold" Foreground="#ffa801"
+                                   Visibility="{Binding BpmLabelVisibility}"
+                                   d:Visibility="Visible"
                                    Margin="0 0 0 8"/>
                     </StackPanel>
                     <TextBlock Style="{StaticResource cronTextBlock}"
-                               Text="Media mobile (8 tap) • Stabile" FontSize="18"
+                               Text="{Binding StabilityText}"  d:Text="Media mobile (8 tap) • Stabile" FontSize="18"
                                FontWeight="Bold" Foreground="#fff"
                                Opacity="0.7"/>
                     <TextBlock Style="{StaticResource cronTextBlock}"
-                               Text="7 tap registrati • Ritmo regolare" FontSize="18"
+                               Text="{Binding RegularityText}" d:Text="7 tap registrati • Ritmo regolare" FontSize="18"
                                FontWeight="Bold" Foreground="#fff"
                                Opacity="0.7"/>
 
@@ -55,11 +57,12 @@
 
         <Grid Grid.Row="2" Grid.Column="0">
             <Button Style="{StaticResource bpmFinderResetControlButton}"
-                    Content="Reset" Tag="{StaticResource IconRefresh}"/>
+                    Content="Reset" Tag="{StaticResource IconRefresh}"
+                    Command="{Binding ResetCommand}"/>
 
         </Grid>
         <Grid Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left">
-            <Button Grid.Column="1">
+            <Button Grid.Column="1" Command="{Binding PlayCommand}">
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource bpmFinderPlayControlButton}">
                         <Setter Property="Content" Value="PLAY"/>
@@ -78,13 +81,13 @@
         <Grid Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right">
             <Button Grid.Column="2" Style="{StaticResource bpmFinderPlayControlButton}"
                     Content="Applica in Classico" Tag="{StaticResource IconLink}"
-                    FontSize="15"/>
+                    FontSize="15" Command="{Binding ApplyToClassicCommand}"/>
 
         </Grid>
         <Grid Grid.Row="2" Grid.Column="3">
             <Button Grid.Column="3" Style="{StaticResource bpmFinderResetControlButton}"
                     Content="Usa in PLUS" Tag="{StaticResource IconLink}"
-                    FontSize="15"/>
+                    FontSize="15" Command="{Binding ApplyToPlusCommand}"/>
 
         </Grid>
 
@@ -111,7 +114,7 @@
                     <Grid Grid.Row="1">
                         <TextBlock Style="{StaticResource cronTextBlock}"
                                    FontSize="10" TextAlignment="Left">
-                            Tocca il pulsante TAP o premi la barra spaziatrice. Auto-reset dopo 5s di inattività. Pulsante Reset ripristina il calcolo.
+                            Tocca il pulsante TAP o premi la barra spaziatrice. Auto-reset dopo 10s di inattività. Pulsante Reset ripristina il calcolo.
                             <LineBreak/>
                             Il pulsante PLAY avvia il metronomo con il calcolo attuale. I pulsanti Applica a Classico e Usa in PLUS ti portano alle rispettive pagine
                         </TextBlock>
