@@ -21,6 +21,7 @@ namespace GMM__3.MVVM.ViewModels
 
         public InputViewModelComponent InputComponentViewModel { get; set; }
         public PresetsViewModelComponent PresetsViewModel { get; set; }
+        public RhythmPatternViewModelComponent RhythmPatternComponentViewModel { get; set; }
 
         private readonly BpmStore _bpmStore;
         private readonly PresetStore _presetStore;
@@ -98,6 +99,7 @@ namespace GMM__3.MVVM.ViewModels
             InputComponentViewModel.OnInputChanged += InputChanged;
 
             PresetsViewModel = new PresetsViewModelComponent(presetStore);
+            RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent();
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
@@ -109,6 +111,13 @@ namespace GMM__3.MVVM.ViewModels
 
             PresetsViewModel.SavePresetCall += OnPresetSaved;
             PresetsViewModel.LoadPresetCall += OnPresetLoad;
+
+            _metroStopFlag.IsMetroStateChanged += OnBpmStateChanged;
+        }
+
+        private void OnBpmStateChanged(bool isRunning)
+        {
+            RhythmPatternComponentViewModel.IsInteractive = !isRunning;
         }
 
         public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, PresetStore presetStore, NavigationStore navigationStore) : this(bpmStore, metroStopFlag, audioMaster, presetStore, navigationStore, null)
@@ -182,6 +191,7 @@ namespace GMM__3.MVVM.ViewModels
             InputComponentViewModel.OnInputChanged -= InputChanged;
             PresetsViewModel.SavePresetCall -= OnPresetSaved;
             PresetsViewModel.LoadPresetCall -= OnPresetLoad;
+            _metroStopFlag.IsMetroStateChanged -= OnBpmStateChanged;
 
             InputComponentViewModel = null;
             _metroClassicModel.Dispose();
