@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GMM__3.records;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,6 +14,8 @@ namespace GMM__3.Events
 
         public event Action<List<int>> StartStopBPMChanged;
 
+        public RhythmPatternRecord? CurrentPattern { get; set; }
+
         public int StartBPM { get; set; }
         public int StopBPM { get; set; }
 
@@ -23,9 +26,10 @@ namespace GMM__3.Events
             StartStopBPMValues = new List<int>();
         }
 
-        public void BPMChangedEventFlag(int value)
+        public void BPMChangedEventFlag(int value, RhythmPatternRecord? pattern = null)
         {
             StartBPM = value;
+            CurrentPattern = pattern;
             StartBPMChanged?.Invoke(StartBPM);
         }
         public void StartStopBPMChangedEventFlag(int bpmStartValue, int bpmStopValue)

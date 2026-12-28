@@ -11,6 +11,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -112,7 +113,18 @@ namespace GMM__3.MVVM.ViewModels
             PresetsViewModel.SavePresetCall += OnPresetSaved;
             PresetsViewModel.LoadPresetCall += OnPresetLoad;
 
+            _audioMaster.TickPlayed += OnAudioTickPlayed;
+
             _metroStopFlag.IsMetroStateChanged += OnBpmStateChanged;
+        }
+
+        private void OnAudioTickPlayed(int beatIndex, int subIndex)
+        {
+            Application.Current?.Dispatcher.BeginInvoke(() =>
+            {
+                if (_metroStopFlag.GetMetroRunningState())
+                    RhythmPatternComponentViewModel.SetPlayingDot(beatIndex, subIndex);
+            });
         }
 
         private void OnBpmStateChanged(bool isRunning)
@@ -183,7 +195,7 @@ namespace GMM__3.MVVM.ViewModels
         public override void StartCommandFlag()
         {
             InputComponentViewModel.InputText = BpmValue < 40 ? 40.ToString() : BpmValue.ToString();
-            _bpmStore.BPMChangedEventFlag(BpmValue);
+            _bpmStore.BPMChangedEventFlag(BpmValue, RhythmPatternComponentViewModel.BuildPattern());
         }
 
         public override void Dispose()

@@ -1,5 +1,6 @@
 using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.records;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
@@ -9,6 +10,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
     {
         public const int MinDots = 1;
         public const int MaxDots = 12;
+        private int _playingBeatIndex = -1;
+        private int _playingSubIndex = -1;
 
         public ObservableCollection<RhythmDotViewModel> BeatDots { get; }
         public ObservableCollection<RhythmDotViewModel> SubdivisionDots { get; }
@@ -155,6 +158,49 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
                     isActive: i < SubdivisionsNumber,
                     isAnchor: IsAnchor));
             }
+        }
+
+        public RhythmPatternRecord BuildPattern()
+        {
+            var beats = BeatDots.Where(d => d.IsActive)
+                                .Select(d => d.State)
+                                .ToArray();
+
+            var subdivisions = SubdivisionDots.Where(d => d.IsActive)
+                                              .Select(d => d.State)
+                                              .ToArray() ;
+
+            return new RhythmPatternRecord(beats, subdivisions);
+        }
+
+        public void SetPlayingDot(int beatIndex, int subIndex)
+        {
+            if (_playingBeatIndex >= 0 && _playingBeatIndex < BeatDots.Count && _playingBeatIndex != beatIndex)
+                BeatDots[_playingBeatIndex].IsPlayingNow = false;
+
+            if (_playingSubIndex >= 0 && _playingSubIndex < SubdivisionDots.Count && _playingSubIndex != subIndex)
+                SubdivisionDots[_playingSubIndex].IsPlayingNow = false;
+
+            if (beatIndex >= 0 && beatIndex < BeatDots.Count)
+                BeatDots[beatIndex].IsPlayingNow = true;
+
+            if (subIndex >= 0 && subIndex < SubdivisionDots.Count)
+                SubdivisionDots[subIndex].IsPlayingNow = true;
+
+            _playingBeatIndex = beatIndex;
+            _playingSubIndex = subIndex;
+        }
+
+        public void ClearPlayingDots()
+        {
+            if (_playingBeatIndex >= 0 && _playingBeatIndex < BeatDots.Count)
+                BeatDots[_playingBeatIndex].IsPlayingNow = false;
+
+            if (_playingSubIndex >= 0 && _playingSubIndex < SubdivisionDots.Count)
+                SubdivisionDots[_playingSubIndex].IsPlayingNow = false;
+
+            _playingBeatIndex = -1;
+            _playingSubIndex = -1;
         }
     }
 }
