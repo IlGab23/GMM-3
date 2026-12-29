@@ -117,6 +117,10 @@ namespace GMM__3.MVVM.ViewModels
 
             _metroStopFlag.IsMetroStateChanged += OnBpmStateChanged;
         }
+        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, PresetStore presetStore, NavigationStore navigationStore) : this(bpmStore, metroStopFlag, audioMaster, presetStore, navigationStore, null)
+        {
+
+        }
 
         private void OnAudioTickPlayed(int beatIndex, int subIndex)
         {
@@ -130,11 +134,6 @@ namespace GMM__3.MVVM.ViewModels
         private void OnBpmStateChanged(bool isRunning)
         {
             RhythmPatternComponentViewModel.IsInteractive = !isRunning;
-        }
-
-        public MetroClassicViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, AudioMaster audioMaster, PresetStore presetStore, NavigationStore navigationStore) : this(bpmStore, metroStopFlag, audioMaster, presetStore, navigationStore, null)
-        {
-
         }
 
 

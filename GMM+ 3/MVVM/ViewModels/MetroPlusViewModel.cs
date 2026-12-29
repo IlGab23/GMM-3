@@ -28,6 +28,7 @@ namespace GMM__3.MVVM.ViewModels
         public InputViewModelComponent BpmStopInputComponentViewModel { get; set; }
         public InputTimerViewModelComponent InputTimerViewModelComponent { get; set; }
         public PresetsViewModelComponent PresetsViewModelComponent { get; set; }
+        public RhythmPatternViewModelComponent RhythmPatternComponentViewModel { get; set; }
 
 
         private int _startBpmValue;
@@ -83,6 +84,7 @@ namespace GMM__3.MVVM.ViewModels
 
         public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, 
             AudioMaster audioMaster, NavigationStore navigationStore, SettingsStore settingsStore, PresetStore presetStore,
+            RhythmPatternViewModelComponent? rhythmComponent,
             int? initStartBpm = null, int? initStopBpm = null, int? initMinutes = null, int? initSeconds = null)
         {
             _metroStopFlag = metroStopFlag;
@@ -97,6 +99,15 @@ namespace GMM__3.MVVM.ViewModels
             BpmStopInputComponentViewModel = new InputViewModelComponent("STOP BPM");
             InputTimerViewModelComponent = new InputTimerViewModelComponent(true, null, null);
             PresetsViewModelComponent = new PresetsViewModelComponent(presetStore);
+
+            if(rhythmComponent == null)
+            {
+                RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent();
+            }
+            else
+            {
+                RhythmPatternComponentViewModel = rhythmComponent;
+            }
 
             BpmStartInputComponentViewModel.OnInputChanged += StartInputChanged;
             BpmStopInputComponentViewModel.OnInputChanged += StopInputChanged;
@@ -119,6 +130,8 @@ namespace GMM__3.MVVM.ViewModels
 
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
+
+            RhythmPatternComponentViewModel.IsInteractive = true;
         }
 
         private void OnPresetLoad()
@@ -164,6 +177,7 @@ namespace GMM__3.MVVM.ViewModels
                     _navigationStore,
                     _settingsStore,
                     _presetStore,
+                    RhythmPatternComponentViewModel,
                     initStartBpm, initStopBpm,
                     initMinutes, initSeconds),
                 "PLUS");
@@ -219,11 +233,11 @@ namespace GMM__3.MVVM.ViewModels
             BpmStartInputComponentViewModel.InputText = StartBpmValue < 40 ? 40.ToString() : StartBpmValue.ToString();
             BpmStopInputComponentViewModel.InputText = StopBpmValue < 40 ? 40.ToString() : StopBpmValue.ToString();
 
-            _bpmStore.StartStopBPMChangedEventFlag(StartBpmValue, StopBpmValue);
+            _bpmStore.StartStopBPMChangedEventFlag(StartBpmValue, StopBpmValue, RhythmPatternComponentViewModel.BuildPattern());
             _metroPlusModel.MinutesInputValue = MinutesInputValue;
             _metroPlusModel.SecondsInputValue = SecondsInputValue;
 
-            new NavigateCommand<MetroPlusActiveViewModel>(_navigationStore, () => new MetroPlusActiveViewModel(_metroStopFlag, _metroPlusModel, _navigationStore, _bpmStore, _audioMaster, _settingsStore, _presetStore)).Execute(null);
+            new NavigateCommand<MetroPlusActiveViewModel>(_navigationStore, () => new MetroPlusActiveViewModel(_metroStopFlag, _metroPlusModel, _navigationStore, _bpmStore, _audioMaster, _settingsStore, _presetStore, RhythmPatternComponentViewModel)).Execute(null);
         }
 
         public override void Dispose()

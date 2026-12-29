@@ -314,7 +314,7 @@ namespace GMM__3.MVVM.ViewModels
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
             SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster, _presetStore, _navigationStore), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore, _presetStore), "PLUS");
+            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore, _presetStore, null), "PLUS");
             SwitchToBpmfinderCommand = new NavigateCommand<MetroBpmFinderViewModel>(navigationStore, () => new MetroBpmFinderViewModel(audioMaster, bpmFinderStore, _navigationStore, ReturnFromFinderToClassic, ReturnFromFinderToPlus), "BPM Finder");
             SwitchToSettingsCommand = new NavigateCommand<MetroSettingsViewModel>(navigationStore, () => new MetroSettingsViewModel(_soundStore, audioMaster, _settingsStore), "Settings");
             SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
@@ -357,6 +357,7 @@ namespace GMM__3.MVVM.ViewModels
                     _navigationStore,
                     _settingsStore,
                     _presetStore,
+                    null,
                     plusRecord?.StartBpm),
                 "PLUS");
             navigateBack.Execute(null);

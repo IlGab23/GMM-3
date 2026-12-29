@@ -10,6 +10,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 
 namespace GMM__3.MVVM.ViewModels
@@ -32,6 +33,7 @@ namespace GMM__3.MVVM.ViewModels
 		private readonly int _startMinutes;
 		private readonly int _startSeconds;
         public InputTimerViewModelComponent InputTimerViewModelComponent { get; set; }
+        public RhythmPatternViewModelComponent RhythmPatternComponentViewModel { get; set; }
 
         public int BpmValue
 		{
@@ -84,7 +86,7 @@ namespace GMM__3.MVVM.ViewModels
 		public ICommand MetroPauseCommand { get; }
 		public ICommand MetroStopCommand { get; }
 
-        public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag, MetroPlusModel metroPlusModel, NavigationStore navigationStore, BpmStore bpmStore, AudioMaster audioMaster, SettingsStore settingsStore, PresetStore presetStore)
+        public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag, MetroPlusModel metroPlusModel, NavigationStore navigationStore, BpmStore bpmStore, AudioMaster audioMaster, SettingsStore settingsStore, PresetStore presetStore, RhythmPatternViewModelComponent rhythmPatternComponentViewModel)
         {
             _metroStopFlag = metroStopFlag;
             _metroPlusModel = metroPlusModel;
@@ -101,6 +103,8 @@ namespace GMM__3.MVVM.ViewModels
 
             BpmValue = _startBPM;
 
+            RhythmPatternComponentViewModel = rhythmPatternComponentViewModel;
+
             InputTimerViewModelComponent = new InputTimerViewModelComponent(false, _startMinutes.ToString(), _startSeconds.ToString());
 
             MetroResumeCommand = new MetroResumeCommand(this);
@@ -110,7 +114,11 @@ namespace GMM__3.MVVM.ViewModels
             _metroPlusModel.OnSecondPassed += OnSecondPassed;
             _metroPlusModel.OnBPMChanged += OnBPMChanged;
             _metroStopFlag.stopFlag += OnStopCommandExecuted;
+            _audioMaster.TickPlayed += OnAudioTickPlayed;
+
+            RhythmPatternComponentViewModel.IsInteractive = false;
         }
+
         ~MetroPlusActiveViewModel()
         {
             Debug.WriteLine($"DISPOSED: {this}");
@@ -120,21 +128,30 @@ namespace GMM__3.MVVM.ViewModels
 		{
 			if(_settingsStore.PlusStopBehavior == Enums.PlusStopBehaviorEnum.KeepValues)
 			{
-                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore, _startBPM, _stopBPM, _startMinutes, _startSeconds)).Execute(null);
+                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore, RhythmPatternComponentViewModel, _startBPM, _stopBPM, _startMinutes, _startSeconds)).Execute(null);
 			}
 			else
 			{
-                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore)).Execute(null);
+                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore, null)).Execute(null);
             }
         }
 
-        private void OnSecondPassed(int minutes, int seconds) 
+        private void OnSecondPassed(int minutes, int seconds)
 		{
 			InputTimerViewModelComponent.InputMinutesText = minutes.ToString();
 			InputTimerViewModelComponent.InputSecondsText = seconds.ToString();
         }
 
-		private void OnBPMChanged(int bpm)
+        private void OnAudioTickPlayed(int beatIndex, int subIndex)
+        {
+            Application.Current?.Dispatcher.BeginInvoke(() =>
+            {
+                if (_metroStopFlag.GetMetroRunningState())
+                    RhythmPatternComponentViewModel.SetPlayingDot(beatIndex, subIndex);
+            });
+        }
+
+        private void OnBPMChanged(int bpm)
 		{
 			BpmValue = bpm;
         }
@@ -156,6 +173,7 @@ namespace GMM__3.MVVM.ViewModels
 			_metroPlusModel.OnSecondPassed -= OnSecondPassed;
 			_metroPlusModel.OnBPMChanged -= OnBPMChanged;
 			_metroStopFlag.stopFlag -= OnStopCommandExecuted;
+            _audioMaster.TickPlayed -= OnAudioTickPlayed;
 
             (MetroPauseCommand as MetroPauseCommand)?.Dispose();
             (MetroResumeCommand as MetroResumeCommand)?.Dispose();
@@ -164,8 +182,9 @@ namespace GMM__3.MVVM.ViewModels
             _metroPlusModel = null;
 			_metroStopFlag.ChangeMetroRunningState(false);
 			InputTimerViewModelComponent = null;
+            RhythmPatternComponentViewModel.ClearPlayingDots();
 
-			base.Dispose();
+            base.Dispose();
 
         }
 

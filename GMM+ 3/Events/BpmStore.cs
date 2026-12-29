@@ -32,10 +32,11 @@ namespace GMM__3.Events
             CurrentPattern = pattern;
             StartBPMChanged?.Invoke(StartBPM);
         }
-        public void StartStopBPMChangedEventFlag(int bpmStartValue, int bpmStopValue)
+        public void StartStopBPMChangedEventFlag(int bpmStartValue, int bpmStopValue, RhythmPatternRecord? pattern = null)
         {
             StartBPM = bpmStartValue;
             StopBPM = bpmStopValue;
+            CurrentPattern = pattern;
 
             StartStopBPMValues.Clear();
             StartStopBPMValues.Add(StartBPM);
