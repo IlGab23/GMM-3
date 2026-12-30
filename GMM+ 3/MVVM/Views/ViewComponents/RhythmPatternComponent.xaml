@@ -97,7 +97,9 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid IsHitTestVisible="{Binding IsInteractive}">
+    <Grid IsHitTestVisible="{Binding IsInteractive}"
+          Visibility="{Binding RhythmPreviewVisibility}"
+          d:Visibility="Visible">
         <Grid.Style>
             <Style TargetType="Grid">
                 <Style.Triggers>

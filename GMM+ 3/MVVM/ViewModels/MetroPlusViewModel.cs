@@ -11,6 +11,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 
 namespace GMM__3.MVVM.ViewModels
@@ -135,6 +136,7 @@ namespace GMM__3.MVVM.ViewModels
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
 
             RhythmPatternComponentViewModel.IsInteractive = true;
+            RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
         }
 
         private void OnPresetLoad()

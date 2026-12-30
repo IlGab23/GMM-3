@@ -79,9 +79,49 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
+        private bool _isRhythmHidden = false;
+
+        public bool IsRhythmHidden
+        {
+            get { return _isRhythmHidden; }
+            set 
+            {
+                _isRhythmHidden = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private bool _canHide = false;
+
+        public bool CanHide
+        {
+            get { return _canHide; }
+            set 
+            {
+                _canHide = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private Visibility _hideShowBtnVisibility = Visibility.Hidden;
+
+        public Visibility HideShowBtnVisibility
+        {
+            get { return _hideShowBtnVisibility; }
+            set 
+            {
+                _hideShowBtnVisibility = value;
+                OnPropertyChanged();
+            }
+
+        }
+
+
+
 
         public ICommand MetroStartCommand { get; set; }
         public ICommand MetroStopCommand { get; set; }
+        public ICommand ToggleRhythmVisibilityCommand { get; set; }
 
 
 
@@ -104,6 +144,7 @@ namespace GMM__3.MVVM.ViewModels
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
+            ToggleRhythmVisibilityCommand = new ToggleRhythmVisibilityCommand(ToggleRhythm);
 
             if (presetRecord != null)
             {
@@ -138,8 +179,12 @@ namespace GMM__3.MVVM.ViewModels
         private void OnBpmStateChanged(bool isRunning)
         {
             RhythmPatternComponentViewModel.IsInteractive = !isRunning;
+            CanHide = isRunning;
+            HideShowBtnVisibility = CanHide ? Visibility.Visible : Visibility.Hidden;
             if (!isRunning)
             {
+                IsRhythmHidden = false;
+                RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
                 RhythmPatternComponentViewModel.ClearPlayingDots();
             }
         }
@@ -203,6 +248,15 @@ namespace GMM__3.MVVM.ViewModels
         {
             InputComponentViewModel.InputText = BpmValue < 40 ? 40.ToString() : BpmValue.ToString();
             _bpmStore.BPMChangedEventFlag(BpmValue, RhythmPatternComponentViewModel.BuildPattern());
+        }
+
+        public void ToggleRhythm()
+        {
+            if (!CanHide) return;
+
+            IsRhythmHidden = !IsRhythmHidden;
+
+            RhythmPatternComponentViewModel.RhythmPreviewVisibility = IsRhythmHidden ? Visibility.Hidden : Visibility.Visible;
         }
 
         public override void Dispose()

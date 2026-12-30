@@ -41,12 +41,13 @@ namespace GMM__3.MVVM.ViewModels
                         PresetCountComponent.CardSelected(index + 1);
 
                     RhythmPatternComponentViewModel.PopulateDotsLists(_selectedPreset.RhythmPatternRecord);
+                    RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
                 }
                 else
                 {
                     PresetCountComponent.ClearSelection();
+                    RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Hidden;
                 }
-                OnPropertyChanged(nameof(RhythmPreviewVisibility));
             }
         }
 
@@ -62,8 +63,6 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
-        public Visibility RhythmPreviewVisibility => SelectedPreset != null ? Visibility.Visible : Visibility.Hidden;
-
 
         public ICommand ImportPresetCommand { get; set; }
         public ICommand DeletePresetCommand { get; set; }
@@ -76,6 +75,7 @@ namespace GMM__3.MVVM.ViewModels
             DeletePresetCommand = new DeletePresetCommand(this);
             FallBackPresetCommand = new FallBackPresetCommand(this);
             RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent(false, 12, 12);
+            RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Hidden;
             _presetStore = presetStore;
 
             Presets = new ObservableCollection<PresetBaseRecord>(_presetStore.LoadPresets(metroType));

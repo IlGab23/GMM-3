@@ -82,10 +82,22 @@ namespace GMM__3.MVVM.ViewModels
 			}
 		}
 
+        private bool _isRhythmHidden = false;
+        public bool IsRhythmHidden
+        {
+            get { return _isRhythmHidden; }
+            set
+            {
+                _isRhythmHidden = value;
+                OnPropertyChanged();
+            }
+        }
+
 
 		public ICommand MetroResumeCommand { get; }
 		public ICommand MetroPauseCommand { get; }
 		public ICommand MetroStopCommand { get; }
+        public ICommand ToggleRhythmVisibilityCommand { get; }
 
         public MetroPlusActiveViewModel(MetroStopFlag metroStopFlag, MetroPlusModel metroPlusModel, NavigationStore navigationStore, BpmStore bpmStore, AudioMaster audioMaster, SettingsStore settingsStore, PresetStore presetStore, RhythmPatternViewModelComponent rhythmPatternComponentViewModel)
         {
@@ -111,6 +123,7 @@ namespace GMM__3.MVVM.ViewModels
             MetroResumeCommand = new MetroResumeCommand(this);
             MetroPauseCommand = new MetroPauseCommand(this);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
+            ToggleRhythmVisibilityCommand = new ToggleRhythmVisibilityCommand(ToggleRhythm);
 
             _metroPlusModel.OnSecondPassed += OnSecondPassed;
             _metroPlusModel.OnBPMChanged += OnBPMChanged;
@@ -170,6 +183,12 @@ namespace GMM__3.MVVM.ViewModels
             IsPaused = false;
         }
 
+        public void ToggleRhythm()
+        {
+            IsRhythmHidden = !IsRhythmHidden;
+            RhythmPatternComponentViewModel.RhythmPreviewVisibility = IsRhythmHidden ? Visibility.Hidden : Visibility.Visible;
+        }
+
         public override void Dispose()
 		{
 			_metroPlusModel.OnSecondPassed -= OnSecondPassed;
@@ -184,6 +203,7 @@ namespace GMM__3.MVVM.ViewModels
             _metroPlusModel = null;
 			_metroStopFlag.ChangeMetroRunningState(false);
 			InputTimerViewModelComponent = null;
+            RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
             RhythmPatternComponentViewModel.ClearPlayingDots();
 
             base.Dispose();

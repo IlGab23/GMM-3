@@ -3,6 +3,7 @@ using GMM__3.Core;
 using GMM__3.Enums;
 using GMM__3.records;
 using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Input;
 
 namespace GMM__3.MVVM.ViewModels.ViewModelComponents
@@ -50,6 +51,18 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             {
                 if( _isInteractive == value) return;
                 _isInteractive = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private Visibility _rhythmPreviewVisibility = Visibility.Visible;
+        public Visibility RhythmPreviewVisibility
+        {
+            get { return _rhythmPreviewVisibility; }
+            set
+            {
+                if (_rhythmPreviewVisibility == value) return;
+                _rhythmPreviewVisibility = value;
                 OnPropertyChanged();
             }
         }

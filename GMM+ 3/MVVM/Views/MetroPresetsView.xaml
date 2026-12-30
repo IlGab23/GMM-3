@@ -32,8 +32,6 @@
             <Grid Grid.Column="0">
                 <comps:RhythmPatternComponent Height="117" Width="262" 
                                           DataContext="{Binding RhythmPatternComponentViewModel}"
-                                          Visibility="{Binding RhythmPreviewVisibility}"
-                                          d:Visibility="Visible"
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"
                                           Margin="30 0 0 0"/>

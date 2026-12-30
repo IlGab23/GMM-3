@@ -22,11 +22,32 @@
         </Grid>
 
         <Grid Grid.Row="1" Grid.RowSpan="2">
-            <comps:RhythmPatternComponent Height="117" Width="262" 
-                                          DataContext="{Binding RhythmPatternComponentViewModel}"
-                                          HorizontalAlignment="Left"
-                                          VerticalAlignment="Top"
-                                          Margin="15 30 0 0"/>
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <comps:RhythmPatternComponent Height="117" Width="262" 
+                                              DataContext="{Binding RhythmPatternComponentViewModel}"
+                                              HorizontalAlignment="Left"
+                                              VerticalAlignment="Top"
+                                              Margin="15 30 0 0"/>
+                <Button Command="{Binding ToggleRhythmVisibilityCommand}"
+                        Visibility="{Binding HideShowBtnVisibility}"
+                        HorizontalAlignment="Left"
+                        Margin="15 10 0 0">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource myControlsButton}">
+                            <Setter Property="Content" Value="HIDE"/>
+                            <Setter Property="Tag" Value="{StaticResource IconEye}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsRhythmHidden}" Value="True">
+                                    <Setter Property="Content" Value=""/>
+                                    <Setter Property="Tag" Value="{StaticResource IconEyeCrossed}"/>
+                                    <Setter Property="Width" Value="40"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+            </StackPanel>
             <StackPanel Orientation="Vertical" Margin="0 30">
                 <comps:InputViewComponent DataContext="{Binding InputComponentViewModel}" Margin="0 0 0 12"/>
                 <Border Height="80" Width="180" 
