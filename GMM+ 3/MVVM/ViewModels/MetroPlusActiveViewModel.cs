@@ -3,6 +3,7 @@ using GMM__3.Core;
 using GMM__3.Events;
 using GMM__3.MVVM.Models;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
+using GMM__3.records;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -128,7 +129,8 @@ namespace GMM__3.MVVM.ViewModels
 		{
 			if(_settingsStore.PlusStopBehavior == Enums.PlusStopBehaviorEnum.KeepValues)
 			{
-                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore, RhythmPatternComponentViewModel, _startBPM, _stopBPM, _startMinutes, _startSeconds)).Execute(null);
+                PresetPlusRecord plusPreset = new PresetPlusRecord("", 0, RhythmPatternComponentViewModel.BuildPattern(), _startBPM, _stopBPM, _startMinutes, _startSeconds);
+                new NavigateCommand<MetroPlusViewModel>(_navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, _audioMaster, _navigationStore, _settingsStore, _presetStore, RhythmPatternComponentViewModel, plusPreset)).Execute(null);
 			}
 			else
 			{

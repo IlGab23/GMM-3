@@ -167,14 +167,14 @@ namespace GMM__3.MVVM.ViewModels
 
         public void ApplyToClassic()
         {
-            var classicRecord = new PresetClassicRecord("", 0, (int)BpmValue!);
+            var classicRecord = new PresetClassicRecord("", 0, null, (int)BpmValue!);
 
             _onReturnToClassic(classicRecord);
         }
 
         public void ApplyToPlus()
         {
-            var plusRecord = new PresetPlusRecord("", 0, (int)BpmValue, 0, 0, 0);
+            var plusRecord = new PresetPlusRecord("", 0, null, (int)BpmValue, 0, 0, 0);
 
             _onReturnToPlus(plusRecord);
         }

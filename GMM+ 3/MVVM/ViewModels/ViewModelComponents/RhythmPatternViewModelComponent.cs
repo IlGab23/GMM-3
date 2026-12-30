@@ -1,5 +1,6 @@
 using GMM__3.Commands;
 using GMM__3.Core;
+using GMM__3.Enums;
 using GMM__3.records;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
@@ -61,8 +62,10 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         public ICommand? ToggleBeatDotCommand { get; }
         public ICommand? ToggleSubdivisionDotCommand { get; }
 
-        public RhythmPatternViewModelComponent()
+        public RhythmPatternViewModelComponent(bool isInteractive, int? barsNumber = null, int? subNumber = null)
         {
+            _isInteractive = isInteractive;
+
             BeatDots = new ObservableCollection<RhythmDotViewModel>();
             SubdivisionDots = new ObservableCollection<RhythmDotViewModel>();
 
@@ -72,6 +75,9 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             DecreaseSubdivisionsCommand = new DecreaseSubdivisionsCommand(this);
             ToggleBeatDotCommand = new ToggleBeatDotCommand(this);
             ToggleSubdivisionDotCommand = new ToggleSubdivisionDotCommand(this);
+            
+            _barsNumber = barsNumber != null ? barsNumber.Value : _barsNumber;
+            _subdivisionsNumber = subNumber != null ? subNumber.Value : _subdivisionsNumber;
 
             PopulateDotsLists();
         }
@@ -91,8 +97,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             BarsNumber = BarsNumber - 1;
             BeatDots[BarsNumber].IsActive = false;
 
-            if(BeatDots[BarsNumber].State != Enums.BeatSoundTypeEnum.Normal)
-                BeatDots[BarsNumber].State = Enums.BeatSoundTypeEnum.Normal;
+            if(BeatDots[BarsNumber].State != BeatSoundTypeEnum.Normal)
+                BeatDots[BarsNumber].State = BeatSoundTypeEnum.Normal;
         }
 
         public void IncreaseSubdivisions()
@@ -110,31 +116,31 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             SubdivisionsNumber = SubdivisionsNumber - 1;
             SubdivisionDots[SubdivisionsNumber].IsActive = false;
 
-            if (SubdivisionDots[SubdivisionsNumber].State != Enums.BeatSoundTypeEnum.Subdivision)
-                SubdivisionDots[SubdivisionsNumber].State = Enums.BeatSoundTypeEnum.Subdivision;
+            if (SubdivisionDots[SubdivisionsNumber].State != BeatSoundTypeEnum.Subdivision)
+                SubdivisionDots[SubdivisionsNumber].State = BeatSoundTypeEnum.Subdivision;
         }
 
         public void ToggleBeatDot(RhythmDotViewModel dot)
         {
             if (!IsInteractive || dot == null || dot.IsAnchor || !dot.IsActive) return;
 
-            if (dot.State == Enums.BeatSoundTypeEnum.Normal)
-                dot.State = Enums.BeatSoundTypeEnum.Mute;
+            if (dot.State == BeatSoundTypeEnum.Normal)
+                dot.State = BeatSoundTypeEnum.Mute;
             else
-                dot.State = Enums.BeatSoundTypeEnum.Normal;
+                dot.State = BeatSoundTypeEnum.Normal;
         }
 
         public void ToggleSubdivisionDot(RhythmDotViewModel dot)
         {
             if (!IsInteractive || dot == null || dot.IsAnchor || !dot.IsActive) return;
 
-            if (dot.State == Enums.BeatSoundTypeEnum.Subdivision)
-                dot.State = Enums.BeatSoundTypeEnum.Mute;
+            if (dot.State == BeatSoundTypeEnum.Subdivision)
+                dot.State = BeatSoundTypeEnum.Mute;
             else
-                dot.State = Enums.BeatSoundTypeEnum.Subdivision;
+                dot.State = BeatSoundTypeEnum.Subdivision;
         }
 
-        private void PopulateDotsLists()
+        public void PopulateDotsLists(RhythmPatternRecord? rhythmPatternRecord = null)
         {
             if(BeatDots.Count > 0)
                 BeatDots.Clear();
@@ -142,20 +148,30 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             if (SubdivisionDots.Count > 0)
                 SubdivisionDots.Clear();
 
+            if(rhythmPatternRecord == null)
+            {
+                rhythmPatternRecord = new RhythmPatternRecord(Array.Empty<BeatSoundTypeEnum>(), Array.Empty<BeatSoundTypeEnum>());
+            }
+            else
+            {
+                BarsNumber = rhythmPatternRecord.Beats.Length;
+                SubdivisionsNumber = rhythmPatternRecord.Subdivisions.Length;
+            }
+
             for (int i = 0; i < MaxDots; i++)
             {
                 bool IsAnchor = (i == 0);
 
                 BeatDots.Add(new RhythmDotViewModel(
                     index: i,
-                    state: IsAnchor ? Enums.BeatSoundTypeEnum.Accent : Enums.BeatSoundTypeEnum.Normal,
-                    isActive: i < BarsNumber,
+                    state: IsAnchor ? BeatSoundTypeEnum.Accent : rhythmPatternRecord.Beats.Length > i ? rhythmPatternRecord.Beats[i] : BeatSoundTypeEnum.Normal,
+                    isActive: i < _barsNumber,
                     isAnchor: IsAnchor));
 
                 SubdivisionDots.Add(new RhythmDotViewModel(
                     index: i,
-                    state: Enums.BeatSoundTypeEnum.Subdivision,
-                    isActive: i < SubdivisionsNumber,
+                    state: rhythmPatternRecord.Subdivisions.Length > i ? rhythmPatternRecord.Subdivisions[i] : BeatSoundTypeEnum.Subdivision,
+                    isActive: i < _subdivisionsNumber,
                     isAnchor: IsAnchor));
             }
         }

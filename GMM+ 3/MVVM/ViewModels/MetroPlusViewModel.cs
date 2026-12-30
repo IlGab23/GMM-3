@@ -85,7 +85,7 @@ namespace GMM__3.MVVM.ViewModels
         public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, 
             AudioMaster audioMaster, NavigationStore navigationStore, SettingsStore settingsStore, PresetStore presetStore,
             RhythmPatternViewModelComponent? rhythmComponent,
-            int? initStartBpm = null, int? initStopBpm = null, int? initMinutes = null, int? initSeconds = null)
+            PresetPlusRecord? plusPreset = null)
         {
             _metroStopFlag = metroStopFlag;
             _bpmStore = bpmStore;
@@ -102,7 +102,7 @@ namespace GMM__3.MVVM.ViewModels
 
             if(rhythmComponent == null)
             {
-                RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent();
+                RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent(true);
             }
             else
             {
@@ -118,15 +118,18 @@ namespace GMM__3.MVVM.ViewModels
             PresetsViewModelComponent.LoadPresetCall += OnPresetLoad;
             PresetsViewModelComponent.SavePresetCall += OnPresetSaved;
 
+            if(plusPreset != null)
+            {
+                BpmStartInputComponentViewModel.InputText = plusPreset.StartBpm < 40 ? "" : plusPreset.StartBpm.ToString();
+                BpmStopInputComponentViewModel.InputText = plusPreset.StopBpm <= 40 ? "" : plusPreset.StopBpm.ToString();
+                InputTimerViewModelComponent.InputMinutesText = plusPreset.Minutes <= 0 ? "" : plusPreset.Minutes.ToString();
+                InputTimerViewModelComponent.InputSecondsText = plusPreset.Seconds <= 0 ? "" : plusPreset.Seconds.ToString();
 
-            if (initStartBpm.HasValue)
-                BpmStartInputComponentViewModel.InputText = initStartBpm.Value.ToString();
-            if (initStopBpm.HasValue)
-                BpmStopInputComponentViewModel.InputText = initStopBpm.Value.ToString();
-            if (initMinutes.HasValue)
-                InputTimerViewModelComponent.InputMinutesText = initMinutes.Value.ToString();
-            if (initSeconds.HasValue)
-                InputTimerViewModelComponent.InputSecondsText = initSeconds.Value.ToString();
+                if(plusPreset.RhythmPatternRecord != null)
+                {
+                    RhythmPatternComponentViewModel.PopulateDotsLists(plusPreset.RhythmPatternRecord);
+                }
+            }
 
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
@@ -146,27 +149,10 @@ namespace GMM__3.MVVM.ViewModels
 
         private void ReturnFromPresets(PresetBaseRecord? selectedPreset)
         {
-            int? initStartBpm = null;
-            int? initStopBpm = null;
-            int? initMinutes = null;
-            int? initSeconds = null;
+            var plusRecord = selectedPreset as PresetPlusRecord;
 
-            if (selectedPreset is PresetPlusRecord plusRecord)
-            {
-                initStartBpm = plusRecord.StartBpm;
-                initStopBpm = plusRecord.StopBpm;
-                initMinutes = plusRecord.Minutes;
-                initSeconds = plusRecord.Seconds;
-            }
-
-            if(selectedPreset == null)
-            {
-                initStartBpm = StartBpmValue > 0 ? StartBpmValue : null;
-                initStopBpm = StopBpmValue > 0 ? StopBpmValue : null;
-                initMinutes = MinutesInputValue > 0 ? MinutesInputValue : null;
-                initSeconds = SecondsInputValue > 0 ? SecondsInputValue : null;
-            }
-
+            if (plusRecord == null)
+                plusRecord = new PresetPlusRecord("", 0, null, StartBpmValue, StopBpmValue, MinutesInputValue, SecondsInputValue);
 
             var navigateBack = new NavigateCommand<MetroPlusViewModel>(
                 _navigationStore,
@@ -178,15 +164,14 @@ namespace GMM__3.MVVM.ViewModels
                     _settingsStore,
                     _presetStore,
                     RhythmPatternComponentViewModel,
-                    initStartBpm, initStopBpm,
-                    initMinutes, initSeconds),
+                    plusRecord),
                 "PLUS");
             navigateBack.Execute(null);
         }
 
         private void OnPresetSaved()
         {
-            var presetRecord = new PresetPlusRecord(PresetsViewModelComponent.InputText, 0, StartBpmValue, StopBpmValue, MinutesInputValue, SecondsInputValue);
+            var presetRecord = new PresetPlusRecord(PresetsViewModelComponent.InputText, 0, RhythmPatternComponentViewModel.BuildPattern(), StartBpmValue, StopBpmValue, MinutesInputValue, SecondsInputValue);
             _presetStore.AddPreset(PresetMetroTypeEnum.Plus, presetRecord);
             PresetsViewModelComponent.InputText = string.Empty;
         }

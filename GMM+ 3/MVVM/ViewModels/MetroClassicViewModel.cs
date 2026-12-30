@@ -100,14 +100,18 @@ namespace GMM__3.MVVM.ViewModels
             InputComponentViewModel.OnInputChanged += InputChanged;
 
             PresetsViewModel = new PresetsViewModelComponent(presetStore);
-            RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent();
+            RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent(true);
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
 
             if (presetRecord != null)
             {
-                InputComponentViewModel.InputText = presetRecord.Bpm.ToString();
+                InputComponentViewModel.InputText = presetRecord.Bpm < 40 ? "" : presetRecord.Bpm.ToString();
+                if(presetRecord.RhythmPatternRecord != null)
+                {
+                    RhythmPatternComponentViewModel.PopulateDotsLists(presetRecord.RhythmPatternRecord);
+                }
             }
 
             PresetsViewModel.SavePresetCall += OnPresetSaved;
@@ -134,6 +138,10 @@ namespace GMM__3.MVVM.ViewModels
         private void OnBpmStateChanged(bool isRunning)
         {
             RhythmPatternComponentViewModel.IsInteractive = !isRunning;
+            if (!isRunning)
+            {
+                RhythmPatternComponentViewModel.ClearPlayingDots();
+            }
         }
 
 
@@ -151,8 +159,8 @@ namespace GMM__3.MVVM.ViewModels
         {
             var selectedClassicRecord = selectedPreset as PresetClassicRecord;
 
-            if(selectedClassicRecord == null && BpmValue > 0)
-                selectedClassicRecord = new PresetClassicRecord("", 0, BpmValue);
+            if(selectedClassicRecord == null)
+                selectedClassicRecord = new PresetClassicRecord("", 0, RhythmPatternComponentViewModel.BuildPattern(), BpmValue);
 
             var navigateBack = new NavigateCommand<MetroClassicViewModel>(
                 _navigationStore,
@@ -170,7 +178,7 @@ namespace GMM__3.MVVM.ViewModels
 
         private void OnPresetSaved()
         {
-            var presetRecord = new PresetClassicRecord(PresetsViewModel.InputText, 0, BpmValue);
+            var presetRecord = new PresetClassicRecord(PresetsViewModel.InputText, 0, RhythmPatternComponentViewModel.BuildPattern(), BpmValue);
             _presetStore.AddPreset(PresetMetroTypeEnum.Classic, presetRecord);
             PresetsViewModel.InputText = string.Empty;
         }
@@ -202,6 +210,7 @@ namespace GMM__3.MVVM.ViewModels
             InputComponentViewModel.OnInputChanged -= InputChanged;
             PresetsViewModel.SavePresetCall -= OnPresetSaved;
             PresetsViewModel.LoadPresetCall -= OnPresetLoad;
+            _audioMaster.TickPlayed -= OnAudioTickPlayed;
             _metroStopFlag.IsMetroStateChanged -= OnBpmStateChanged;
 
             InputComponentViewModel = null;

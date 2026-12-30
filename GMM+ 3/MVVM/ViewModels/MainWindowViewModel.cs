@@ -358,7 +358,7 @@ namespace GMM__3.MVVM.ViewModels
                     _settingsStore,
                     _presetStore,
                     null,
-                    plusRecord?.StartBpm),
+                    plusRecord),
                 "PLUS");
             navigateBack.Execute(null);
         }
