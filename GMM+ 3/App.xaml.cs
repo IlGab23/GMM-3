@@ -20,6 +20,8 @@ namespace GMM__3
         MetroStopFlag _metroStopFlag;
         SoundStore _soundStore;
         SettingsStore _settingsStore;
+        PresetStore _presetStore;
+        BpmFinderStore _bpmFinderStore;
 
         AudioMaster _audioMaster;
 
@@ -30,6 +32,8 @@ namespace GMM__3
             _metroStopFlag = new MetroStopFlag();
             _soundStore = new SoundStore();
             _settingsStore = new SettingsStore();
+            _presetStore = new PresetStore();
+            _bpmFinderStore = new BpmFinderStore();
 
             _audioMaster = new AudioMaster(_soundStore);
             _audioMaster.Volume = _settingsStore.MasterVolume;
@@ -39,12 +43,12 @@ namespace GMM__3
 
         protected override void OnStartup(StartupEventArgs e)
         {
-            _navigationStore.CurrentViewModel = new MetroClassicViewModel(_bpmStore, _metroStopFlag, _audioMaster);
+            _navigationStore.CurrentViewModel = new MetroClassicViewModel(_bpmStore, _metroStopFlag, _audioMaster, _presetStore, _navigationStore);
             _navigationStore.MetroTypeHeaderStr = "Classico";
 
             MainWindow = new MainWindow()
             {
-                DataContext = new MainWindowViewModel(_navigationStore, _bpmStore, _metroStopFlag, _audioMaster, _soundStore, _settingsStore)
+                DataContext = new MainWindowViewModel(_navigationStore, _bpmStore, _metroStopFlag, _audioMaster, _soundStore, _settingsStore, _presetStore, _bpmFinderStore)
             };
             MainWindow.Show();
 

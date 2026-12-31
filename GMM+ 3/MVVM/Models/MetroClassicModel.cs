@@ -30,7 +30,7 @@ namespace GMM__3.MVVM.Models
 
         private void OnStartBpmChanged(int obj)
         {
-            _audioMaster.Start(obj);
+            _audioMaster.Start(obj, _bpmStore.CurrentPattern);
         }
 
         private void OnStopCommandExecuted()

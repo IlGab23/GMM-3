@@ -98,7 +98,7 @@ namespace GMM__3.MVVM.Models
                 }
             }
 
-            _audioMaster.Start(_actualBPM);
+            _audioMaster.Start(_actualBPM, _bpmStore.CurrentPattern);
 
         }
         private void StopTimers()

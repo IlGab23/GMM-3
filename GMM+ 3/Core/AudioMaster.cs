@@ -1,4 +1,5 @@
-﻿using GMM__3.Events;
+﻿using GMM__3.Enums;
+using GMM__3.Events;
 using GMM__3.records;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
@@ -10,10 +11,14 @@ namespace GMM__3.Core
 {
     class AudioMaster : IDisposable
     {
+        public event Action<int, int>? TickPlayed;
+
         private readonly SoundStore _soundStore;
         private float[]? _clickSamples;
+        private float[]? _accentSamples;
+        private float[]? _subdivisionSamples;
         private WaveFormat? _waveFormat;
-        private IWavePlayer? _wavePlayer; 
+        private IWavePlayer? _wavePlayer;
         private MMDevice? _activeDevice;
         private VolumeSampleProvider? _volumeProvider;
         private MetronomeSampleProvider? _metronomeProvider;
@@ -26,9 +31,10 @@ namespace GMM__3.Core
         public float Volume
         {
             get { return _volume; }
-            set {
+            set
+            {
                 _volume = Math.Clamp(value / 100f, 0f, 1f);
-                if(_volumeProvider != null)
+                if (_volumeProvider != null)
                     _volumeProvider.Volume = _volume;
             }
         }
@@ -62,18 +68,55 @@ namespace GMM__3.Core
             }
 
             _clickSamples = samples.ToArray();
+
+            int channels = _waveFormat.Channels;
+            _accentSamples = PitchShift(_clickSamples, channels, pitchRatio: 1.45f, gain: 1.0f);
+            _subdivisionSamples = PitchShift(_clickSamples, channels, pitchRatio: 0.75f, gain: 0.65f);
         }
 
-        public void Start(double bpm)
+        private static float[]? PitchShift(float[] source, int channels, float pitchRatio, float gain)
         {
-            if (_clickSamples == null || _waveFormat == null)
+            int sourceFrames = source.Length / channels;
+            int newFrames = Math.Max(1, (int)(sourceFrames / pitchRatio));
+
+            float[] result = new float[newFrames * channels];
+
+            for (int f = 0; f < newFrames; f++)
+            {
+                double srcPos = f * pitchRatio;
+                int idx0 = (int)srcPos;
+                int idx1 = Math.Min(idx0 + 1, sourceFrames - 1);
+
+                float frac = (float)(srcPos - idx0);
+
+                for (int ch = 0; ch < channels; ch++)
+                {
+                    float s0 = source[idx0 * channels + ch];
+                    float s1 = source[idx1 * channels + ch];
+
+                    result[f * channels + ch] = (s0 + (s1 - s0) * frac) * gain;
+                }
+            }
+
+            return result;
+        }
+
+        public void Start(double bpm, RhythmPatternRecord? pattern = null)
+        {
+            if (_clickSamples == null || _accentSamples == null || _subdivisionSamples == null || _waveFormat == null)
                 return;
 
             Stop();
 
+            pattern ??= new RhythmPatternRecord(
+                new[] { BeatSoundTypeEnum.Normal },
+                new[] { BeatSoundTypeEnum.Subdivision }
+            );
+
             try
             {
-                _metronomeProvider = new MetronomeSampleProvider(_clickSamples, _waveFormat, bpm);
+                _metronomeProvider = new MetronomeSampleProvider(_clickSamples, _accentSamples, _subdivisionSamples, _waveFormat, bpm, pattern);
+                _metronomeProvider.TickPlayed += OnMetronomeTickPlayed;
                 _volumeProvider = new VolumeSampleProvider(_metronomeProvider) { Volume = _volume };
                 _wavePlayer = CreateWavePlayer();
                 _wavePlayer.Init(_volumeProvider);
@@ -84,6 +127,11 @@ namespace GMM__3.Core
                 Debug.WriteLine($"[AudioMaster] Errore avvio metronomo: {ex.Message}");
                 Stop();
             }
+        }
+
+        private void OnMetronomeTickPlayed(int beatIndex, int subIndex)
+        {
+            TickPlayed?.Invoke(beatIndex, subIndex);
         }
 
         public void SetBpm(double bpm)
@@ -182,6 +230,9 @@ namespace GMM__3.Core
 
             var device = _activeDevice;
             _activeDevice = null;
+
+            if (_metronomeProvider != null)
+                _metronomeProvider.TickPlayed -= OnMetronomeTickPlayed;
 
             _metronomeProvider = null;
             _oneShotProvider = null;
