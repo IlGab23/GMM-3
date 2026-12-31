@@ -150,6 +150,18 @@
                 </DataTemplate>
             </Grid.Resources>
 
+            <Image Width="225" Height="225"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Bottom"
+                   Margin="{Binding BackgroundAngleMargin}"
+                   Visibility="{Binding BackgroundAngleVisibility}"
+                   IsHitTestVisible="False">
+                <Image.Source>
+                    <BitmapImage DecodePixelWidth="225"
+                    UriSource="/Images/BackgroundAngle.png"/>
+                </Image.Source>
+            </Image>
+
             <ContentControl Content="{Binding currentViewModel}"/>
         </Grid>
 
@@ -167,7 +179,7 @@
                        VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Grid>
         </Grid>
-        
+
         <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="1" Background="#1a1a1a">
             <StackPanel Orientation="Horizontal" Margin="3">
                 <TextBlock Text="{Binding SavedText}"
@@ -192,18 +204,6 @@
                            Opacity="{Binding SavePresetOpacity}"/>
             </StackPanel>
         </Grid>
-
-        <Image Grid.Row="1" Grid.Column="1"
-                Width="225" Height="225"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
-                Margin="{Binding BackgroundAngleMargin}"
-                Visibility="{Binding BackgroundAngleVisibility}">
-            <Image.Source>
-                <BitmapImage DecodePixelWidth="225"
-                            UriSource="/Images/BackgroundAngle.png"/>
-            </Image.Source>
-        </Image>
 
     </Grid>
 </Window>

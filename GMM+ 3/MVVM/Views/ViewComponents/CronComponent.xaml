@@ -44,21 +44,26 @@
                                     HorizontalAlignment="Center" VerticalAlignment="Center"
                                     Margin="0 0 0 10">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <TextBlock Text="{Binding CronMinutes}" d:Text="00" Style="{StaticResource cronTextBlock}" 
-                                               Foreground="#ffa801" FontWeight="Bold"
-                                               Margin="0 0 1 0"/>
-                            <TextBlock Text=":" Style="{StaticResource cronTextBlock}" 
-                                               Foreground="#ffa801" FontWeight="Bold"
-                                               Margin="1 0 1 0"/>
-                            <TextBlock Text="{Binding CronSeconds}" d:Text="00" Style="{StaticResource cronTextBlock}" 
-                                               Foreground="#ffa801" FontWeight="Bold"
-                                               Margin="1 0 1 0"/>
-                            <TextBlock Text="." Style="{StaticResource cronTextBlock}" 
-                                               Foreground="#ffa801" FontWeight="Bold"
-                                               Margin="1 0 1 0"/>
-                            <TextBlock Text="{Binding CronMilliseconds}" d:Text="000" Style="{StaticResource cronTextBlock}" 
-                                               Foreground="#ffa801" FontWeight="Bold"
-                                               Margin="1 0 0 0"/>
+                            <TextBlock Text="{Binding CronMinutes}" d:Text="00"
+                                       MinWidth="30" TextAlignment="Center"
+                                       Style="{StaticResource cronTextBlock}"
+                                       Foreground="#ffa801" FontWeight="Bold"/>
+                            <TextBlock Text=":"
+                                       Width="8" TextAlignment="Center"
+                                       Style="{StaticResource cronTextBlock}"
+                                       Foreground="#ffa801" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding CronSeconds}" d:Text="00"
+                                       Width="30" TextAlignment="Center"
+                                       Style="{StaticResource cronTextBlock}"
+                                       Foreground="#ffa801" FontWeight="Bold"/>
+                            <TextBlock Text="."
+                                       Width="8" TextAlignment="Center"
+                                       Style="{StaticResource cronTextBlock}"
+                                       Foreground="#ffa801" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding CronMilliseconds}" d:Text="000"
+                                       Width="44" TextAlignment="Left"
+                                       Style="{StaticResource cronTextBlock}"
+                                       Foreground="#ffa801" FontWeight="Bold"/>
                         </StackPanel>
 
                     </Border>
