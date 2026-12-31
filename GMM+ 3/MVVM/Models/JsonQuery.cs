@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,15 +12,18 @@ namespace GMM__3.MVVM.Models
 {
     class JsonQuery
     {
-        private readonly string filePath = Path.Combine(Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName, @"data\FAQMessageData.json");
+        private const string ResourceName = "GMM__3.data.FAQMessageData.json";
         private string myFAQMessage;
 
         public JsonQuery()
         {
+            var assembly = Assembly.GetExecutingAssembly();
+            using Stream? stream = assembly.GetManifestResourceStream(ResourceName);
             
-            if (File.Exists(filePath))
+            if (stream != null)
             {
-                string json = File.ReadAllText(filePath);
+                using var reader = new StreamReader(stream, Encoding.UTF8);
+                string json = reader.ReadToEnd();
                 myFAQMessage = deserializeString(json);
             }
             else
@@ -32,7 +36,7 @@ namespace GMM__3.MVVM.Models
         public string deserializeString(string json)
         {
             JObject jOggetto = JObject.Parse(json);
-            return jOggetto["Message"].ToString();
+            return jOggetto["Message"]!.ToString() ?? string.Empty;
         }
 
         public string MyFAQMessage { get { return myFAQMessage; } }
