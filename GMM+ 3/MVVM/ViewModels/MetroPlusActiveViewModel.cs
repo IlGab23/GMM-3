@@ -35,6 +35,7 @@ namespace GMM__3.MVVM.ViewModels
 		private readonly int _startSeconds;
         public InputTimerViewModelComponent InputTimerViewModelComponent { get; set; }
         public RhythmPatternViewModelComponent RhythmPatternComponentViewModel { get; set; }
+        public CronViewModelComponent CronComponentViewModel { get; set; }
 
         public int BpmValue
 		{
@@ -93,6 +94,17 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
+        private Visibility _timerVisibility = Visibility.Visible;
+        public Visibility TimerVisibility
+        {
+            get { return _timerVisibility; }
+            set
+            {
+                _timerVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+
 
 		public ICommand MetroResumeCommand { get; }
 		public ICommand MetroPauseCommand { get; }
@@ -119,6 +131,9 @@ namespace GMM__3.MVVM.ViewModels
             RhythmPatternComponentViewModel = rhythmPatternComponentViewModel;
 
             InputTimerViewModelComponent = new InputTimerViewModelComponent(false, _startMinutes.ToString(), _startSeconds.ToString());
+            CronComponentViewModel = new CronViewModelComponent();
+
+            TimerVisibility = (_startMinutes == 0 && _startSeconds == 0) ? Visibility.Collapsed : Visibility.Visible;
 
             MetroResumeCommand = new MetroResumeCommand(this);
             MetroPauseCommand = new MetroPauseCommand(this);
@@ -131,6 +146,7 @@ namespace GMM__3.MVVM.ViewModels
             _audioMaster.TickPlayed += OnAudioTickPlayed;
 
             RhythmPatternComponentViewModel.IsInteractive = false;
+            CronComponentViewModel.Start();
         }
 
         ~MetroPlusActiveViewModel()
@@ -155,6 +171,11 @@ namespace GMM__3.MVVM.ViewModels
 		{
 			InputTimerViewModelComponent.InputMinutesText = minutes.ToString();
 			InputTimerViewModelComponent.InputSecondsText = seconds.ToString();
+
+            if (minutes == 0 && seconds == 0)
+            {
+                TimerVisibility = Visibility.Collapsed;
+            }
         }
 
         private void OnAudioTickPlayed(int beatIndex, int subIndex)
@@ -174,12 +195,14 @@ namespace GMM__3.MVVM.ViewModels
         public void Pause()
         {
             _metroPlusModel.Pause();
+            CronComponentViewModel.Stop();
             IsPaused = true;
         }
 
         public void Resume()
         {
             _metroPlusModel.Resume();
+            CronComponentViewModel.Start();
             IsPaused = false;
         }
 
@@ -203,6 +226,8 @@ namespace GMM__3.MVVM.ViewModels
             _metroPlusModel = null;
 			_metroStopFlag.ChangeMetroRunningState(false);
 			InputTimerViewModelComponent = null;
+            CronComponentViewModel?.Dispose();
+            CronComponentViewModel = null;
             RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
             RhythmPatternComponentViewModel.ClearPlayingDots();
 

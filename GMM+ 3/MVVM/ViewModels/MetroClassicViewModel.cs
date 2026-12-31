@@ -23,6 +23,7 @@ namespace GMM__3.MVVM.ViewModels
         public InputViewModelComponent InputComponentViewModel { get; set; }
         public PresetsViewModelComponent PresetsViewModel { get; set; }
         public RhythmPatternViewModelComponent RhythmPatternComponentViewModel { get; set; }
+        public CronViewModelComponent CronComponentViewModel { get; set; }
 
         private readonly BpmStore _bpmStore;
         private readonly PresetStore _presetStore;
@@ -32,6 +33,7 @@ namespace GMM__3.MVVM.ViewModels
 
         private MetroClassicModel _metroClassicModel;
 
+        private int bpmValue;
         public int BpmValue
         {
             get => bpmValue;
@@ -39,43 +41,6 @@ namespace GMM__3.MVVM.ViewModels
             {
                 bpmValue = value;
                 PresetsViewModel.IsMetroDataValid = value >= 40 && value <= 240;
-            }
-        }
-
-        private string _cronMinutes = "00";
-
-        public string cronMinutes
-        {
-            get { return _cronMinutes; }
-            set
-            {
-                _cronMinutes = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _cronSeconds = "00";
-
-        public string cronSeconds
-        {
-            get { return _cronSeconds; }
-            set
-            {
-                _cronSeconds = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _cronMilliseconds = "000";
-        private int bpmValue;
-
-        public string cronMilliseconds
-        {
-            get { return _cronMilliseconds; }
-            set
-            {
-                _cronMilliseconds = value;
-                OnPropertyChanged();
             }
         }
 
@@ -141,6 +106,7 @@ namespace GMM__3.MVVM.ViewModels
 
             PresetsViewModel = new PresetsViewModelComponent(presetStore);
             RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent(true);
+            CronComponentViewModel = new CronViewModelComponent();
 
             MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
             MetroStopCommand = new MetroStopCommand(_metroStopFlag);
@@ -181,8 +147,16 @@ namespace GMM__3.MVVM.ViewModels
             RhythmPatternComponentViewModel.IsInteractive = !isRunning;
             CanHide = isRunning;
             HideShowBtnVisibility = CanHide ? Visibility.Visible : Visibility.Hidden;
+
+            if (isRunning)
+            {
+                CronComponentViewModel.Reset();
+                CronComponentViewModel.Start();
+            }
+
             if (!isRunning)
             {
+                CronComponentViewModel.Stop();
                 IsRhythmHidden = false;
                 RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
                 RhythmPatternComponentViewModel.ClearPlayingDots();
@@ -268,6 +242,7 @@ namespace GMM__3.MVVM.ViewModels
             _metroStopFlag.IsMetroStateChanged -= OnBpmStateChanged;
 
             InputComponentViewModel = null;
+            CronComponentViewModel.Dispose();
             _metroClassicModel.Dispose();
             _metroClassicModel = null;
             _metroStopFlag.ChangeMetroRunningState(false);
