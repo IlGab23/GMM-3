@@ -56,10 +56,28 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             AvailableDevices = new ObservableCollection<AudioDeviceItemRecord>(_audioMaster.GetOutputDevices());
 
             _selectedDevice = AvailableDevices.FirstOrDefault(d => d.Id == _settingsStore.AudioDeviceId) ?? AvailableDevices.FirstOrDefault();
+
+            Loc.LanguageChanged += OnLanguageChanged;
+        }
+
+        private void OnLanguageChanged()
+        {
+            if (AvailableDevices.Count == 0 || AvailableDevices[0].Id != null) return;
+
+            bool isDefaultSelected = _selectedDevice?.Id == null;
+            var updatedDefault = new AudioDeviceItemRecord(null, Loc.Get("Settings_Audio_WindowsDefault"));
+            AvailableDevices[0] = updatedDefault;
+
+            if (isDefaultSelected)
+            {
+                _selectedDevice = updatedDefault;
+                OnPropertyChanged(nameof(SelectedDevice));
+            }
         }
 
         public override void Dispose()
         {
+            Loc.LanguageChanged -= OnLanguageChanged;
             base.Dispose();
         }
     }

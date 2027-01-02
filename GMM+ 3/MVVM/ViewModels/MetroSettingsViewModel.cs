@@ -9,6 +9,7 @@ namespace GMM__3.MVVM.ViewModels
         public SettingMetroSoundViewModelComponent SettingMetroSoundComponentViewModel { get; set; }
         public SettingMetroAudioAndVolumeViewModelComponent SettingMetroAudioVolumeComponentViewModel { get; set; }
         public SettingMetroPlusBehaviorViewModelComponent SettingMetroPlusBehaviorComponentViewModel { get; set; }
+        public SettingMetroLanguageViewModelComponent SettingMetroLanguageComponentViewModel { get; set; }
 
         private readonly SoundStore _soundStore;
         private readonly AudioMaster _audioMaster;
@@ -23,6 +24,7 @@ namespace GMM__3.MVVM.ViewModels
             SettingMetroSoundComponentViewModel = new SettingMetroSoundViewModelComponent(_soundStore, _audioMaster, _settingsStore); // TODO: Verificare che vengano disposed
             SettingMetroAudioVolumeComponentViewModel = new SettingMetroAudioAndVolumeViewModelComponent(_audioMaster, _settingsStore);
             SettingMetroPlusBehaviorComponentViewModel = new SettingMetroPlusBehaviorViewModelComponent(_settingsStore);
+            SettingMetroLanguageComponentViewModel = new SettingMetroLanguageViewModelComponent(_settingsStore);
         }
 
         public override void Dispose()
@@ -32,6 +34,7 @@ namespace GMM__3.MVVM.ViewModels
             SettingMetroSoundComponentViewModel.Dispose();
             SettingMetroAudioVolumeComponentViewModel.Dispose();
             SettingMetroPlusBehaviorComponentViewModel.Dispose();
+            SettingMetroLanguageComponentViewModel.Dispose();
 
             base.Dispose();
         }

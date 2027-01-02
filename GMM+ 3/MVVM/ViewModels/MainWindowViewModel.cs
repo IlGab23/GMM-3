@@ -335,6 +335,7 @@ namespace GMM__3.MVVM.ViewModels
             _presetStore.PresetSaved += OnPresetSaved;
 
             _soundStore.SoundImportError += OnSoundImport;
+            Loc.LanguageChanged += OnLanguageChanged;
 
             if (_settingsStore.IsLoaded)
             {
@@ -383,6 +384,11 @@ namespace GMM__3.MVVM.ViewModels
             OnPropertyChanged(nameof(IsFAQSelected));
             MetroType = Loc.Get(_navigationStore.MetroTypeHeaderStr);
             BackgroundAngleVisibility = (currentViewModel is MetroFAQViewModel || currentViewModel is MetroSettingsViewModel || currentViewModel is MetroPresetsViewModel || currentViewModel is MetroBpmFinderViewModel) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
+        }
+
+        private void OnLanguageChanged()
+        {
+            MetroType = Loc.Get(_navigationStore.MetroTypeHeaderStr);
         }
 
         private void OnChangesSaved(bool saved)

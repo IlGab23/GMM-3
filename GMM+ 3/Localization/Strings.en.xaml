@@ -103,6 +103,5 @@
 
     <!-- ==================== FAQ ==================== -->
     <sys:String x:Key="Faq_Message" xml:space="preserve">This software is for private use and may not be distributed. The usage rights belong to the Guitar Passion company and every employee and guitarist of the company. Software development is credited to gab [2910], custom software developer for private organizations. If you want your own software, you can find the contacts at www.justkidding.com. &#x0a;Thank you for your understanding</sys:String>
-    <sys:String x:Key="Faq_LoadError">Error loading the FAQ message</sys:String>
 
 </ResourceDictionary>
