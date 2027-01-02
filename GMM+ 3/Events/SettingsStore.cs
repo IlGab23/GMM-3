@@ -18,7 +18,7 @@ namespace GMM__3.Events
         [JsonIgnore]
         public bool IsLoaded { get; private set; }
 
-        private string _selectedSoundName = "bep1";
+        private string _selectedSoundName = "bep";
         public string SelectedSoundName
         {
             get => _selectedSoundName;
