@@ -48,7 +48,7 @@ namespace GMM__3.MVVM.ViewModels
 		}
 
 
-		private string _timerText;
+		private string _timerText = string.Empty;
 
 		public string TimerText
 		{
@@ -223,11 +223,8 @@ namespace GMM__3.MVVM.ViewModels
             (MetroResumeCommand as MetroResumeCommand)?.Dispose();
 
 			_metroPlusModel.Dispose();
-            _metroPlusModel = null;
 			_metroStopFlag.ChangeMetroRunningState(false);
-			InputTimerViewModelComponent = null;
             CronComponentViewModel?.Dispose();
-            CronComponentViewModel = null;
             RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
             RhythmPatternComponentViewModel.ClearPlayingDots();
 

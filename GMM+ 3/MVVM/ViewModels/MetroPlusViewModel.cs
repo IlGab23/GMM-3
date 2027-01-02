@@ -241,12 +241,6 @@ namespace GMM__3.MVVM.ViewModels
                 _metroPlusModel.Dispose();
             }
 
-            _metroPlusModel = null;
-
-            BpmStartInputComponentViewModel = null;
-            BpmStopInputComponentViewModel = null;
-            InputTimerViewModelComponent = null;
-
             var command = MetroStartCommand as MetroStartCommand;
             command?.Dispose();
 

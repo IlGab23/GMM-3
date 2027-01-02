@@ -13,7 +13,7 @@ namespace GMM__3.Commands
     {
         private readonly NavigationStore _navigationStore;
         private readonly Func<TViewModel> _createNewViewModel;
-        private readonly string _metroType;
+        private readonly string? _metroType;
 
         public NavigateCommand(NavigationStore navigationStore, Func<TViewModel> createNewViewModel)
         {
@@ -21,7 +21,7 @@ namespace GMM__3.Commands
             _createNewViewModel = createNewViewModel;
         }
         
-        public NavigateCommand(NavigationStore navigationStore, Func<TViewModel> createNewViewModel, string metroType)
+        public NavigateCommand(NavigationStore navigationStore, Func<TViewModel> createNewViewModel, string? metroType)
         {
             _navigationStore = navigationStore;
             _createNewViewModel = createNewViewModel;

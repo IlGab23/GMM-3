@@ -8,8 +8,8 @@ namespace GMM__3.Events
     internal class SettingsStore
     {
 
-        public event Action<bool> ChangesMade;
-        public event Action<bool> ChangesSaved;
+        public event Action<bool>? ChangesMade;
+        public event Action<bool>? ChangesSaved;
 
         private readonly string _settingsFilePath;
 

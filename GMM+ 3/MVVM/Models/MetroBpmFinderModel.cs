@@ -18,7 +18,6 @@ namespace GMM__3.MVVM.Models
         private const double RESET_TIMEOUT_MS = 10000.0; // 10 secs
         private int _tapCount = 0;
         private readonly BpmFinderStore _bpmFinderStore;
-        private double _lastTapDelay;
         public MetroBpmFinderModel(BpmFinderStore bpmFinderStore)
         {
             _bpmFinderStore = bpmFinderStore;

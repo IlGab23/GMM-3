@@ -13,9 +13,9 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
     internal class InputViewModelComponent : ViewModelBase
     {
 
-        public event Action<string> OnInputChanged;
+        public event Action<string>? OnInputChanged;
 
-        private string _placeHolder;
+        private string _placeHolder = string.Empty;
 
         public string PlaceHolder
         {
@@ -27,7 +27,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             }
         }
 
-        private string _inputText;
+        private string _inputText = string.Empty;
 
         public string InputText
         {

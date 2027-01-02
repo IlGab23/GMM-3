@@ -9,8 +9,8 @@ namespace GMM__3.Events
 {
     internal class BpmFinderStore
     {
-        public event Action TapDelay;
-        public event Action<BpmFinderRecord> NewBpm;
+        public event Action? TapDelay;
+        public event Action<BpmFinderRecord>? NewBpm;
 
         public void NewTap()
         {

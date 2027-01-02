@@ -43,7 +43,6 @@ namespace GMM__3.Commands
         public void Dispose()
         {
             _metroStopFlag.IsMetroStateChanged -= OnMetroStateChanged;
-            _viewModel = null;
         }
 
     }

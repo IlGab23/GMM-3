@@ -5,11 +5,11 @@ namespace GMM__3.Events
 {
     public class NavigationStore : ViewModelBase
     {
-		public event Action CurrentViewModelChanged;
+		public event Action? CurrentViewModelChanged;
 
-        private ViewModelBase _currentViewModel;
+        private ViewModelBase _currentViewModel = null!;
 
-		private ViewModelBase _oldViewModel;
+		private ViewModelBase? _oldViewModel;
 
 		public ViewModelBase CurrentViewModel
 		{
@@ -26,6 +26,6 @@ namespace GMM__3.Events
 			}
 		}
 
-		public string MetroTypeHeaderStr { get; set; }
+		public string MetroTypeHeaderStr { get; set; } = string.Empty;
 	}
 }

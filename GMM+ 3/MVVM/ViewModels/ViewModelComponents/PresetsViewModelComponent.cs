@@ -15,8 +15,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
     internal class PresetsViewModelComponent : ViewModelBase
     {
 
-        public event Action SavePresetCall;
-        public event Action LoadPresetCall;
+        public event Action? SavePresetCall;
+        public event Action? LoadPresetCall;
 
         private readonly PresetStore _presetStore;
 

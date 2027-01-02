@@ -9,8 +9,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 {
     class InputTimerViewModelComponent : ViewModelBase
     {
-        public event Action<string> OnInputMinutesChanged;
-        public event Action<string> OnInputSecondsChanged;
+        public event Action<string>? OnInputMinutesChanged;
+        public event Action<string>? OnInputSecondsChanged;
 
         private System.Windows.Visibility _placeHolderMinutesVisibility;
         public System.Windows.Visibility PlaceHolderMinutesVisibility
@@ -26,7 +26,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             set { _placeHolderSecondsVisibility = value; OnPropertyChanged(); }
         }
 
-        private string _inputMinutesText;
+        private string _inputMinutesText = string.Empty;
         public string InputMinutesText
         {
             get { return _inputMinutesText; }
@@ -53,7 +53,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             }
         }
 
-        private string _inputSecondsText;
+        private string _inputSecondsText = string.Empty;
         public string InputSecondsText 
         {
             get { return _inputSecondsText; }
