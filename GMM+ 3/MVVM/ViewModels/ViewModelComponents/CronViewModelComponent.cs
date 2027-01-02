@@ -1,6 +1,5 @@
 using GMM__3.Core;
 using GMM__3.MVVM.Models;
-using System;
 
 namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 {

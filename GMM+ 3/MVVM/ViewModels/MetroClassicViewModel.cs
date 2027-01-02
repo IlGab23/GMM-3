@@ -5,15 +5,9 @@ using GMM__3.Events;
 using GMM__3.MVVM.Models;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using GMM__3.records;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media;
 
 namespace GMM__3.MVVM.ViewModels
 {
@@ -49,7 +43,7 @@ namespace GMM__3.MVVM.ViewModels
         public bool IsRhythmHidden
         {
             get { return _isRhythmHidden; }
-            set 
+            set
             {
                 _isRhythmHidden = value;
                 OnPropertyChanged();
@@ -61,7 +55,7 @@ namespace GMM__3.MVVM.ViewModels
         public bool CanHide
         {
             get { return _canHide; }
-            set 
+            set
             {
                 _canHide = value;
                 OnPropertyChanged();
@@ -73,7 +67,7 @@ namespace GMM__3.MVVM.ViewModels
         public Visibility HideShowBtnVisibility
         {
             get { return _hideShowBtnVisibility; }
-            set 
+            set
             {
                 _hideShowBtnVisibility = value;
                 OnPropertyChanged();
@@ -115,7 +109,7 @@ namespace GMM__3.MVVM.ViewModels
             if (presetRecord != null)
             {
                 InputComponentViewModel.InputText = presetRecord.Bpm < 40 ? "" : presetRecord.Bpm.ToString();
-                if(presetRecord.RhythmPatternRecord != null)
+                if (presetRecord.RhythmPatternRecord != null)
                 {
                     RhythmPatternComponentViewModel.PopulateDotsLists(presetRecord.RhythmPatternRecord);
                 }
@@ -178,7 +172,7 @@ namespace GMM__3.MVVM.ViewModels
         {
             var selectedClassicRecord = selectedPreset as PresetClassicRecord;
 
-            if(selectedClassicRecord == null)
+            if (selectedClassicRecord == null)
                 selectedClassicRecord = new PresetClassicRecord("", 0, RhythmPatternComponentViewModel.BuildPattern(), BpmValue);
 
             var navigateBack = new NavigateCommand<MetroClassicViewModel>(

@@ -4,15 +4,8 @@ using GMM__3.Enums;
 using GMM__3.Events;
 using GMM__3.MVVM.Models;
 using GMM__3.records;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Documents;
 using System.Windows.Input;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace GMM__3.MVVM.ViewModels
 {
@@ -26,7 +19,7 @@ namespace GMM__3.MVVM.ViewModels
         private readonly NavigationStore _navigationStore;
         private MetroBpmFinderModel _metroBpmFinderModel;
 
-        public double? BpmValue {  get; set; }
+        public double? BpmValue { get; set; }
 
         private string _bpmValueText = "--";
         public string BpmValueText
@@ -147,14 +140,14 @@ namespace GMM__3.MVVM.ViewModels
         public void Reset()
         {
             _metroBpmFinderModel.Reset();
-            if(IsPlaying)
+            if (IsPlaying)
                 StopBPM();
         }
 
         public void StartBPM()
         {
             if (BpmValue == null) return;
-            
+
             IsPlaying = true;
             _audioMaster.Start(BpmValue.Value);
         }

@@ -1,10 +1,5 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace GMM__3.MVVM.ViewModels.ViewModelComponents
@@ -35,13 +30,13 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             set
             {
                 if (_pos == value) return;
-                if(int.TryParse(value, out int result))
+                if (int.TryParse(value, out int result))
                 {
                     _pos = value;
                     OnPropertyChanged();
                     CountChanged?.Invoke(result);
                 }
-                
+
             }
         }
 

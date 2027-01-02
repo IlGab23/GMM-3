@@ -5,12 +5,7 @@ using GMM__3.Events;
 using GMM__3.MVVM.Models;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using GMM__3.records;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -83,7 +78,7 @@ namespace GMM__3.MVVM.ViewModels
 
         public ICommand MetroStartCommand { get; }
 
-        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag, 
+        public MetroPlusViewModel(BpmStore bpmStore, MetroStopFlag metroStopFlag,
             AudioMaster audioMaster, NavigationStore navigationStore, SettingsStore settingsStore, PresetStore presetStore,
             RhythmPatternViewModelComponent? rhythmComponent,
             PresetPlusRecord? plusPreset = null)
@@ -101,7 +96,7 @@ namespace GMM__3.MVVM.ViewModels
             InputTimerViewModelComponent = new InputTimerViewModelComponent(true, null, null);
             PresetsViewModelComponent = new PresetsViewModelComponent(presetStore);
 
-            if(rhythmComponent == null)
+            if (rhythmComponent == null)
             {
                 RhythmPatternComponentViewModel = new RhythmPatternViewModelComponent(true);
             }
@@ -119,14 +114,14 @@ namespace GMM__3.MVVM.ViewModels
             PresetsViewModelComponent.LoadPresetCall += OnPresetLoad;
             PresetsViewModelComponent.SavePresetCall += OnPresetSaved;
 
-            if(plusPreset != null)
+            if (plusPreset != null)
             {
                 BpmStartInputComponentViewModel.InputText = plusPreset.StartBpm < 40 ? "" : plusPreset.StartBpm.ToString();
                 BpmStopInputComponentViewModel.InputText = plusPreset.StopBpm <= 40 ? "" : plusPreset.StopBpm.ToString();
                 InputTimerViewModelComponent.InputMinutesText = plusPreset.Minutes <= 0 ? "" : plusPreset.Minutes.ToString();
                 InputTimerViewModelComponent.InputSecondsText = plusPreset.Seconds <= 0 ? "" : plusPreset.Seconds.ToString();
 
-                if(plusPreset.RhythmPatternRecord != null)
+                if (plusPreset.RhythmPatternRecord != null)
                 {
                     RhythmPatternComponentViewModel.PopulateDotsLists(plusPreset.RhythmPatternRecord);
                 }

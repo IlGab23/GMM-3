@@ -1,10 +1,5 @@
 ﻿using GMM__3.Core;
 using GMM__3.Events;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 {
@@ -17,7 +12,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         public bool IsResetValuesSelected
         {
             get { return _isResetValuesSelected; }
-            set {
+            set
+            {
                 _isResetValuesSelected = value;
                 OnPropertyChanged();
                 if (!_isResetValuesSelected) return;
@@ -31,7 +27,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         public bool IsKeepValuesSelected
         {
             get { return _isKeepValuesSelected; }
-            set {
+            set
+            {
                 _isKeepValuesSelected = value;
                 OnPropertyChanged();
                 if (!_isKeepValuesSelected) return;

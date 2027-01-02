@@ -2,14 +2,8 @@
 using GMM__3.Core;
 using GMM__3.Events;
 using GMM__3.records;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media;
 
 namespace GMM__3.MVVM.ViewModels
 {
@@ -41,7 +35,7 @@ namespace GMM__3.MVVM.ViewModels
         public string MetroType
         {
             get { return _metroType; }
-            set 
+            set
             {
                 _metroType = value;
                 OnPropertyChanged();
@@ -53,7 +47,7 @@ namespace GMM__3.MVVM.ViewModels
         public int MenuWidth
         {
             get { return _menuWidth; }
-            set 
+            set
             {
                 _menuWidth = value;
                 OnPropertyChanged();
@@ -65,19 +59,19 @@ namespace GMM__3.MVVM.ViewModels
         public System.Windows.Visibility MenuBtnVisibility
         {
             get { return _menuBtnVisibility; }
-            set 
+            set
             {
                 _menuBtnVisibility = value;
                 OnPropertyChanged();
             }
         }
-        
+
         private System.Windows.Visibility _activeMenuBtnVisibility;
 
         public System.Windows.Visibility ActiveMenuBtnVisibility
         {
             get { return _activeMenuBtnVisibility; }
-            set 
+            set
             {
                 _activeMenuBtnVisibility = value;
                 OnPropertyChanged();
@@ -89,7 +83,7 @@ namespace GMM__3.MVVM.ViewModels
         public System.Windows.Visibility BackgroundAngleVisibility
         {
             get { return _backgroundAngleVisibility; }
-            set 
+            set
             {
                 _backgroundAngleVisibility = value;
                 OnPropertyChanged();
@@ -102,8 +96,8 @@ namespace GMM__3.MVVM.ViewModels
         public int BackgroundAngleMargin
         {
             get { return _backgroundAngleMargin; }
-            set 
-            { 
+            set
+            {
                 _backgroundAngleMargin = value;
                 OnPropertyChanged();
             }
@@ -114,7 +108,8 @@ namespace GMM__3.MVVM.ViewModels
         public Visibility SavedVisibility
         {
             get { return _savedVisibility; }
-            set {
+            set
+            {
                 _savedVisibility = value;
                 OnPropertyChanged();
             }
@@ -125,7 +120,8 @@ namespace GMM__3.MVVM.ViewModels
         public double SavedOpacity
         {
             get { return _savedOpacity; }
-            set {
+            set
+            {
                 _savedOpacity = value;
                 OnPropertyChanged();
             }
@@ -136,7 +132,8 @@ namespace GMM__3.MVVM.ViewModels
         public string SavedText
         {
             get { return _savedText; }
-            set {
+            set
+            {
                 _savedText = value;
                 OnPropertyChanged();
             }
@@ -147,7 +144,8 @@ namespace GMM__3.MVVM.ViewModels
         public string SavedForeground
         {
             get { return _savedForeground; }
-            set {
+            set
+            {
                 _savedForeground = value;
                 OnPropertyChanged();
             }
@@ -160,7 +158,8 @@ namespace GMM__3.MVVM.ViewModels
         public Visibility LoadedVisibility
         {
             get { return _loadedVisibility; }
-            set {
+            set
+            {
                 _loadedVisibility = value;
                 OnPropertyChanged();
             }
@@ -171,7 +170,8 @@ namespace GMM__3.MVVM.ViewModels
         public double LoadedOpacity
         {
             get { return _loadedOpacity; }
-            set {
+            set
+            {
                 _loadedOpacity = value;
                 OnPropertyChanged();
             }
@@ -182,7 +182,8 @@ namespace GMM__3.MVVM.ViewModels
         public string LoadedText
         {
             get { return _loadedText; }
-            set {
+            set
+            {
                 _loadedText = value;
                 OnPropertyChanged();
             }
@@ -193,7 +194,8 @@ namespace GMM__3.MVVM.ViewModels
         public string LoadedForeground
         {
             get { return _loadedForeground; }
-            set { 
+            set
+            {
                 _loadedForeground = value;
                 OnPropertyChanged();
             }
@@ -206,7 +208,8 @@ namespace GMM__3.MVVM.ViewModels
         public Visibility ImportSoundVisibility
         {
             get { return _importSoundVisibility; }
-            set {
+            set
+            {
                 _importSoundVisibility = value;
                 OnPropertyChanged();
             }
@@ -217,7 +220,8 @@ namespace GMM__3.MVVM.ViewModels
         public double ImportSoundOpacity
         {
             get { return _importSoundOpacity; }
-            set {
+            set
+            {
                 _importSoundOpacity = value;
                 OnPropertyChanged();
             }
@@ -228,7 +232,8 @@ namespace GMM__3.MVVM.ViewModels
         public string ImportSoundText
         {
             get { return _importSoundText; }
-            set {
+            set
+            {
                 _importSoundText = value;
                 OnPropertyChanged();
             }
@@ -239,7 +244,8 @@ namespace GMM__3.MVVM.ViewModels
         public string ImportSoundForeground
         {
             get { return _importSoundForeground; }
-            set {
+            set
+            {
                 _importSoundForeground = value;
                 OnPropertyChanged();
             }
@@ -252,7 +258,8 @@ namespace GMM__3.MVVM.ViewModels
         public Visibility SavePresetVisibility
         {
             get { return _savePresetVisibility; }
-            set {
+            set
+            {
                 _savePresetVisibility = value;
                 OnPropertyChanged();
             }
@@ -263,7 +270,8 @@ namespace GMM__3.MVVM.ViewModels
         public double SavePresetOpacity
         {
             get { return _savePresetOpacity; }
-            set {
+            set
+            {
                 _savePresetOpacity = value;
                 OnPropertyChanged();
             }
@@ -274,7 +282,8 @@ namespace GMM__3.MVVM.ViewModels
         public string SavePresetText
         {
             get { return _savePresetText; }
-            set {
+            set
+            {
                 _savePresetText = value;
                 OnPropertyChanged();
             }
@@ -285,7 +294,8 @@ namespace GMM__3.MVVM.ViewModels
         public string SavePresetForeground
         {
             get { return _savePresetForeground; }
-            set {
+            set
+            {
                 _savePresetForeground = value;
                 OnPropertyChanged();
             }
@@ -418,7 +428,7 @@ namespace GMM__3.MVVM.ViewModels
             {
                 await Task.Delay(2000, token);
 
-                for(double op = 1.0; op >= 0.0; op -= 0.05)
+                for (double op = 1.0; op >= 0.0; op -= 0.05)
                 {
                     SavedOpacity = Math.Max(0, op);
                     await Task.Delay(50, token);
@@ -427,7 +437,7 @@ namespace GMM__3.MVVM.ViewModels
                 SavedVisibility = Visibility.Collapsed;
             }
             catch (TaskCanceledException) { }
-            
+
         }
 
         private async void ShowNotSavedMessage()
@@ -477,14 +487,15 @@ namespace GMM__3.MVVM.ViewModels
             {
                 await Task.Delay(10000, token);
 
-                for(double op = 1.0; op >= 0.0; op -= 0.05)
+                for (double op = 1.0; op >= 0.0; op -= 0.05)
                 {
                     LoadedOpacity = Math.Max(0, op);
                     await Task.Delay(50, token);
                 }
 
                 LoadedVisibility = Visibility.Collapsed;
-            }catch (TaskCanceledException) { }
+            }
+            catch (TaskCanceledException) { }
         }
 
         private async void ShowImportSoundMessage(string? errorMessage)

@@ -15,7 +15,7 @@ namespace GMM__3.Commands
 
         private void _viewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if(e.PropertyName == nameof(_viewModel.BarsNumber))
+            if (e.PropertyName == nameof(_viewModel.BarsNumber))
             {
                 OnCanExecuteChanged();
             }

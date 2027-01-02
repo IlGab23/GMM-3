@@ -1,12 +1,7 @@
 ﻿using GMM__3.Core;
 using GMM__3.Events;
 using GMM__3.records;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 {
@@ -20,7 +15,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         public int VolumePercentage
         {
             get { return _volumePercentage; }
-            set {
+            set
+            {
                 if (_volumePercentage == value) return;
                 _volumePercentage = value;
                 OnPropertyChanged();
@@ -37,7 +33,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         public AudioDeviceItemRecord? SelectedDevice
         {
             get { return _selectedDevice; }
-            set {
+            set
+            {
                 if (_selectedDevice == value || value == null) return;
                 _selectedDevice = value;
                 OnPropertyChanged();

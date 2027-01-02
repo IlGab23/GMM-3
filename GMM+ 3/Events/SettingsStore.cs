@@ -1,7 +1,7 @@
 ﻿using GMM__3.Core;
 using GMM__3.Enums;
-using System.IO;
 using Newtonsoft.Json;
+using System.IO;
 
 namespace GMM__3.Events
 {
@@ -59,7 +59,7 @@ namespace GMM__3.Events
                 bool saved = JsonProvider.Save(_settingsFilePath, this);
                 ChangesSaved?.Invoke(saved);
             }
-                
+
         }
 
         public SettingsStore()
@@ -73,7 +73,8 @@ namespace GMM__3.Events
             try
             {
                 IsLoaded = JsonProvider.Load(_settingsFilePath, this);
-            } finally { _isLoading = false; }
+            }
+            finally { _isLoading = false; }
         }
 
     }

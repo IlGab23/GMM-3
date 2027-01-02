@@ -1,12 +1,7 @@
 ﻿using GMM__3.Enums;
 using GMM__3.Events;
 using GMM__3.records;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.MVVM.Models
 {
@@ -38,7 +33,7 @@ namespace GMM__3.MVVM.Models
             double delayMs = _stopwatch.Elapsed.TotalMilliseconds;
             _stopwatch.Restart();
 
-            if(delayMs > RESET_TIMEOUT_MS)
+            if (delayMs > RESET_TIMEOUT_MS)
             {
                 _intervalsMs.Clear();
                 _tapCount = 1;
@@ -54,7 +49,7 @@ namespace GMM__3.MVVM.Models
 
             _tapCount++;
             _intervalsMs.Enqueue(delayMs);
-            if(_intervalsMs.Count > MAX_SAMPLES)
+            if (_intervalsMs.Count > MAX_SAMPLES)
             {
                 _intervalsMs.Dequeue();
             }
@@ -65,7 +60,7 @@ namespace GMM__3.MVVM.Models
 
         private BpmFinderRecord BuildCurrentResult()
         {
-            if(_intervalsMs.Count == 0)
+            if (_intervalsMs.Count == 0)
             {
                 return new BpmFinderRecord(null, _tapCount, MAX_SAMPLES, BpmStabilityEnum.Waiting, null, BpmRegularityEnum.InsuficientData, null);
             }

@@ -1,10 +1,5 @@
 ﻿using GMM__3.Core;
 using GMM__3.MVVM.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.Commands
 {
@@ -12,10 +7,10 @@ namespace GMM__3.Commands
     {
         private readonly MetroPlusActiveViewModel _viewModel;
         public MetroPauseCommand(MetroPlusActiveViewModel viewModel)
-                {
+        {
             _viewModel = viewModel;
             _viewModel.PauseStateChanged += OnPauseStateChanged;
-                }
+        }
 
         public override bool CanExecute(object? parameter)
         {
@@ -24,7 +19,7 @@ namespace GMM__3.Commands
 
         public override void Execute(object? parameter)
         {
-            _viewModel.Pause();    
+            _viewModel.Pause();
         }
 
         private void OnPauseStateChanged()

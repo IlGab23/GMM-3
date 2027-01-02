@@ -1,10 +1,6 @@
 ﻿using GMM__3.Core;
 using GMM__3.Events;
 using GMM__3.MVVM.ViewModels;
-using GMM__3.MVVM.Views;
-using System.Configuration;
-using System.Data;
-using System.Diagnostics;
 using System.Windows;
 
 namespace GMM__3
