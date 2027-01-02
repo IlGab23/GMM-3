@@ -128,7 +128,7 @@ namespace GMM__3.MVVM.ViewModels
             }
 
 
-            MetroStartCommand = new MetroStartCommand(this, _metroStopFlag);
+            MetroStartCommand = new MetroStartCommand(this, _metroStopFlag, CanStartPlus);
 
             RhythmPatternComponentViewModel.IsInteractive = true;
             RhythmPatternComponentViewModel.RhythmPreviewVisibility = Visibility.Visible;
@@ -181,6 +181,8 @@ namespace GMM__3.MVVM.ViewModels
             bool validTimer = (_minutesInputValue * 60 + _secondsInputValue) > 0;
 
             PresetsViewModelComponent.IsMetroDataValid = validBpms && validTimer;
+
+            (MetroStartCommand as MetroStartCommand)?.RaiseCanExecuteChanged();
         }
 
         ~MetroPlusViewModel()
@@ -223,6 +225,13 @@ namespace GMM__3.MVVM.ViewModels
             _metroPlusModel.SecondsInputValue = SecondsInputValue;
 
             new NavigateCommand<MetroPlusActiveViewModel>(_navigationStore, () => new MetroPlusActiveViewModel(_metroStopFlag, _metroPlusModel, _navigationStore, _bpmStore, _audioMaster, _settingsStore, _presetStore, RhythmPatternComponentViewModel)).Execute(null);
+        }
+
+        private bool CanStartPlus()
+        {
+            return !string.IsNullOrWhiteSpace(BpmStartInputComponentViewModel.InputText) &&
+                !string.IsNullOrWhiteSpace(BpmStopInputComponentViewModel.InputText) &&
+                (_minutesInputValue * 60 + _secondsInputValue) > 0;
         }
 
         public override void Dispose()
