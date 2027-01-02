@@ -27,7 +27,7 @@
                              VerticalContentAlignment="Center" 
                              HorizontalContentAlignment="Center"
                              IsEnabled="{Binding IsInput}"/>
-                    <TextBlock Text="MINUTI"
+                    <TextBlock Text="{DynamicResource Timer_Minutes}"
                                Foreground="#ffa801" 
                                Opacity="0.3"
                                HorizontalAlignment="Center" 
@@ -65,7 +65,7 @@
                          VerticalContentAlignment="Center" 
                          HorizontalContentAlignment="Center"
                          IsEnabled="{Binding IsInput}"/>
-                    <TextBlock Text="SECONDI"
+                    <TextBlock Text="{DynamicResource Timer_Seconds}"
                                Foreground="#ffa801" 
                                Opacity="0.3"
                                HorizontalAlignment="Center" 

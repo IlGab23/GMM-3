@@ -34,7 +34,7 @@
                         Margin="15 10 0 0">
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource myControlsButton}">
-                            <Setter Property="Content" Value="HIDE"/>
+                            <Setter Property="Content" Value="{DynamicResource Metro_Hide}"/>
                             <Setter Property="Tag" Value="{StaticResource IconEye}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsRhythmHidden}" Value="True">
@@ -63,8 +63,8 @@
 
         <Grid Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal"  VerticalAlignment="Stretch" HorizontalAlignment="Center" Width="auto" Margin="0 20 0 0">
-                <Button Command="{Binding MetroStartCommand}" Tag="{StaticResource IconPlay}" Content="START" Margin="0 0 15 0" Style="{StaticResource myControlsButton}"/>
-                <Button Command="{Binding MetroStopCommand}" Tag="{StaticResource IconStopCircle}" Content="STOP" Margin="15 0 0 0" Style="{StaticResource myControlsButton}"/>
+                <Button Command="{Binding MetroStartCommand}" Tag="{StaticResource IconPlay}" Content="{DynamicResource Metro_Start}" Margin="0 0 15 0" Style="{StaticResource myControlsButton}"/>
+                <Button Command="{Binding MetroStopCommand}" Tag="{StaticResource IconStopCircle}" Content="{DynamicResource Metro_Stop}" Margin="15 0 0 0" Style="{StaticResource myControlsButton}"/>
             </StackPanel>
         </Grid>
 

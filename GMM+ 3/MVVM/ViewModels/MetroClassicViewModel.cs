@@ -163,7 +163,7 @@ namespace GMM__3.MVVM.ViewModels
             var navigateToPresets = new NavigateCommand<MetroPresetsViewModel>(
                 _navigationStore,
                 () => new MetroPresetsViewModel(PresetMetroTypeEnum.Classic, _presetStore, ReturnFromPresets),
-                "Presets Classic");
+                "Header_PresetsClassic");
 
             navigateToPresets.Execute(null);
         }
@@ -184,7 +184,7 @@ namespace GMM__3.MVVM.ViewModels
                     _presetStore,
                     _navigationStore,
                     selectedClassicRecord),
-                "Classico");
+                "Menu_Classic");
 
             navigateBack.Execute(null);
         }

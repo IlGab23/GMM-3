@@ -21,6 +21,10 @@ namespace GMM__3
 
         AudioMaster _audioMaster;
 
+        // TEMPORARY: Manual language switch for testing ("it" or "en").
+        // This will be removed once the Localization helper and the Settings language selector are implemented.
+        private const string TempLanguage = "it";
+
         public App()
         {
             _navigationStore = new NavigationStore();
@@ -39,8 +43,10 @@ namespace GMM__3
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            ApplyTemporaryLanguage(TempLanguage);
+
             _navigationStore.CurrentViewModel = new MetroClassicViewModel(_bpmStore, _metroStopFlag, _audioMaster, _presetStore, _navigationStore);
-            _navigationStore.MetroTypeHeaderStr = "Classico";
+            _navigationStore.MetroTypeHeaderStr = "Menu_Classic";
 
             MainWindow = new MainWindow()
             {
@@ -49,6 +55,23 @@ namespace GMM__3
             MainWindow.Show();
 
             base.OnStartup(e);
+        }
+
+        // TEMPORARY: Swaps the active localization ResourceDictionary at startup.
+        private void ApplyTemporaryLanguage(string languageCode)
+        {
+            var dictionaries = Resources.MergedDictionaries;
+            var existingLangDict = dictionaries.FirstOrDefault(d =>
+                d.Source != null && d.Source.OriginalString.StartsWith("Localization/Strings.", StringComparison.OrdinalIgnoreCase));
+
+            if (existingLangDict != null)
+                dictionaries.Remove(existingLangDict);
+
+            string uri = languageCode.Equals("en", StringComparison.OrdinalIgnoreCase)
+                ? "Localization/Strings.en.xaml"
+                : "Localization/Strings.it.xaml";
+
+            dictionaries.Add(new ResourceDictionary { Source = new Uri(uri, UriKind.Relative) });
         }
 
         protected override void OnExit(ExitEventArgs e)

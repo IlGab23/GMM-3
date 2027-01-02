@@ -122,7 +122,7 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0" Margin="4 0">
-                <TextBlock Text="Battuta" Style="{StaticResource cronTextBlock}"
+                <TextBlock Text="{DynamicResource Rhythm_Beat}" Style="{StaticResource cronTextBlock}"
                            HorizontalAlignment="Left" VerticalAlignment="Center"
                            FontSize="16" FontWeight="Bold"
                            Foreground="#ffa801"/>
@@ -171,7 +171,7 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0" Margin="4 0">
-                <TextBlock Text="Suddivisione" Style="{StaticResource cronTextBlock}"
+                <TextBlock Text="{DynamicResource Rhythm_Subdivision}" Style="{StaticResource cronTextBlock}"
                            HorizontalAlignment="Left" VerticalAlignment="Center"
                            FontSize="16" FontWeight="Bold"
                            Foreground="#ffa801"/>

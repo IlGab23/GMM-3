@@ -175,7 +175,7 @@ namespace GMM__3.Core
         {
             var devices = new List<AudioDeviceItemRecord>
             {
-                new AudioDeviceItemRecord(null, "Windows default")
+                new AudioDeviceItemRecord(null, Loc.Get("Settings_Audio_WindowsDefault"))
             };
 
             using var enumerator = new MMDeviceEnumerator();

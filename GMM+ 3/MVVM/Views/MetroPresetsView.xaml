@@ -40,19 +40,19 @@
                 <StackPanel Orientation="Horizontal" Margin="20 0 0 0">
                     <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                         <Button Style="{StaticResource PresetImportControlButton}"
-                                Content="INDIETRO"
+                                Content="{DynamicResource Preset_Back}"
                                 Margin="10 0 10 5"
                                 Command="{Binding FallBackPresetCommand}"
                                 Foreground="#fff" Background="#2a2a2a"
                                 BorderBrush="#404040"/>
                         <Button Style="{StaticResource PresetImportControlButton}"
-                                Content="IMPORTA" Tag="{StaticResource IconDownload}"
+                                Content="{DynamicResource Preset_Import}" Tag="{StaticResource IconDownload}"
                                 Margin="10 5 10 0"
                                 Command="{Binding ImportPresetCommand}"/>
 
                     </StackPanel>
                     <Button Style="{StaticResource PresetImportControlButton}"
-                            Content="ELIMINA" Tag="{StaticResource IconTrash}"
+                            Content="{DynamicResource Preset_Delete}" Tag="{StaticResource IconTrash}"
                             Margin="10 0 10 0"
                             Command="{Binding DeletePresetCommand}"/>
                     <comps:PresetCountSelectorComponent Height="35" Width="60" Margin="10 0 0 0" DataContext="{Binding PresetCountComponent}"/>
@@ -103,7 +103,7 @@
                 </ListBox.ItemContainerStyle>
             </ListBox>
 
-            <TextBlock Text="NO PRESET SAVED YET" Style="{StaticResource cronTextBlock}"
+            <TextBlock Text="{DynamicResource Preset_NoneSaved}" Style="{StaticResource cronTextBlock}"
                        Visibility="{Binding NoSaved}" d:Visibility="Visible"
                        FontSize="50" FontWeight="Bold"
                        Opacity="0.4" Foreground="#ffa801"/>
