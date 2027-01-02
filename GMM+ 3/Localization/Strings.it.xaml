@@ -1,0 +1,108 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ==================== MENU & NAVIGAZIONE ==================== -->
+    <sys:String x:Key="Menu_Classic">Classico</sys:String>
+    <sys:String x:Key="Menu_Plus">PLUS</sys:String>
+    <sys:String x:Key="Menu_BpmFinder">BPM Finder</sys:String>
+    <sys:String x:Key="Menu_Settings">Impostazioni</sys:String>
+    <sys:String x:Key="Menu_Faq">FAQ</sys:String>
+    <sys:String x:Key="Header_PresetsClassic">Presets Classico</sys:String>
+    <sys:String x:Key="Header_PresetsPlus">Presets PLUS</sys:String>
+
+    <!-- ==================== TOAST & BARRA DI STATO ==================== -->
+    <sys:String x:Key="Toast_ChangesMade">Modifiche effettuate</sys:String>
+    <sys:String x:Key="Toast_SettingsSaved">✓ Impostazioni salvate</sys:String>
+    <sys:String x:Key="Toast_SettingsSaveError">X Errore di salvataggio delle impostazioni</sys:String>
+    <sys:String x:Key="Toast_SettingsLoaded">✓ Impostazioni caricate</sys:String>
+    <sys:String x:Key="Toast_SoundLoaded">✓ Suono caricato!</sys:String>
+    <sys:String x:Key="Toast_SoundErrorFormat">X {0}</sys:String>
+    <sys:String x:Key="Toast_PresetSaved">✓ Preset salvato</sys:String>
+
+    <!-- ==================== METRONOMO & TIMER ==================== -->
+    <sys:String x:Key="Metro_Start">START</sys:String>
+    <sys:String x:Key="Metro_Stop">STOP</sys:String>
+    <sys:String x:Key="Metro_Pause">PAUSE</sys:String>
+    <sys:String x:Key="Metro_Resume">RESUME</sys:String>
+    <sys:String x:Key="Metro_Hide">HIDE</sys:String>
+    <sys:String x:Key="Timer_Minutes">MINUTI</sys:String>
+    <sys:String x:Key="Timer_Seconds">SECONDI</sys:String>
+
+    <!-- ==================== SISTEMA RITMICO ==================== -->
+    <sys:String x:Key="Rhythm_Beat">Battuta</sys:String>
+    <sys:String x:Key="Rhythm_Subdivision">Suddivisione</sys:String>
+
+    <!-- ==================== PRESET ==================== -->
+    <sys:String x:Key="Preset_NameLabel">NOME PRESET</sys:String>
+    <sys:String x:Key="Preset_Save">SALVA</sys:String>
+    <sys:String x:Key="Preset_Load">CARICA</sys:String>
+    <sys:String x:Key="Preset_Back">INDIETRO</sys:String>
+    <sys:String x:Key="Preset_Import">IMPORTA</sys:String>
+    <sys:String x:Key="Preset_Delete">ELIMINA</sys:String>
+    <sys:String x:Key="Preset_NoneSaved">NESSUN PRESET SALVATO</sys:String>
+    <sys:String x:Key="PresetCard_Minutes">Minuti</sys:String>
+    <sys:String x:Key="PresetCard_Seconds">Secondi</sys:String>
+
+    <!-- ==================== BPM FINDER ==================== -->
+    <sys:String x:Key="BpmFinder_Tap">TAP</sys:String>
+    <sys:String x:Key="BpmFinder_Reset">Reset</sys:String>
+    <sys:String x:Key="BpmFinder_Play">PLAY</sys:String>
+    <sys:String x:Key="BpmFinder_Stop">STOP</sys:String>
+    <sys:String x:Key="BpmFinder_ApplyClassic">Applica in Classico</sys:String>
+    <sys:String x:Key="BpmFinder_ApplyPlus">Usa in PLUS</sys:String>
+    <sys:String x:Key="BpmFinder_HowItWorksTitle">Come funziona:</sys:String>
+    <sys:String x:Key="BpmFinder_HowItWorksLine1">Tocca il pulsante TAP o premi la barra spaziatrice. Auto-reset dopo 10s di inattività. Pulsante Reset ripristina il calcolo.</sys:String>
+    <sys:String x:Key="BpmFinder_HowItWorksLine2">Il pulsante PLAY avvia il metronomo con il calcolo attuale. I pulsanti Applica a Classico e Usa in PLUS ti portano alle rispettive pagine</sys:String>
+
+    <sys:String x:Key="BpmFinder_Stability_Waiting">In Attesa</sys:String>
+    <sys:String x:Key="BpmFinder_Stability_Stabilizing">In stabilizzamento</sys:String>
+    <sys:String x:Key="BpmFinder_Stability_Stable">Stabile</sys:String>
+    <sys:String x:Key="BpmFinder_Stability_Fluctuating">Fluttuante</sys:String>
+    <sys:String x:Key="BpmFinder_Stability_Unstable">Instabile</sys:String>
+    <sys:String x:Key="BpmFinder_StabilityFormat">Media mobile ({0} tap) • {1}{2}</sys:String>
+
+    <sys:String x:Key="BpmFinder_Regularity_InsufficientData">Continua a fare tap</sys:String>
+    <sys:String x:Key="BpmFinder_Regularity_Regular">Ritmo regolare</sys:String>
+    <sys:String x:Key="BpmFinder_Regularity_SlightlyIrregular">Leggermente irregolare</sys:String>
+    <sys:String x:Key="BpmFinder_Regularity_Irregular">Ritmo irregolare</sys:String>
+    <sys:String x:Key="BpmFinder_RegularityFormat">{0} tap registrati • {1}{2}</sys:String>
+
+    <!-- ==================== IMPOSTAZIONI: SUONO ==================== -->
+    <sys:String x:Key="Settings_Sound_Title">Suono</sys:String>
+    <sys:String x:Key="Settings_Sound_MetronomeLabel">Suono del metronomo:</sys:String>
+    <sys:String x:Key="Settings_Sound_Play">PLAY</sys:String>
+    <sys:String x:Key="Settings_Sound_ImportLabel">Importa suono (.wav)</sys:String>
+    <sys:String x:Key="Settings_Sound_Browse">Sfoglia...</sys:String>
+    <sys:String x:Key="Dialog_BrowseSound_Title">Seleziona un suono (.wav | 48000Hz)</sys:String>
+    <sys:String x:Key="Dialog_BrowseSound_Filter">File audio WAV (*.wav)|*.wav</sys:String>
+
+    <!-- ==================== ERRORI IMPORTAZIONE SUONO ==================== -->
+    <sys:String x:Key="Error_Sound_MaxFileSize">Il file non può superare i 2MB</sys:String>
+    <sys:String x:Key="Error_Sound_CannotRead">Errore durante la lettura del file</sys:String>
+    <sys:String x:Key="Error_Sound_MaxDuration">Il file non può superare i 250 millisecondi (1/4 secondo)</sys:String>
+    <sys:String x:Key="Error_Sound_AlreadyExists">Il file è stato già importato, oppure il nome è uguale a uno già importato</sys:String>
+
+    <!-- ==================== IMPOSTAZIONI: AUDIO & VOLUME ==================== -->
+    <sys:String x:Key="Settings_Audio_Title">AUDIO &amp; VOLUME</sys:String>
+    <sys:String x:Key="Settings_Audio_MasterVolume">Volume Master (0 - 100%)</sys:String>
+    <sys:String x:Key="Settings_Audio_OutputDevice">Dispositivo audio in uscita:</sys:String>
+    <sys:String x:Key="Settings_Audio_WindowsDefault">Predefinito di Windows</sys:String>
+
+    <!-- ==================== IMPOSTAZIONI: COMPORTAMENTO PLUS ==================== -->
+    <sys:String x:Key="Settings_Plus_Title">COMPORTAMENTO PLUS</sys:String>
+    <sys:String x:Key="Settings_Plus_StopBehavior">Comportamento STOP:</sys:String>
+    <sys:String x:Key="Settings_Plus_KeepValues">Mantieni i valori</sys:String>
+    <sys:String x:Key="Settings_Plus_ResetValues">Reset dei valori</sys:String>
+
+    <!-- ==================== IMPOSTAZIONI: LINGUA ==================== -->
+    <sys:String x:Key="Settings_Language_Title">LINGUA</sys:String>
+    <sys:String x:Key="Settings_Language_Label">Lingua applicazione:</sys:String>
+    <sys:String x:Key="Settings_Language_Italian">Italiano</sys:String>
+    <sys:String x:Key="Settings_Language_English">English</sys:String>
+
+    <!-- ==================== FAQ ==================== -->
+    <sys:String x:Key="Faq_Message" xml:space="preserve">Questo software è ad uso privato e non può essere distribuito. I diritti di utilizzo del software sono relativi alla guitar passion company e ad ogni suo dipendente e chitarrista. Lo sviluppo del software E’ da attribuire a gab [2910], sviluppatore software per enti privati su commissione. Se vuoi un software tutto tuo troverai i contatti sul sito www.stoscherzando.com. &#x0a;Grazie per la comprensione</sys:String>
+    <sys:String x:Key="Faq_LoadError">Errore nella configurazione del messaggio</sys:String>
+
+</ResourceDictionary>
