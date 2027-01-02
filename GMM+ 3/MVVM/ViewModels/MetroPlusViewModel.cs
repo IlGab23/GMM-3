@@ -46,7 +46,7 @@ namespace GMM__3.MVVM.ViewModels
             get { return _stopBpmValue; }
             set
             {
-                _stopBpmValue = _startBpmValue >= value ? (_startBpmValue + 1) : value;
+                _stopBpmValue = value;
                 UpdatePresetValidation();
             }
         }
@@ -191,12 +191,12 @@ namespace GMM__3.MVVM.ViewModels
         private void StartInputChanged(string obj)
         {
             int.TryParse(obj, out int objConverted);
-            StartBpmValue = objConverted < 40 ? 40 : objConverted;
+            StartBpmValue = objConverted;
         }
         private void StopInputChanged(string obj)
         {
             int.TryParse(obj, out int objConverted);
-            StopBpmValue = objConverted < 40 ? 40 : objConverted;
+            StopBpmValue = objConverted;
         }
         private void MinutesInputChanged(string obj)
         {
@@ -212,8 +212,11 @@ namespace GMM__3.MVVM.ViewModels
         public override void StartCommandFlag()
         {
 
-            BpmStartInputComponentViewModel.InputText = StartBpmValue < 40 ? 40.ToString() : StartBpmValue.ToString();
-            BpmStopInputComponentViewModel.InputText = StopBpmValue < 40 ? 40.ToString() : StopBpmValue.ToString();
+            int validStart = Math.Clamp(StartBpmValue, 40, 239);
+            int validStop = StopBpmValue <= validStart ? validStart + 1 : Math.Min(240, StopBpmValue);
+
+            BpmStartInputComponentViewModel.InputText = validStart.ToString();
+            BpmStopInputComponentViewModel.InputText = validStop.ToString();
 
             _bpmStore.StartStopBPMChangedEventFlag(StartBpmValue, StopBpmValue, RhythmPatternComponentViewModel.BuildPattern());
             _metroPlusModel.MinutesInputValue = MinutesInputValue;
