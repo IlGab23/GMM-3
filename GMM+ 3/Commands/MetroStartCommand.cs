@@ -7,10 +7,12 @@ namespace GMM__3.Commands
     {
         private ViewModelBase _viewModel;
         private readonly MetroStopFlag _metroStopFlag;
-        public MetroStartCommand(ViewModelBase viewModel, MetroStopFlag metroStopFlag)
+        private Func<bool>? _validation;
+        public MetroStartCommand(ViewModelBase viewModel, MetroStopFlag metroStopFlag, Func<bool>? validation = null)
         {
             _viewModel = viewModel;
             _metroStopFlag = metroStopFlag;
+            _validation = validation;
 
             _metroStopFlag.IsMetroStateChanged += OnMetroStateChanged;
         }
@@ -22,7 +24,7 @@ namespace GMM__3.Commands
 
         public override bool CanExecute(object? parameter)
         {
-            return !(_metroStopFlag.GetMetroRunningState()) && base.CanExecute(parameter);
+            return !(_metroStopFlag.GetMetroRunningState()) && (_validation?.Invoke() ?? true) && base.CanExecute(parameter);
         }
         public override void Execute(object? parameter)
         {
@@ -30,6 +32,10 @@ namespace GMM__3.Commands
             _metroStopFlag.ChangeMetroRunningState(true);
         }
         private void OnMetroStateChanged(bool obj)
+        {
+            OnCanExecuteChanged();
+        }
+        public void RaiseCanExecuteChanged()
         {
             OnCanExecuteChanged();
         }
