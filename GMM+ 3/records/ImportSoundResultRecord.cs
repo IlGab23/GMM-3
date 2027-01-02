@@ -15,11 +15,10 @@
 
     public static class ImportSoundResultRecords
     {
-        public static ImportSoundResultRecord MAX_FILE_SIZE_EXCEEDED = new ImportSoundResultRecord("Il file non può superare i 2MB", null);
-        public static ImportSoundResultRecord CAN_NOT_READ_FILE = new ImportSoundResultRecord("Errore durante la lettura del file", null);
-        public static ImportSoundResultRecord MAX_SOUND_DURATION_EXCEEDED = new ImportSoundResultRecord("Il file non può superare i 250 millisecondi (1/4 secondo)", null);
-        public static ImportSoundResultRecord FILE_NAME_ALREADY_EXISTS = new ImportSoundResultRecord("Il file è stato già importato, oppure il nome è uguale a uno già importato", null);
-
+        public static ImportSoundResultRecord MAX_FILE_SIZE_EXCEEDED = new("Error_Sound_MaxFileSize", null);
+        public static ImportSoundResultRecord CAN_NOT_READ_FILE = new("Error_Sound_CannotRead", null);
+        public static ImportSoundResultRecord MAX_SOUND_DURATION_EXCEEDED = new("Error_Sound_MaxDuration", null);
+        public static ImportSoundResultRecord FILE_NAME_ALREADY_EXISTS = new("Error_Sound_AlreadyExists", null);
 
     }
 }

@@ -11,7 +11,7 @@
                 BorderThickness="1" CornerRadius="10" 
                 Padding="15 6 6 6">
             <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                <TextBlock Text="AUDIO &amp; VOLUME"
+                <TextBlock Text="{DynamicResource Settings_Audio_Title}"
                        Foreground="#ffa801" 
                        FontSize="20" 
                        FontFamily="/Fonts/#Parkinsans"
@@ -28,7 +28,7 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Grid.Column="0"
-                               Text="Volume Master (0 - 100%)"
+                               Text="{DynamicResource Settings_Audio_MasterVolume}"
                                Foreground="#fff"
                                FontSize="15"
                                FontFamily="/Fonts/#Parkinsans"
@@ -56,7 +56,7 @@
                 </Grid>
                 <StackPanel Orientation="Horizontal" Margin="0 4">
                     <TextBlock Grid.Column="0"
-                               Text="Dispositivo audio in uscita:"
+                               Text="{DynamicResource Settings_Audio_OutputDevice}"
                                Foreground="#fff"
                                FontSize="15"
                                FontFamily="/Fonts/#Parkinsans"

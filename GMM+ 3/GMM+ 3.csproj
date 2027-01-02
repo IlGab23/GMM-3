@@ -12,15 +12,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="data\FAQMessageData.json" />
     <None Remove="Fonts\LeagueSpartan-VariableFont_wght.ttf" />
     <None Remove="Fonts\Parkinsans-VariableFont_wght.ttf" />
     <None Remove="Images\BackgroundAngle.png" />
     <None Remove="Images\OpenFolder.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="data\FAQMessageData.json" />
   </ItemGroup>
 
   <ItemGroup>

@@ -39,8 +39,10 @@ namespace GMM__3
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            Loc.SetLanguage(_settingsStore.Language);
+
             _navigationStore.CurrentViewModel = new MetroClassicViewModel(_bpmStore, _metroStopFlag, _audioMaster, _presetStore, _navigationStore);
-            _navigationStore.MetroTypeHeaderStr = "Classico";
+            _navigationStore.MetroTypeHeaderStr = "Menu_Classic";
 
             MainWindow = new MainWindow()
             {

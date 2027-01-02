@@ -61,7 +61,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0 15 0 0">
                     <comps:InputTimerComponent Width="150" Height="50" DataContext="{Binding InputTimerViewModelComponent}" Margin="0 0 10 0"/>
                     <Button Command="{Binding MetroStartCommand}" Tag="{StaticResource IconPlay}" 
-                            Content="START" Style="{StaticResource myControlsButton}" 
+                            Content="{DynamicResource Metro_Start}" Style="{StaticResource myControlsButton}" 
                             Width="100" Margin="10 0 0 0"/>
                 </StackPanel>
             </Grid>

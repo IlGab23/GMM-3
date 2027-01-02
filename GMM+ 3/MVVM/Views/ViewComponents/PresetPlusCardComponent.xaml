@@ -29,13 +29,13 @@
                         <StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="0 0 15 0">
                             <TextBlock Text="{Binding StartBpm}" d:Text="80" Style="{StaticResource cronTextBlock}"
                                        FontSize="24" FontWeight="Bold"/>
-                            <TextBlock Text="START" Style="{StaticResource cronTextBlock}"
+                            <TextBlock Text="{DynamicResource Metro_Start}" Style="{StaticResource cronTextBlock}"
                                        FontSize="14" Opacity="0.8"/>
                         </StackPanel>
                         <StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="15 0 0 0">
                             <TextBlock Text="{Binding StopBpm}" d:Text="120" Style="{StaticResource cronTextBlock}"
                                        FontSize="24" FontWeight="Bold"/>
-                            <TextBlock Text="STOP" Style="{StaticResource cronTextBlock}"
+                            <TextBlock Text="{DynamicResource Metro_Stop}" Style="{StaticResource cronTextBlock}"
                                        FontSize="14" Opacity="0.8"/>
                         </StackPanel>
                     </StackPanel>
@@ -45,7 +45,7 @@
                         <StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="0 0 5 0">
                             <TextBlock Text="{Binding Minutes}" d:Text="1" Style="{StaticResource cronTextBlock}"
                                        FontSize="24" FontWeight="Bold"/>
-                            <TextBlock Text="Minuti" Style="{StaticResource cronTextBlock}"
+                            <TextBlock Text="{DynamicResource PresetCard_Minutes}" Style="{StaticResource cronTextBlock}"
                                        FontSize="14" Opacity="0.8"/>
                         </StackPanel>
                         <TextBlock Text=":" Style="{StaticResource cronTextBlock}"
@@ -54,7 +54,7 @@
                         <StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="5 0 0 0">
                             <TextBlock Text="{Binding Seconds}" d:Text="59" Style="{StaticResource cronTextBlock}"
                                        FontSize="24" FontWeight="Bold"/>
-                            <TextBlock Text="Secondi" Style="{StaticResource cronTextBlock}"
+                            <TextBlock Text="{DynamicResource PresetCard_Seconds}" Style="{StaticResource cronTextBlock}"
                                        FontSize="14" Opacity="0.8"/>
                         </StackPanel>
                     </StackPanel>

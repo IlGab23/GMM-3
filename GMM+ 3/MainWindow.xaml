@@ -43,7 +43,7 @@
 
             <RadioButton Grid.Row="1"
                          Style="{StaticResource menuRadioButton}"
-                         Content="Classico"
+                         Content="{DynamicResource Menu_Classic}"
                          BorderThickness="0 4 0 2"
                          GroupName="menuButtons"
                          IsChecked="{Binding IsClassicSelected, Mode=OneWay}"
@@ -51,28 +51,28 @@
 
             <RadioButton Grid.Row="2"
                          Style="{StaticResource menuRadioButton}"
-                         Content="PLUS"
+                         Content="{DynamicResource Menu_Plus}"
                          GroupName="menuButtons"
                          IsChecked="{Binding IsPlusSelected, Mode=OneWay}"
                          Command="{Binding SwitchToPlusCommand}"/>
             
             <RadioButton Grid.Row="3"
                          Style="{StaticResource menuRadioButton}"
-                         Content="BPM Finder"
+                         Content="{DynamicResource Menu_BpmFinder}"
                          GroupName="menuButtons"
                          IsChecked="{Binding IsBpmFinderSelected, Mode=OneWay}"
                          Command="{Binding SwitchToBpmfinderCommand}"/>
             
             <RadioButton Grid.Row="4"
                          Style="{StaticResource menuRadioButton}"
-                         Content="Impostazioni"
+                         Content="{DynamicResource Menu_Settings}"
                          GroupName="menuButtons"
                          IsChecked="{Binding IsSettingsSelected, Mode=OneWay}"
                          Command="{Binding SwitchToSettingsCommand}"/>
 
             <RadioButton Grid.Row="5"
                          Style="{StaticResource menuRadioButton}"
-                         Content="FAQ"
+                         Content="{DynamicResource Menu_Faq}"
                          BorderThickness="0 2 0 4"
                          GroupName="menuButtons"
                          IsChecked="{Binding IsFAQSelected, Mode=OneWay}"

@@ -139,7 +139,7 @@ namespace GMM__3.MVVM.ViewModels
             var navigateToPresets = new NavigateCommand<MetroPresetsViewModel>(
                 _navigationStore,
                 () => new MetroPresetsViewModel(PresetMetroTypeEnum.Plus, _presetStore, ReturnFromPresets),
-                "Presets PLUS");
+                "Header_PresetsPlus");
 
             navigateToPresets.Execute(null);
         }
@@ -162,7 +162,7 @@ namespace GMM__3.MVVM.ViewModels
                     _presetStore,
                     RhythmPatternComponentViewModel,
                     plusRecord),
-                "PLUS");
+                "Menu_Plus");
             navigateBack.Execute(null);
         }
 

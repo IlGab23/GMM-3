@@ -14,6 +14,7 @@
                 <comps:SettingMetroSoundComponent Margin="0 6" DataContext="{Binding SettingMetroSoundComponentViewModel}"/>
                 <comps:SettingMetroAudioAndVolumeComponent Margin="0 6" DataContext="{Binding SettingMetroAudioVolumeComponentViewModel}"/>
                 <comps:SettingMetroPlusBehaviorComponent Margin="0 6" DataContext="{Binding SettingMetroPlusBehaviorComponentViewModel}"/>
+                <comps:SettingMetroLanguageComponent Margin="0 6" DataContext="{Binding SettingMetroLanguageComponentViewModel}"/>
             </StackPanel>
         </ScrollViewer>
 

@@ -320,14 +320,14 @@ namespace GMM__3.MVVM.ViewModels
             _audioMaster = audioMaster;
             _settingsStore = settingsStore;
             _presetStore = presetStore;
-            MetroType = navigationStore.MetroTypeHeaderStr;
+            MetroType = Loc.Get(navigationStore.MetroTypeHeaderStr);
             _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
 
-            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster, _presetStore, _navigationStore), "Classico");
-            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore, _presetStore, null), "PLUS");
-            SwitchToBpmfinderCommand = new NavigateCommand<MetroBpmFinderViewModel>(navigationStore, () => new MetroBpmFinderViewModel(audioMaster, bpmFinderStore, _navigationStore, ReturnFromFinderToClassic, ReturnFromFinderToPlus), "BPM Finder");
-            SwitchToSettingsCommand = new NavigateCommand<MetroSettingsViewModel>(navigationStore, () => new MetroSettingsViewModel(_soundStore, audioMaster, _settingsStore), "Settings");
-            SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "FAQ");
+            SwitchToClassicCommand = new NavigateCommand<MetroClassicViewModel>(navigationStore, () => new MetroClassicViewModel(_bpmStore, _metroStopFlag, audioMaster, _presetStore, _navigationStore), "Menu_Classic");
+            SwitchToPlusCommand = new NavigateCommand<MetroPlusViewModel>(navigationStore, () => new MetroPlusViewModel(_bpmStore, _metroStopFlag, audioMaster, _navigationStore, _settingsStore, _presetStore, null), "Menu_Plus");
+            SwitchToBpmfinderCommand = new NavigateCommand<MetroBpmFinderViewModel>(navigationStore, () => new MetroBpmFinderViewModel(audioMaster, bpmFinderStore, _navigationStore, ReturnFromFinderToClassic, ReturnFromFinderToPlus), "Menu_BpmFinder");
+            SwitchToSettingsCommand = new NavigateCommand<MetroSettingsViewModel>(navigationStore, () => new MetroSettingsViewModel(_soundStore, audioMaster, _settingsStore), "Menu_Settings");
+            SwitchToFAQCommand = new NavigateCommand<MetroFAQViewModel>(navigationStore, () => new MetroFAQViewModel(), "Menu_Faq");
             ToggleMenuCommand = new ToggleMenuCommand(this);
 
             _settingsStore.ChangesMade += OnChangesMade;
@@ -335,6 +335,7 @@ namespace GMM__3.MVVM.ViewModels
             _presetStore.PresetSaved += OnPresetSaved;
 
             _soundStore.SoundImportError += OnSoundImport;
+            Loc.LanguageChanged += OnLanguageChanged;
 
             if (_settingsStore.IsLoaded)
             {
@@ -352,7 +353,7 @@ namespace GMM__3.MVVM.ViewModels
                     _presetStore,
                     _navigationStore,
                     classicRecord as PresetClassicRecord),
-                "Classico");
+                "Menu_Classic");
             navigateBack.Execute(null);
         }
         private void ReturnFromFinderToPlus(PresetBaseRecord? record)
@@ -369,7 +370,7 @@ namespace GMM__3.MVVM.ViewModels
                     _presetStore,
                     null,
                     plusRecord),
-                "PLUS");
+                "Menu_Plus");
             navigateBack.Execute(null);
         }
 
@@ -381,8 +382,13 @@ namespace GMM__3.MVVM.ViewModels
             OnPropertyChanged(nameof(IsBpmFinderSelected));
             OnPropertyChanged(nameof(IsSettingsSelected));
             OnPropertyChanged(nameof(IsFAQSelected));
-            MetroType = _navigationStore.MetroTypeHeaderStr;
+            MetroType = Loc.Get(_navigationStore.MetroTypeHeaderStr);
             BackgroundAngleVisibility = (currentViewModel is MetroFAQViewModel || currentViewModel is MetroSettingsViewModel || currentViewModel is MetroPresetsViewModel || currentViewModel is MetroBpmFinderViewModel) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
+        }
+
+        private void OnLanguageChanged()
+        {
+            MetroType = Loc.Get(_navigationStore.MetroTypeHeaderStr);
         }
 
         private void OnChangesSaved(bool saved)
@@ -405,7 +411,7 @@ namespace GMM__3.MVVM.ViewModels
         private void OnChangesMade(bool changesMade)
         {
             SavedForeground = "#ffc400";
-            SavedText = "Modifiche effettuate";
+            SavedText = Loc.Get("Toast_ChangesMade");
         }
 
         private void OnSoundImport(string? errorMessage)
@@ -420,7 +426,7 @@ namespace GMM__3.MVVM.ViewModels
             var token = _savedFadeCts.Token;
 
             SavedForeground = "#4CAF50";
-            SavedText = "✓ Impostazioni salvate";
+            SavedText = Loc.Get("Toast_SettingsSaved");
             SavedVisibility = Visibility.Visible;
             SavedOpacity = 1.0f;
 
@@ -447,7 +453,7 @@ namespace GMM__3.MVVM.ViewModels
             var token = _savedFadeCts.Token;
 
             SavedForeground = "#cf0000";
-            SavedText = "X Errore di salvataggio delle impostazioni";
+            SavedText = Loc.Get("Toast_SettingsSaveError");
             SavedVisibility = Visibility.Visible;
             SavedOpacity = 1.0f;
 
@@ -479,7 +485,7 @@ namespace GMM__3.MVVM.ViewModels
             var token = _loadedFadeCts.Token;
 
             LoadedForeground = "#4CAF50";
-            LoadedText = "✓ Impostazioni caricate";
+            LoadedText = Loc.Get("Toast_SettingsLoaded");
             LoadedVisibility = Visibility.Visible;
             LoadedOpacity = 1.0f;
 
@@ -507,12 +513,12 @@ namespace GMM__3.MVVM.ViewModels
             if (errorMessage == null)
             {
                 ImportSoundForeground = "#4CAF50";
-                ImportSoundText = "✓ Suono caricato!";
+                ImportSoundText = Loc.Get("Toast_SoundLoaded");
             }
             else
             {
                 ImportSoundForeground = "#cf0000";
-                ImportSoundText = $"X {errorMessage}";
+                ImportSoundText = Loc.Format("Toast_SoundErrorFormat", Loc.Get(errorMessage));
             }
 
             ImportSoundVisibility = Visibility.Visible;
@@ -541,7 +547,7 @@ namespace GMM__3.MVVM.ViewModels
             var token = _savePresetFadeCts.Token;
 
             SavePresetForeground = "#4CAF50";
-            SavePresetText = "✓ Preset salvato";
+            SavePresetText = Loc.Get("Toast_PresetSaved");
             SavePresetVisibility = Visibility.Visible;
             SavePresetOpacity = 1.0f;
 

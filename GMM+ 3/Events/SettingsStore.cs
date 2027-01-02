@@ -46,6 +46,13 @@ namespace GMM__3.Events
             set => SetAndSave(ref _plusStopBehavior, value);
         }
 
+        private string _language = "en";
+        public string Language
+        {
+            get => _language;
+            set => SetAndSave(ref _language, value);
+        }
+
         private void SetAndSave<T>(ref T field, T value)
         {
             if (EqualityComparer<T>.Default.Equals(field, value))

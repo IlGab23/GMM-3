@@ -27,8 +27,8 @@ namespace GMM__3.Commands
         {
             var dialog = new OpenFileDialog
             {
-                Title = "Seleziona un suono (.wav | 48000Hz)",
-                Filter = "File audio WAV (*.wav)|*.wav",
+                Title = Loc.Get("Dialog_BrowseSound_Title"),
+                Filter = Loc.Get("Dialog_BrowseSound_Filter"),
                 Multiselect = false
             };
 

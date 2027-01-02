@@ -109,24 +109,24 @@ namespace GMM__3.MVVM.ViewModels
 
             string stabilityStr = result.Stability switch
             {
-                BpmStabilityEnum.Waiting => "In Attesa",
-                BpmStabilityEnum.Stabilizing => "In stabilizzamento",
-                BpmStabilityEnum.Stable => "Stabile",
-                BpmStabilityEnum.Fluctuating => "Fluttuante",
-                BpmStabilityEnum.Unstable => "Instabile",
+                BpmStabilityEnum.Waiting => Loc.Get("BpmFinder_Stability_Waiting"),
+                BpmStabilityEnum.Stabilizing => Loc.Get("BpmFinder_Stability_Stabilizing"),
+                BpmStabilityEnum.Stable => Loc.Get("BpmFinder_Stability_Stable"),
+                BpmStabilityEnum.Fluctuating => Loc.Get("BpmFinder_Stability_Fluctuating"),
+                BpmStabilityEnum.Unstable => Loc.Get("BpmFinder_Stability_Unstable"),
                 _ => string.Empty
             };
             string stabilityDetail = result.StabilityDecimal.HasValue
                     ? $" ({result.StabilityDecimal.Value * 100:F1}%)"
                     : string.Empty;
-            StabilityText = $"Media mobile ({result.WindowSize} tap) • {stabilityStr}{stabilityDetail}";
+            StabilityText = Loc.Format("BpmFinder_StabilityFormat", result.WindowSize, stabilityStr, stabilityDetail);
 
             string regularityStr = result.Regularity switch
             {
-                BpmRegularityEnum.InsuficientData => "Continua a fare tap",
-                BpmRegularityEnum.Regular => "Ritmo regolare",
-                BpmRegularityEnum.SlightlyIrregular => "Leggermente irregolare",
-                BpmRegularityEnum.Irregular => "Ritmo irregolare",
+                BpmRegularityEnum.InsuficientData => Loc.Get("BpmFinder_Regularity_InsufficientData"),
+                BpmRegularityEnum.Regular => Loc.Get("BpmFinder_Regularity_Regular"),
+                BpmRegularityEnum.SlightlyIrregular => Loc.Get("BpmFinder_Regularity_SlightlyIrregular"),
+                BpmRegularityEnum.Irregular => Loc.Get("BpmFinder_Regularity_Irregular"),
                 _ => string.Empty
             };
 
@@ -134,7 +134,7 @@ namespace GMM__3.MVVM.ViewModels
                 ? $" (±{result.RegularityDecimal.Value * 100:F1}%)"
                 : string.Empty;
 
-            RegularityText = $"{result.TapCount} tap registrati • {regularityStr}{regularityDetail}";
+            RegularityText = Loc.Format("BpmFinder_RegularityFormat", result.TapCount, regularityStr, regularityDetail);
         }
 
         public void Reset()

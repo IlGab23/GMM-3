@@ -28,7 +28,7 @@
                             <ColumnDefinition Width="0.25*"/>
                         </Grid.ColumnDefinitions>
                         <Grid Grid.Column="0">
-                            <TextBlock Text="NOME PRESET" Style="{StaticResource cronTextBlock}"
+                            <TextBlock Text="{DynamicResource Preset_NameLabel}" Style="{StaticResource cronTextBlock}"
                                        FontSize="18" FontWeight="Bold"
                                        Foreground="#ffa801"
                                        HorizontalAlignment="Left"
@@ -58,7 +58,7 @@
                                          VerticalContentAlignment="Center" 
                                          HorizontalContentAlignment="Left"
                                          MaxLength="10" Margin="10 0 0 0"/>
-                                <TextBlock Text="NOME PRESET"
+                                <TextBlock Text="{DynamicResource Preset_NameLabel}"
                                            Foreground="#ffa801"
                                            Opacity="0.3"
                                            HorizontalAlignment="Left" 
@@ -83,10 +83,10 @@
             </Grid.ColumnDefinitions>
 
             <Grid Grid.Column="0">
-                <Button Command="{Binding SavePresetCommand}" Tag="{StaticResource IconDisk}" Content="SALVA" Style="{StaticResource PresetComponentBtn}" Height="30" Width="90" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
+                <Button Command="{Binding SavePresetCommand}" Tag="{StaticResource IconDisk}" Content="{DynamicResource Preset_Save}" Style="{StaticResource PresetComponentBtn}" Height="30" Width="90" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
             </Grid>
             <Grid Grid.Column="1">
-                <Button Command="{Binding LoadPresetCommand}" Tag="{StaticResource IconDownload}" Content="CARICA" Style="{StaticResource PresetComponentBtn}" Height="30" Width="90" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+                <Button Command="{Binding LoadPresetCommand}" Tag="{StaticResource IconDownload}" Content="{DynamicResource Preset_Load}" Style="{StaticResource PresetComponentBtn}" Height="30" Width="90" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
             </Grid>
         </Grid>
 
