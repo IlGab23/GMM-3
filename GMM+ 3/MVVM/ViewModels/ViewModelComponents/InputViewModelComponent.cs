@@ -1,11 +1,5 @@
 ﻿using GMM__3.Core;
-using GMM__3.MVVM.Models;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace GMM__3.MVVM.ViewModels.ViewModelComponents
@@ -43,7 +37,8 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
                             _inputText = value;
                         }
                         else { _inputText = "240"; }
-                    } else { _inputText = value; }
+                    }
+                    else { _inputText = value; }
 
                 }
                 else { _inputText = ""; }

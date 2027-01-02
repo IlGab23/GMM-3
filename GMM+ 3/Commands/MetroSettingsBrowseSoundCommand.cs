@@ -2,11 +2,6 @@
 using GMM__3.Events;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
 using GMM__3.records;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.Win32;
 
 namespace GMM__3.Commands
@@ -37,7 +32,7 @@ namespace GMM__3.Commands
                 Multiselect = false
             };
 
-            if(dialog.ShowDialog() == true)
+            if (dialog.ShowDialog() == true)
             {
                 string selectedFilePath = dialog.FileName;
                 ImportSoundResultRecord record = _soundStore.ImportCustomSound(selectedFilePath);

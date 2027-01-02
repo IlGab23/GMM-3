@@ -1,9 +1,4 @@
 ﻿using GMM__3.records;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.Events
 {
@@ -21,7 +16,7 @@ namespace GMM__3.Events
 
         public List<int> StartStopBPMValues { get; set; }
 
-        public BpmStore() 
+        public BpmStore()
         {
             StartStopBPMValues = new List<int>();
         }

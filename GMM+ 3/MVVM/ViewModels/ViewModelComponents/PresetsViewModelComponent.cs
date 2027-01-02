@@ -1,12 +1,6 @@
 ﻿using GMM__3.Commands;
 using GMM__3.Core;
 using GMM__3.Events;
-using NAudio.Gui;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -76,7 +70,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         {
             SavePresetCall?.Invoke();
         }
-        public void LoadPreset() 
+        public void LoadPreset()
         {
             LoadPresetCall?.Invoke();
         }

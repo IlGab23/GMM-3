@@ -1,9 +1,4 @@
 ﻿using GMM__3.Core;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 {
@@ -54,7 +49,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         }
 
         private string _inputSecondsText = string.Empty;
-        public string InputSecondsText 
+        public string InputSecondsText
         {
             get { return _inputSecondsText; }
             set

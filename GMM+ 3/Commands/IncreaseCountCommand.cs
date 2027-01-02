@@ -1,11 +1,6 @@
 ﻿using GMM__3.Core;
 using GMM__3.MVVM.ViewModels.ViewModelComponents;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.Commands
 {

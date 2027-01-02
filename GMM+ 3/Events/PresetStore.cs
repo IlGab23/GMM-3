@@ -1,14 +1,7 @@
 ﻿using GMM__3.Core;
 using GMM__3.Enums;
 using GMM__3.records;
-using NAudio.SoundFont;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GMM__3.Events
 {
@@ -85,7 +78,7 @@ namespace GMM__3.Events
         private void RecalculatePresetIndexes(int posChanged)
         {
             int listCount = Presets.Count;
-            for(int i = posChanged; i < listCount; i++)
+            for (int i = posChanged; i < listCount; i++)
             {
                 Presets[i] = Presets[i] with { PresetCount = i + 1 };
             }

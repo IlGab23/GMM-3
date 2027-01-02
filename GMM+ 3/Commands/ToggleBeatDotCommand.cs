@@ -19,7 +19,7 @@ namespace GMM__3.Commands
 
         public override void Execute(object? parameter)
         {
-            if(parameter is RhythmDotViewModel dot)
+            if (parameter is RhythmDotViewModel dot)
             {
                 _viewModel.ToggleBeatDot(dot);
             }

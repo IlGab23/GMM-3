@@ -81,7 +81,7 @@ namespace GMM__3.Core
                     TickPlayed?.Invoke(_beatIndex, _subIndex);
 
                     _subIndex++;
-                    if(_subIndex >= subCount)
+                    if (_subIndex >= subCount)
                     {
                         _subIndex = 0;
                         _beatIndex = (_beatIndex + 1) % beatCount;

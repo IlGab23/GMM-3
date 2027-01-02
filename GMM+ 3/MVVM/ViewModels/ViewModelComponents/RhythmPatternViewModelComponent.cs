@@ -47,9 +47,9 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
         public bool IsInteractive
         {
             get { return _isInteractive; }
-            set 
+            set
             {
-                if( _isInteractive == value) return;
+                if (_isInteractive == value) return;
                 _isInteractive = value;
                 OnPropertyChanged();
             }
@@ -88,7 +88,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             DecreaseSubdivisionsCommand = new DecreaseSubdivisionsCommand(this);
             ToggleBeatDotCommand = new ToggleBeatDotCommand(this);
             ToggleSubdivisionDotCommand = new ToggleSubdivisionDotCommand(this);
-            
+
             _barsNumber = barsNumber != null ? barsNumber.Value : _barsNumber;
             _subdivisionsNumber = subNumber != null ? subNumber.Value : _subdivisionsNumber;
 
@@ -110,7 +110,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
             BarsNumber = BarsNumber - 1;
             BeatDots[BarsNumber].IsActive = false;
 
-            if(BeatDots[BarsNumber].State != BeatSoundTypeEnum.Normal)
+            if (BeatDots[BarsNumber].State != BeatSoundTypeEnum.Normal)
                 BeatDots[BarsNumber].State = BeatSoundTypeEnum.Normal;
         }
 
@@ -155,13 +155,13 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 
         public void PopulateDotsLists(RhythmPatternRecord? rhythmPatternRecord = null)
         {
-            if(BeatDots.Count > 0)
+            if (BeatDots.Count > 0)
                 BeatDots.Clear();
 
             if (SubdivisionDots.Count > 0)
                 SubdivisionDots.Clear();
 
-            if(rhythmPatternRecord == null)
+            if (rhythmPatternRecord == null)
             {
                 rhythmPatternRecord = new RhythmPatternRecord(Array.Empty<BeatSoundTypeEnum>(), Array.Empty<BeatSoundTypeEnum>());
             }
@@ -197,7 +197,7 @@ namespace GMM__3.MVVM.ViewModels.ViewModelComponents
 
             var subdivisions = SubdivisionDots.Where(d => d.IsActive)
                                               .Select(d => d.State)
-                                              .ToArray() ;
+                                              .ToArray();
 
             return new RhythmPatternRecord(beats, subdivisions);
         }

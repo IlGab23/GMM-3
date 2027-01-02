@@ -83,13 +83,13 @@ namespace GMM__3.MVVM.Models
             int timerInSeconds = (_remainingMinutes * 60) + _remainingSeconds;
             int bpmDelta = _stopBPM - _actualBPM;
 
-            if(timerInSeconds > 0)
+            if (timerInSeconds > 0)
             {
                 _displayCts = new CancellationTokenSource();
                 _displayTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000));
 
                 _ = ExecuteDisplayTimer(_displayCts.Token);
-                if(bpmDelta > 0)
+                if (bpmDelta > 0)
                 {
                     int incrementDelay = Math.Max(1, (timerInSeconds * 1000) / bpmDelta);
                     _incrementBPMCts = new CancellationTokenSource();
@@ -217,6 +217,6 @@ namespace GMM__3.MVVM.Models
             OnSecondPassed = null;
             OnBPMChanged = null;
         }
-        
+
     }
 }
