@@ -24,9 +24,9 @@ namespace GMM__3.MVVM.ViewModels
         public ObservableCollection<PresetBaseRecord> Presets { get; set; }
 
 
-        private PresetBaseRecord _selectedPreset;
+        private PresetBaseRecord? _selectedPreset;
 
-        public PresetBaseRecord SelectedPreset
+        public PresetBaseRecord? SelectedPreset
         {
             get { return _selectedPreset; }
             set

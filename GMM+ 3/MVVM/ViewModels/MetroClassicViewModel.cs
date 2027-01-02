@@ -241,10 +241,8 @@ namespace GMM__3.MVVM.ViewModels
             _audioMaster.TickPlayed -= OnAudioTickPlayed;
             _metroStopFlag.IsMetroStateChanged -= OnBpmStateChanged;
 
-            InputComponentViewModel = null;
             CronComponentViewModel.Dispose();
             _metroClassicModel.Dispose();
-            _metroClassicModel = null;
             _metroStopFlag.ChangeMetroRunningState(false);
 
             var command = MetroStartCommand as MetroStartCommand;

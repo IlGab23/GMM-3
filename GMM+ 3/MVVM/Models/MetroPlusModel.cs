@@ -6,17 +6,17 @@ namespace GMM__3.MVVM.Models
 {
     class MetroPlusModel
     {
-        public event Action<int, int> OnSecondPassed;
-        public event Action<int> OnBPMChanged;
+        public event Action<int, int>? OnSecondPassed;
+        public event Action<int>? OnBPMChanged;
 
         private AudioMaster _audioMaster;
         private readonly MetroStopFlag _metroStopFlag;
 
-        private PeriodicTimer _displayTimer;
-        private PeriodicTimer _incrementBPMTimer;
+        private PeriodicTimer? _displayTimer;
+        private PeriodicTimer? _incrementBPMTimer;
 
-        private CancellationTokenSource _displayCts;
-        private CancellationTokenSource _incrementBPMCts;
+        private CancellationTokenSource? _displayCts;
+        private CancellationTokenSource? _incrementBPMCts;
 
         private int _remainingMinutes, _remainingSeconds, _actualBPM;
 
@@ -88,13 +88,13 @@ namespace GMM__3.MVVM.Models
                 _displayCts = new CancellationTokenSource();
                 _displayTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000));
 
-                ExecuteDisplayTimer(_displayCts.Token);
+                _ = ExecuteDisplayTimer(_displayCts.Token);
                 if(bpmDelta > 0)
                 {
                     int incrementDelay = Math.Max(1, (timerInSeconds * 1000) / bpmDelta);
                     _incrementBPMCts = new CancellationTokenSource();
                     _incrementBPMTimer = new PeriodicTimer(TimeSpan.FromMilliseconds(incrementDelay));
-                    ExecuteIncrementBPMTimer(_incrementBPMCts.Token);
+                    _ = ExecuteIncrementBPMTimer(_incrementBPMCts.Token);
                 }
             }
 
@@ -214,7 +214,6 @@ namespace GMM__3.MVVM.Models
             _metroStopFlag.stopFlag -= OnStopCommandExecuted;
             _metroStopFlag.IsMetroStateChanged -= OnMetroStart;
 
-            _audioMaster = null;
             OnSecondPassed = null;
             OnBPMChanged = null;
         }

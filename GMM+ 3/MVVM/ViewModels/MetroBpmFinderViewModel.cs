@@ -174,7 +174,7 @@ namespace GMM__3.MVVM.ViewModels
 
         public void ApplyToPlus()
         {
-            var plusRecord = new PresetPlusRecord("", 0, null, (int)BpmValue, 0, 0, 0);
+            var plusRecord = new PresetPlusRecord("", 0, null, (int)BpmValue!, 0, 0, 0);
 
             _onReturnToPlus(plusRecord);
         }

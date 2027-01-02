@@ -12,8 +12,8 @@ namespace GMM__3.Events
 {
     class SoundStore
     {
-        public event Action<byte[]> SoundChanged;
-        public event Action<string?> SoundImportError;
+        public event Action<byte[]>? SoundChanged;
+        public event Action<string?>? SoundImportError;
 
         private Dictionary<string, byte[]> _soundResources;
 

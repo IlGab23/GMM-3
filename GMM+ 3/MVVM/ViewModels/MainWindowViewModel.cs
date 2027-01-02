@@ -36,7 +36,7 @@ namespace GMM__3.MVVM.ViewModels
         public bool IsSettingsSelected => currentViewModel is MetroSettingsViewModel;
         public bool IsFAQSelected => currentViewModel is MetroFAQViewModel;
 
-        private string _metroType;
+        private string _metroType = string.Empty;
 
         public string MetroType
         {
@@ -131,7 +131,7 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
-        private string _savedText;
+        private string _savedText = string.Empty;
 
         public string SavedText
         {
@@ -177,7 +177,7 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
-        private string _loadedText;
+        private string _loadedText = string.Empty;
 
         public string LoadedText
         {
@@ -223,7 +223,7 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
-        private string _importSoundText;
+        private string _importSoundText = string.Empty;
 
         public string ImportSoundText
         {
@@ -269,7 +269,7 @@ namespace GMM__3.MVVM.ViewModels
             }
         }
 
-        private string _savePresetText;
+        private string _savePresetText = string.Empty;
 
         public string SavePresetText
         {

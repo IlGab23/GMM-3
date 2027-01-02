@@ -43,7 +43,6 @@ namespace GMM__3.MVVM.Models
             _bpmStore.StartBPMChanged -= OnStartBpmChanged;
             _metroStopFlag.stopFlag -= OnStopCommandExecuted;
             _audioMaster?.Stop();
-            _audioMaster = null;
         }
     }
 }

@@ -10,9 +10,9 @@ namespace GMM__3.Events
     class BpmStore
     {
 
-        public event Action<int> StartBPMChanged;
+        public event Action<int>? StartBPMChanged;
 
-        public event Action<List<int>> StartStopBPMChanged;
+        public event Action<List<int>>? StartStopBPMChanged;
 
         public RhythmPatternRecord? CurrentPattern { get; set; }
 

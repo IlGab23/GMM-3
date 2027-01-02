@@ -15,12 +15,12 @@ namespace GMM__3.Events
     class PresetStore
     {
 
-        public event Action<List<PresetBaseRecord>> PresetsChanged;
-        public event Action<bool> PresetSaved;
+        public event Action<List<PresetBaseRecord>>? PresetsChanged;
+        public event Action<bool>? PresetSaved;
 
         public List<PresetBaseRecord> Presets { get; set; }
         private string presetPath;
-        private string filePath;
+        private string filePath = string.Empty;
 
         public PresetStore()
         {
@@ -60,7 +60,7 @@ namespace GMM__3.Events
             return Presets;
         }
 
-        public void AdjustPresetList(int newPos, PresetBaseRecord selectedPreset)
+        public void AdjustPresetList(int newPos, PresetBaseRecord? selectedPreset)
         {
             if (selectedPreset == null) return;
 

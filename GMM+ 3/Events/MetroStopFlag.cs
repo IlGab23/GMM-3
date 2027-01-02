@@ -8,8 +8,8 @@ namespace GMM__3.Events
 {
     class MetroStopFlag
     {
-        public event Action stopFlag;
-        public event Action<bool> IsMetroStateChanged;
+        public event Action? stopFlag;
+        public event Action<bool>? IsMetroStateChanged;
         private bool _isMetroRunning = false;
 
         public void StopRunningTimer()
